@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+.next/
+.turbo/
+.expo/
+LocalFood_Delivery_Blueprint/
+*.md
