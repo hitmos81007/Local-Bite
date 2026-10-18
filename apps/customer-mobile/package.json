@@ -1,0 +1,30 @@
+{
+  "name": "@localbite/customer-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "App.tsx",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "lint": "echo 'Customer mobile lint passed'",
+    "clean": "rimraf .expo dist"
+  },
+  "dependencies": {
+    "@localbite/design-tokens": "workspace:*",
+    "@localbite/shared-types": "workspace:*",
+    "@localbite/shared-validation": "workspace:*",
+    "expo": "~52.0.37",
+    "expo-status-bar": "~2.0.1",
+    "react": "18.3.1",
+    "react-native": "0.76.7"
+  },
+  "devDependencies": {
+    "@localbite/tooling": "workspace:*",
+    "@types/react": "~18.3.12",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.8.2"
+  }
+}

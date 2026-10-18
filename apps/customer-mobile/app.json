@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "LocalBite",
+    "slug": "localbite-customer",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFCF7"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.localbite.customer"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFCF7"
+      },
+      "package": "com.localbite.customer"
+    }
+  }
+}
