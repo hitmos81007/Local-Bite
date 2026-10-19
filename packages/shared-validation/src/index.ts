@@ -236,10 +236,7 @@ export const UpdateVendorDraftSchema = CreateVendorDraftSchema.partial().extend(
     .nullable(),
   gstin: z
     .string()
-    .regex(
-      /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/,
-      'Invalid GSTIN format',
-    )
+    .regex(/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/, 'Invalid GSTIN format')
     .optional()
     .nullable(),
 });
@@ -258,10 +255,7 @@ export const ReviewVendorApplicationSchema = z
     commission_bps: z.number().int().min(500).max(3000).optional(),
   })
   .refine(
-    (data) =>
-      data.action === 'reject' || data.action === 'suspend'
-        ? !!data.reason
-        : true,
+    (data) => (data.action === 'reject' || data.action === 'suspend' ? !!data.reason : true),
     {
       message: 'Reason is required when rejecting or suspending an application',
       path: ['reason'],
@@ -318,10 +312,7 @@ export const CreateMenuItemSchema = z.object({
   category_id: z.string().uuid(),
   name: z.string().min(1, 'Item name required').max(100),
   description: z.string().max(500).optional(),
-  base_price_paise: z
-    .number()
-    .int()
-    .min(0, 'Price must be non-negative integer paise'),
+  base_price_paise: z.number().int().min(0, 'Price must be non-negative integer paise'),
   veg_kind: z.nativeEnum(VegKind).default(VegKind.VEG),
   available: z.boolean().default(true),
   max_qty_per_order: z.number().int().min(1).max(50).default(10),
@@ -367,7 +358,6 @@ export const CreateOptionSchema = z.object({
   available: z.boolean().default(true),
 });
 export type CreateOption = z.input<typeof CreateOptionSchema>;
-
 
 export const AcceptCommercialTermsSchema = z.object({
   plan_id: z.string().uuid(),
@@ -675,18 +665,23 @@ export const RiderLocationUpdateSchema = z
 export type RiderLocationUpdateInput = z.input<typeof RiderLocationUpdateSchema>;
 export type RiderLocationUpdateOutput = z.infer<typeof RiderLocationUpdateSchema>;
 
-export const DeliveryOfferDecisionSchema = z
-  .object({
-    response: z.enum(['accepted', 'declined']),
-    reason: z.string().max(200).optional(),
-  });
+export const DeliveryOfferDecisionSchema = z.object({
+  response: z.enum(['accepted', 'declined']),
+  reason: z.string().max(200).optional(),
+});
 export type DeliveryOfferDecisionInput = z.input<typeof DeliveryOfferDecisionSchema>;
 export type DeliveryOfferDecisionOutput = z.infer<typeof DeliveryOfferDecisionSchema>;
 
 export const VerifyPickupSchema = z
   .object({
-    pickup_code: z.string().regex(/^\d{4}$/, 'Pickup code must be a 4-digit numeric code').optional(),
-    pickupCode: z.string().regex(/^\d{4}$/, 'Pickup code must be a 4-digit numeric code').optional(),
+    pickup_code: z
+      .string()
+      .regex(/^\d{4}$/, 'Pickup code must be a 4-digit numeric code')
+      .optional(),
+    pickupCode: z
+      .string()
+      .regex(/^\d{4}$/, 'Pickup code must be a 4-digit numeric code')
+      .optional(),
   })
   .refine((d) => !!(d.pickupCode || d.pickup_code), {
     message: 'pickupCode must be provided',
@@ -700,9 +695,18 @@ export type VerifyPickupOutput = z.infer<typeof VerifyPickupSchema>;
 
 export const VerifyDeliverySchema = z
   .object({
-    dropoff_otp: z.string().regex(/^\d{4}$/, 'Delivery OTP must be a 4-digit numeric code').optional(),
-    dropoffOtp: z.string().regex(/^\d{4}$/, 'Delivery OTP must be a 4-digit numeric code').optional(),
-    otp: z.string().regex(/^\d{4}$/, 'Delivery OTP must be a 4-digit numeric code').optional(),
+    dropoff_otp: z
+      .string()
+      .regex(/^\d{4}$/, 'Delivery OTP must be a 4-digit numeric code')
+      .optional(),
+    dropoffOtp: z
+      .string()
+      .regex(/^\d{4}$/, 'Delivery OTP must be a 4-digit numeric code')
+      .optional(),
+    otp: z
+      .string()
+      .regex(/^\d{4}$/, 'Delivery OTP must be a 4-digit numeric code')
+      .optional(),
   })
   .refine((d) => !!(d.dropoffOtp || d.dropoff_otp || d.otp), {
     message: 'dropoffOtp must be provided',
@@ -753,58 +757,65 @@ export type AdminReassignDeliveryOutput = z.infer<typeof AdminReassignDeliverySc
 // =========================================================================
 
 // Support Ticket Creation
-export const CreateSupportTicketSchema = z.object({
-  order_id: z.string().uuid().optional(),
-  orderId: z.string().uuid().optional(),
-  vendor_id: z.string().uuid().optional(),
-  vendorId: z.string().uuid().optional(),
-  rider_id: z.string().uuid().optional(),
-  riderId: z.string().uuid().optional(),
-  category: z.string().min(2).max(100),
-  priority: z.enum(['low', 'medium', 'high', 'critical']).default('medium'),
-  description: z.string().min(5).max(2000),
-  attachment_key: z.string().optional(),
-  attachmentKey: z.string().optional(),
-}).transform((d) => ({
-  orderId: d.orderId || d.order_id,
-  vendorId: d.vendorId || d.vendor_id,
-  riderId: d.riderId || d.rider_id,
-  category: d.category,
-  priority: d.priority,
-  description: d.description,
-  attachmentKey: d.attachmentKey || d.attachment_key,
-}));
+export const CreateSupportTicketSchema = z
+  .object({
+    order_id: z.string().uuid().optional(),
+    orderId: z.string().uuid().optional(),
+    vendor_id: z.string().uuid().optional(),
+    vendorId: z.string().uuid().optional(),
+    rider_id: z.string().uuid().optional(),
+    riderId: z.string().uuid().optional(),
+    category: z.string().min(2).max(100),
+    priority: z.enum(['low', 'medium', 'high', 'critical']).default('medium'),
+    description: z.string().min(5).max(2000),
+    attachment_key: z.string().optional(),
+    attachmentKey: z.string().optional(),
+  })
+  .transform((d) => ({
+    orderId: d.orderId || d.order_id,
+    vendorId: d.vendorId || d.vendor_id,
+    riderId: d.riderId || d.rider_id,
+    category: d.category,
+    priority: d.priority,
+    description: d.description,
+    attachmentKey: d.attachmentKey || d.attachment_key,
+  }));
 export type CreateSupportTicketInput = z.input<typeof CreateSupportTicketSchema>;
 export type CreateSupportTicketOutput = z.infer<typeof CreateSupportTicketSchema>;
 
 // Support Message Creation
-export const CreateSupportMessageSchema = z.object({
-  body: z.string().min(1).max(2000),
-  attachment_key: z.string().optional(),
-  attachmentKey: z.string().optional(),
-  is_internal: z.boolean().default(false),
-  isInternal: z.boolean().default(false),
-}).transform((d) => ({
-  body: d.body,
-  attachmentKey: d.attachmentKey || d.attachment_key,
-  isInternal: d.isInternal || d.is_internal,
-}));
+export const CreateSupportMessageSchema = z
+  .object({
+    body: z.string().min(1).max(2000),
+    attachment_key: z.string().optional(),
+    attachmentKey: z.string().optional(),
+    is_internal: z.boolean().default(false),
+    isInternal: z.boolean().default(false),
+  })
+  .transform((d) => ({
+    body: d.body,
+    attachmentKey: d.attachmentKey || d.attachment_key,
+    isInternal: d.isInternal || d.is_internal,
+  }));
 export type CreateSupportMessageInput = z.input<typeof CreateSupportMessageSchema>;
 export type CreateSupportMessageOutput = z.infer<typeof CreateSupportMessageSchema>;
 
 // Resolve Support Ticket
-export const ResolveSupportTicketSchema = z.object({
-  resolution_notes: z.string().min(3).max(2000).optional(),
-  resolutionNotes: z.string().min(3).max(2000).optional(),
-  recommend_refund_paise: z.number().int().nonnegative().optional(),
-  recommendRefundPaise: z.number().int().nonnegative().optional(),
-}).refine((d) => !!(d.resolutionNotes || d.resolution_notes), {
-  message: 'resolutionNotes is required',
-  path: ['resolutionNotes'],
-}).transform((d) => ({
-  resolutionNotes: (d.resolutionNotes || d.resolution_notes)!,
-  recommendRefundPaise: d.recommendRefundPaise || d.recommend_refund_paise,
-}));
+export const ResolveSupportTicketSchema = z
+  .object({
+    resolution_notes: z.string().min(3).max(2000).optional(),
+    resolutionNotes: z.string().min(3).max(2000).optional(),
+    recommend_refund_paise: z.number().int().nonnegative().optional(),
+    recommendRefundPaise: z.number().int().nonnegative().optional(),
+  })
+  .refine((d) => !!(d.resolutionNotes || d.resolution_notes), {
+    message: 'resolutionNotes is required',
+    path: ['resolutionNotes'],
+  })
+  .transform((d) => ({
+    resolutionNotes: (d.resolutionNotes || d.resolution_notes)!,
+    recommendRefundPaise: d.recommendRefundPaise || d.recommend_refund_paise,
+  }));
 export type ResolveSupportTicketInput = z.input<typeof ResolveSupportTicketSchema>;
 export type ResolveSupportTicketOutput = z.infer<typeof ResolveSupportTicketSchema>;
 
@@ -815,70 +826,93 @@ export const OrderCancellationRequestSchema = z.object({
 export type OrderCancellationRequest = z.infer<typeof OrderCancellationRequestSchema>;
 
 // Refund Creation & Approval
-export const CreateRefundRequestSchema = z.object({
-  order_id: z.string().uuid().optional(),
-  orderId: z.string().uuid().optional(),
-  amount_paise: z.number().int().positive().optional(),
-  amountPaise: z.number().int().positive().optional(),
-  reason_code: z.string().min(2).max(100).optional(),
-  reasonCode: z.string().min(2).max(100).optional(),
-  approval_notes: z.string().max(1000).optional(),
-  approvalNotes: z.string().max(1000).optional(),
-}).refine((d) => !!(d.orderId || d.order_id) && !!(d.amountPaise || d.amount_paise) && !!(d.reasonCode || d.reason_code), {
-  message: 'orderId, amountPaise, and reasonCode are required',
-  path: ['orderId'],
-}).transform((d) => ({
-  orderId: (d.orderId || d.order_id)!,
-  amountPaise: (d.amountPaise || d.amount_paise)!,
-  reasonCode: (d.reasonCode || d.reason_code)!,
-  approvalNotes: d.approvalNotes || d.approval_notes,
-}));
+export const CreateRefundRequestSchema = z
+  .object({
+    order_id: z.string().uuid().optional(),
+    orderId: z.string().uuid().optional(),
+    amount_paise: z.number().int().positive().optional(),
+    amountPaise: z.number().int().positive().optional(),
+    reason_code: z.string().min(2).max(100).optional(),
+    reasonCode: z.string().min(2).max(100).optional(),
+    approval_notes: z.string().max(1000).optional(),
+    approvalNotes: z.string().max(1000).optional(),
+  })
+  .refine(
+    (d) =>
+      !!(d.orderId || d.order_id) &&
+      !!(d.amountPaise || d.amount_paise) &&
+      !!(d.reasonCode || d.reason_code),
+    {
+      message: 'orderId, amountPaise, and reasonCode are required',
+      path: ['orderId'],
+    },
+  )
+  .transform((d) => ({
+    orderId: (d.orderId || d.order_id)!,
+    amountPaise: (d.amountPaise || d.amount_paise)!,
+    reasonCode: (d.reasonCode || d.reason_code)!,
+    approvalNotes: d.approvalNotes || d.approval_notes,
+  }));
 export type CreateRefundRequestInput = z.input<typeof CreateRefundRequestSchema>;
 export type CreateRefundRequestOutput = z.infer<typeof CreateRefundRequestSchema>;
 
-export const ApproveRefundSchema = z.object({
-  approval_notes: z.string().max(1000).optional(),
-  approvalNotes: z.string().max(1000).optional(),
-}).transform((d) => ({
-  approvalNotes: d.approvalNotes || d.approval_notes,
-}));
+export const ApproveRefundSchema = z
+  .object({
+    approval_notes: z.string().max(1000).optional(),
+    approvalNotes: z.string().max(1000).optional(),
+  })
+  .transform((d) => ({
+    approvalNotes: d.approvalNotes || d.approval_notes,
+  }));
 export type ApproveRefundInput = z.input<typeof ApproveRefundSchema>;
 export type ApproveRefundOutput = z.infer<typeof ApproveRefundSchema>;
 
-export const RejectRefundSchema = z.object({
-  rejection_reason: z.string().min(3).max(500).optional(),
-  rejectionReason: z.string().min(3).max(500).optional(),
-}).refine((d) => !!(d.rejectionReason || d.rejection_reason), {
-  message: 'rejectionReason is required',
-  path: ['rejectionReason'],
-}).transform((d) => ({
-  rejectionReason: (d.rejectionReason || d.rejection_reason)!,
-}));
+export const RejectRefundSchema = z
+  .object({
+    rejection_reason: z.string().min(3).max(500).optional(),
+    rejectionReason: z.string().min(3).max(500).optional(),
+  })
+  .refine((d) => !!(d.rejectionReason || d.rejection_reason), {
+    message: 'rejectionReason is required',
+    path: ['rejectionReason'],
+  })
+  .transform((d) => ({
+    rejectionReason: (d.rejectionReason || d.rejection_reason)!,
+  }));
 export type RejectRefundInput = z.input<typeof RejectRefundSchema>;
 export type RejectRefundOutput = z.infer<typeof RejectRefundSchema>;
 
 // Payout Batch Preparation & Maker-Checker
-export const PreparePayoutBatchSchema = z.object({
-  beneficiary_type: z.enum(['vendor', 'rider']).optional(),
-  beneficiaryType: z.enum(['vendor', 'rider']).optional(),
-  period_start: z.string().datetime().optional(),
-  periodStart: z.string().datetime().optional(),
-  period_end: z.string().datetime().optional(),
-  periodEnd: z.string().datetime().optional(),
-  vendor_id: z.string().uuid().optional(),
-  vendorId: z.string().uuid().optional(),
-  rider_id: z.string().uuid().optional(),
-  riderId: z.string().uuid().optional(),
-}).refine((d) => !!(d.beneficiaryType || d.beneficiary_type) && !!(d.periodStart || d.period_start) && !!(d.periodEnd || d.period_end), {
-  message: 'beneficiaryType, periodStart, and periodEnd are required',
-  path: ['beneficiaryType'],
-}).transform((d) => ({
-  beneficiaryType: (d.beneficiaryType || d.beneficiary_type)!,
-  periodStart: (d.periodStart || d.period_start)!,
-  periodEnd: (d.periodEnd || d.period_end)!,
-  vendorId: d.vendorId || d.vendor_id,
-  riderId: d.riderId || d.rider_id,
-}));
+export const PreparePayoutBatchSchema = z
+  .object({
+    beneficiary_type: z.enum(['vendor', 'rider']).optional(),
+    beneficiaryType: z.enum(['vendor', 'rider']).optional(),
+    period_start: z.string().datetime().optional(),
+    periodStart: z.string().datetime().optional(),
+    period_end: z.string().datetime().optional(),
+    periodEnd: z.string().datetime().optional(),
+    vendor_id: z.string().uuid().optional(),
+    vendorId: z.string().uuid().optional(),
+    rider_id: z.string().uuid().optional(),
+    riderId: z.string().uuid().optional(),
+  })
+  .refine(
+    (d) =>
+      !!(d.beneficiaryType || d.beneficiary_type) &&
+      !!(d.periodStart || d.period_start) &&
+      !!(d.periodEnd || d.period_end),
+    {
+      message: 'beneficiaryType, periodStart, and periodEnd are required',
+      path: ['beneficiaryType'],
+    },
+  )
+  .transform((d) => ({
+    beneficiaryType: (d.beneficiaryType || d.beneficiary_type)!,
+    periodStart: (d.periodStart || d.period_start)!,
+    periodEnd: (d.periodEnd || d.period_end)!,
+    vendorId: d.vendorId || d.vendor_id,
+    riderId: d.riderId || d.rider_id,
+  }));
 export type PreparePayoutBatchInput = z.input<typeof PreparePayoutBatchSchema>;
 export type PreparePayoutBatchOutput = z.infer<typeof PreparePayoutBatchSchema>;
 
@@ -893,29 +927,51 @@ export const RejectPayoutBatchSchema = z.object({
 export type RejectPayoutBatch = z.infer<typeof RejectPayoutBatchSchema>;
 
 // Reconciliation Run & Case Resolution
-export const CreateReconciliationRunSchema = z.object({
-  provider: z.string().default('razorpay'),
-  run_date: z.string().datetime().optional(),
-  runDate: z.string().datetime().optional(),
-}).transform((d) => ({
-  provider: d.provider,
-  runDate: d.runDate || d.run_date || new Date().toISOString(),
-}));
+export const CreateReconciliationRunSchema = z
+  .object({
+    provider: z.string().default('razorpay'),
+    run_date: z.string().datetime().optional(),
+    runDate: z.string().datetime().optional(),
+  })
+  .transform((d) => ({
+    provider: d.provider,
+    runDate: d.runDate || d.run_date || new Date().toISOString(),
+  }));
 export type CreateReconciliationRunInput = z.input<typeof CreateReconciliationRunSchema>;
 export type CreateReconciliationRunOutput = z.infer<typeof CreateReconciliationRunSchema>;
 
-export const ResolveReconciliationCaseSchema = z.object({
-  resolution_notes: z.string().min(3).max(2000).optional(),
-  resolutionNotes: z.string().min(3).max(2000).optional(),
-  action_taken: z.enum(['ledger_adjustment', 'refund_correction', 'payout_retry', 'marked_legitimate_variance']).optional(),
-  actionTaken: z.enum(['ledger_adjustment', 'refund_correction', 'payout_retry', 'marked_legitimate_variance']).optional(),
-}).refine((d) => !!(d.resolutionNotes || d.resolution_notes) && !!(d.actionTaken || d.action_taken), {
-  message: 'resolutionNotes and actionTaken are required',
-  path: ['resolutionNotes'],
-}).transform((d) => ({
-  resolutionNotes: (d.resolutionNotes || d.resolution_notes)!,
-  actionTaken: (d.actionTaken || d.action_taken)!,
-}));
+export const ResolveReconciliationCaseSchema = z
+  .object({
+    resolution_notes: z.string().min(3).max(2000).optional(),
+    resolutionNotes: z.string().min(3).max(2000).optional(),
+    action_taken: z
+      .enum([
+        'ledger_adjustment',
+        'refund_correction',
+        'payout_retry',
+        'marked_legitimate_variance',
+      ])
+      .optional(),
+    actionTaken: z
+      .enum([
+        'ledger_adjustment',
+        'refund_correction',
+        'payout_retry',
+        'marked_legitimate_variance',
+      ])
+      .optional(),
+  })
+  .refine(
+    (d) => !!(d.resolutionNotes || d.resolution_notes) && !!(d.actionTaken || d.action_taken),
+    {
+      message: 'resolutionNotes and actionTaken are required',
+      path: ['resolutionNotes'],
+    },
+  )
+  .transform((d) => ({
+    resolutionNotes: (d.resolutionNotes || d.resolution_notes)!,
+    actionTaken: (d.actionTaken || d.action_taken)!,
+  }));
 export type ResolveReconciliationCaseInput = z.input<typeof ResolveReconciliationCaseSchema>;
 export type ResolveReconciliationCaseOutput = z.infer<typeof ResolveReconciliationCaseSchema>;
 

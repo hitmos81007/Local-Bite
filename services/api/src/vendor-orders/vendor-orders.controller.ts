@@ -51,11 +51,7 @@ export class VendorOrdersController {
     @Query() query: any,
   ) {
     const validatedQuery = VendorOrdersQuerySchema.parse(query);
-    return this.vendorOrdersService.getOutletOrders(
-      user,
-      outletId,
-      validatedQuery,
-    );
+    return this.vendorOrdersService.getOutletOrders(user, outletId, validatedQuery);
   }
 
   /**
@@ -63,10 +59,7 @@ export class VendorOrdersController {
    */
   @Get('orders')
   @UseGuards(FirebaseAuthGuard)
-  async getVendorOrders(
-    @CurrentUser() user: AuthenticatedUser,
-    @Query() query: any,
-  ) {
+  async getVendorOrders(@CurrentUser() user: AuthenticatedUser, @Query() query: any) {
     const validatedQuery = VendorOrdersQuerySchema.parse(query);
     if (!validatedQuery.outletId) {
       // If outletId not explicitly passed, find primary outlet for active vendor
@@ -89,11 +82,7 @@ export class VendorOrdersController {
       validatedQuery.outletId = outlet.id;
     }
 
-    return this.vendorOrdersService.getOutletOrders(
-      user,
-      validatedQuery.outletId,
-      validatedQuery,
-    );
+    return this.vendorOrdersService.getOutletOrders(user, validatedQuery.outletId, validatedQuery);
   }
 
   /**
@@ -101,10 +90,7 @@ export class VendorOrdersController {
    */
   @Get('orders/history')
   @UseGuards(FirebaseAuthGuard)
-  async getOrderHistory(
-    @CurrentUser() user: AuthenticatedUser,
-    @Query() query: any,
-  ) {
+  async getOrderHistory(@CurrentUser() user: AuthenticatedUser, @Query() query: any) {
     const validatedQuery = VendorOrdersQuerySchema.parse(query);
     if (!validatedQuery.outletId) {
       const membership = user.vendorMemberships?.find((m) => m.active);
@@ -123,11 +109,7 @@ export class VendorOrdersController {
       });
     }
 
-    return this.vendorOrdersService.getOutletOrders(
-      user,
-      validatedQuery.outletId,
-      validatedQuery,
-    );
+    return this.vendorOrdersService.getOutletOrders(user, validatedQuery.outletId, validatedQuery);
   }
 
   /**
@@ -147,10 +129,7 @@ export class VendorOrdersController {
    */
   @Get('orders/:orderId')
   @UseGuards(FirebaseAuthGuard)
-  async getOrderDetails(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('orderId') orderId: string,
-  ) {
+  async getOrderDetails(@CurrentUser() user: AuthenticatedUser, @Param('orderId') orderId: string) {
     return this.vendorOrdersService.getOrderDetails(user, orderId);
   }
 
@@ -221,11 +200,7 @@ export class VendorOrdersController {
     @Body() body: any,
   ) {
     const validated = ToggleAcceptingOrdersSchema.parse(body);
-    return this.vendorOrdersService.toggleAcceptingOrders(
-      user,
-      outletId,
-      validated,
-    );
+    return this.vendorOrdersService.toggleAcceptingOrders(user, outletId, validated);
   }
 
   /**

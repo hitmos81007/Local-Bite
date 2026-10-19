@@ -37,13 +37,7 @@ export class PaymentsController {
 
   @Get(':paymentAttemptId/status')
   @UseGuards(FirebaseAuthGuard, RolesGuard)
-  async getPaymentStatus(
-    @Req() req: any,
-    @Param('paymentAttemptId') paymentAttemptId: string,
-  ) {
-    return this.paymentsService.getPaymentStatus(
-      req.user.id,
-      paymentAttemptId,
-    );
+  async getPaymentStatus(@Req() req: any, @Param('paymentAttemptId') paymentAttemptId: string) {
+    return this.paymentsService.getPaymentStatus(req.user.id, paymentAttemptId);
   }
 }

@@ -29,7 +29,9 @@ export class RoutingService implements RoutingProvider {
           };
         }
       } catch (err) {
-        this.logger.warn(`Google Maps routing failed, falling back to geospatial estimation: ${err}`);
+        this.logger.warn(
+          `Google Maps routing failed, falling back to geospatial estimation: ${err}`,
+        );
       }
     }
 

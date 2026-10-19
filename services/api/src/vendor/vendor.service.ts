@@ -226,14 +226,14 @@ export class VendorService {
         legalName: validated.legal_name ?? undefined,
         entityType: validated.entity_type ?? undefined,
         description: validated.description !== undefined ? validated.description : undefined,
-        logoObjectKey: validated.logo_object_key !== undefined ? validated.logo_object_key : undefined,
+        logoObjectKey:
+          validated.logo_object_key !== undefined ? validated.logo_object_key : undefined,
         operatingCity: validated.operating_city ?? undefined,
-        primaryCuisine: validated.primary_cuisine !== undefined ? validated.primary_cuisine : undefined,
+        primaryCuisine:
+          validated.primary_cuisine !== undefined ? validated.primary_cuisine : undefined,
         contactPhone: validated.contact_phone !== undefined ? validated.contact_phone : undefined,
         fssaiLicenseNumber:
-          validated.fssai_license_number !== undefined
-            ? validated.fssai_license_number
-            : undefined,
+          validated.fssai_license_number !== undefined ? validated.fssai_license_number : undefined,
         gstin: validated.gstin !== undefined ? validated.gstin : undefined,
         socialLinks: validated.social_links ? (validated.social_links as any) : undefined,
       },
@@ -533,7 +533,8 @@ export class VendorService {
         capacity: validated.capacity ?? undefined,
         prepMinutes: validated.prep_minutes ?? undefined,
         serviceRadiusKmCap: validated.service_radius_km_cap ?? undefined,
-        serviceZoneId: validated.service_zone_id !== undefined ? validated.service_zone_id : undefined,
+        serviceZoneId:
+          validated.service_zone_id !== undefined ? validated.service_zone_id : undefined,
       },
     });
 

@@ -55,7 +55,8 @@ export default function FinanceOverviewPage() {
           <div>
             <h2 style={styles.pageTitle}>Platform Financial Operations & Double-Entry Control</h2>
             <p style={styles.pageSub}>
-              Aggregated system of record from PostgreSQL immutable ledger journals, Razorpay settlements, and partner payable balances.
+              Aggregated system of record from PostgreSQL immutable ledger journals, Razorpay
+              settlements, and partner payable balances.
             </p>
           </div>
           <button onClick={fetchMetrics} style={styles.refreshBtn}>
@@ -133,7 +134,12 @@ export default function FinanceOverviewPage() {
 
           <div style={styles.kpiCard}>
             <span style={styles.kpiLabel}>Reconciliation Discrepancies</span>
-            <div style={{ ...styles.kpiValue, color: metrics?.reconciliationExceptionsCount ? '#EF4444' : '#10B981' }}>
+            <div
+              style={{
+                ...styles.kpiValue,
+                color: metrics?.reconciliationExceptionsCount ? '#EF4444' : '#10B981',
+              }}
+            >
               {metrics?.reconciliationExceptionsCount ?? '...'}
             </div>
             <span style={styles.kpiSub}>Unresolved gateway or payment anomalies</span>
@@ -148,7 +154,8 @@ export default function FinanceOverviewPage() {
               <div style={styles.moduleIcon}>📖</div>
               <div style={styles.moduleTitle}>Double-Entry General Ledger</div>
               <div style={styles.moduleDesc}>
-                Inspect balanced journal postings (sum of debits equals sum of credits), account classification trails, and immutable ledger triggers.
+                Inspect balanced journal postings (sum of debits equals sum of credits), account
+                classification trails, and immutable ledger triggers.
               </div>
             </Link>
 
@@ -156,7 +163,8 @@ export default function FinanceOverviewPage() {
               <div style={styles.moduleIcon}>🧾</div>
               <div style={styles.moduleTitle}>Vendor Settlements & Commission</div>
               <div style={styles.moduleDesc}>
-                Review merchant food subtotal breakdowns, introductory 10–15% agreements, GST on commission, 1% TCS and formula-safe CSV statements.
+                Review merchant food subtotal breakdowns, introductory 10–15% agreements, GST on
+                commission, 1% TCS and formula-safe CSV statements.
               </div>
             </Link>
 
@@ -164,7 +172,8 @@ export default function FinanceOverviewPage() {
               <div style={styles.moduleIcon}>🛵</div>
               <div style={styles.moduleTitle}>Rider & Partner Payout Batches</div>
               <div style={styles.moduleDesc}>
-                Prepare frozen payable batches and enforce dual-control maker-checker approval gates before test mode gateway execution.
+                Prepare frozen payable batches and enforce dual-control maker-checker approval gates
+                before test mode gateway execution.
               </div>
             </Link>
 
@@ -172,7 +181,8 @@ export default function FinanceOverviewPage() {
               <div style={styles.moduleIcon}>⚖️</div>
               <div style={styles.moduleTitle}>Daily Financial Reconciliation</div>
               <div style={styles.moduleDesc}>
-                Execute daily automated reconciliation runs comparing captured customer payments, confirmed orders, refunds, and bank settlements.
+                Execute daily automated reconciliation runs comparing captured customer payments,
+                confirmed orders, refunds, and bank settlements.
               </div>
             </Link>
           </div>
@@ -183,10 +193,30 @@ export default function FinanceOverviewPage() {
           <h4 style={{ margin: '0 0 8px 0', color: '#38BDF8', fontSize: '14px' }}>
             🔒 LocalBite Financial Governance Standards
           </h4>
-          <ul style={{ margin: 0, paddingLeft: '20px', color: '#94A3B8', fontSize: '13px', lineHeight: '1.6' }}>
-            <li><strong>Integer Paise Precision:</strong> Every monetary value across orders, taxes, vendor commissions, rider earnings, and payouts is stored and computed strictly as integer paise (1 INR = 100 paise).</li>
-            <li><strong>Double-Entry Balancing:</strong> Every ledger journal transaction must balance debit and credit totals before PostgreSQL posting. Mutation or deletion of posted entries is blocked by database triggers.</li>
-            <li><strong>Dual Control Segregation:</strong> Payout batches must have distinct makers and checkers (creator != approver). Live real-money payouts are disabled until production launch readiness.</li>
+          <ul
+            style={{
+              margin: 0,
+              paddingLeft: '20px',
+              color: '#94A3B8',
+              fontSize: '13px',
+              lineHeight: '1.6',
+            }}
+          >
+            <li>
+              <strong>Integer Paise Precision:</strong> Every monetary value across orders, taxes,
+              vendor commissions, rider earnings, and payouts is stored and computed strictly as
+              integer paise (1 INR = 100 paise).
+            </li>
+            <li>
+              <strong>Double-Entry Balancing:</strong> Every ledger journal transaction must balance
+              debit and credit totals before PostgreSQL posting. Mutation or deletion of posted
+              entries is blocked by database triggers.
+            </li>
+            <li>
+              <strong>Dual Control Segregation:</strong> Payout batches must have distinct makers
+              and checkers (creator != approver). Live real-money payouts are disabled until
+              production launch readiness.
+            </li>
           </ul>
         </div>
       </main>

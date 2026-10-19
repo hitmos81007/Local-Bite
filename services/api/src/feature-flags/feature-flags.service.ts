@@ -8,7 +8,10 @@ export class FeatureFlagsService {
   private readonly logger = new Logger(FeatureFlagsService.name);
 
   // In-memory cache with fallback defaults
-  private readonly defaultFlags: Record<string, { enabled: boolean; config: Record<string, unknown> }> = {
+  private readonly defaultFlags: Record<
+    string,
+    { enabled: boolean; config: Record<string, unknown> }
+  > = {
     checkouts_enabled: { enabled: true, config: {} },
     auto_dispatch_enabled: { enabled: true, config: { max_radius_km: 7.0 } },
     automatic_refund_initiation: { enabled: false, config: { max_auto_amount_paise: 50000 } },
@@ -34,7 +37,9 @@ export class FeatureFlagsService {
         return flag.enabled;
       }
     } catch (err: unknown) {
-      this.logger.warn(`Failed to read feature flag '${key}' from DB, falling back to default: ${(err as Error).message}`);
+      this.logger.warn(
+        `Failed to read feature flag '${key}' from DB, falling back to default: ${(err as Error).message}`,
+      );
     }
 
     return this.defaultFlags[key]?.enabled ?? false;

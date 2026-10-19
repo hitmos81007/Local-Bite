@@ -39,7 +39,7 @@ export default function RefundsOperationsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.refunds || []);
+        const list = Array.isArray(data) ? data : data.refunds || [];
         setRefunds(list);
         if (selectedRefund) {
           const updated = list.find((r: RefundDto) => r.id === selectedRefund.id);
@@ -141,7 +141,8 @@ export default function RefundsOperationsPage() {
           <div>
             <h2 style={styles.pageTitle}>Customer Refunds & Provider Settlement Control</h2>
             <p style={styles.pageSub}>
-              Dual-control review, capacity validation, test gateway execution, and double-entry ledger postings.
+              Dual-control review, capacity validation, test gateway execution, and double-entry
+              ledger postings.
             </p>
           </div>
           <button onClick={fetchRefunds} style={styles.refreshBtn}>
@@ -183,8 +184,7 @@ export default function RefundsOperationsPage() {
               refunds.map((r) => {
                 const isSelected = selectedRefund?.id === r.id;
                 const isPending =
-                  r.status === RefundStatus.REQUESTED ||
-                  r.status === RefundStatus.UNDER_REVIEW;
+                  r.status === RefundStatus.REQUESTED || r.status === RefundStatus.UNDER_REVIEW;
 
                 return (
                   <div
@@ -208,20 +208,25 @@ export default function RefundsOperationsPage() {
                             r.status === RefundStatus.COMPLETED
                               ? '#065F46'
                               : r.status === RefundStatus.REJECTED
-                              ? '#991B1B'
-                              : '#92400E',
+                                ? '#991B1B'
+                                : '#92400E',
                         }}
                       >
                         {r.status}
                       </span>
                     </div>
                     <div style={styles.refundAmountText}>
-                      Amount: <strong>{r.formattedAmount || formatPaiseToInr(r.amountPaise)}</strong>
+                      Amount:{' '}
+                      <strong>{r.formattedAmount || formatPaiseToInr(r.amountPaise)}</strong>
                     </div>
                     <div style={styles.reasonText}>Reason Code: {r.reasonCode}</div>
                     <div style={styles.cardMetaRow}>
                       <span>{new Date(r.createdAt).toLocaleDateString()}</span>
-                      {r.paymentAttemptId && <span>Payment: <code>{r.paymentAttemptId.slice(0, 10)}</code></span>}
+                      {r.paymentAttemptId && (
+                        <span>
+                          Payment: <code>{r.paymentAttemptId.slice(0, 10)}</code>
+                        </span>
+                      )}
                     </div>
                   </div>
                 );
@@ -236,25 +241,23 @@ export default function RefundsOperationsPage() {
                 <div style={styles.detailHeader}>
                   <div>
                     <h3 style={styles.detailTitle}>
-                      Refund #{selectedRefund.id.slice(0, 8)} • {selectedRefund.formattedAmount || formatPaiseToInr(selectedRefund.amountPaise)}
+                      Refund #{selectedRefund.id.slice(0, 8)} •{' '}
+                      {selectedRefund.formattedAmount ||
+                        formatPaiseToInr(selectedRefund.amountPaise)}
                     </h3>
                     <div style={styles.detailSub}>
-                      Order: <strong>{selectedRefund.publicOrderNo || selectedRefund.orderId}</strong> | Status: <strong>{selectedRefund.status}</strong>
+                      Order:{' '}
+                      <strong>{selectedRefund.publicOrderNo || selectedRefund.orderId}</strong> |
+                      Status: <strong>{selectedRefund.status}</strong>
                     </div>
                   </div>
                   {(selectedRefund.status === RefundStatus.REQUESTED ||
                     selectedRefund.status === RefundStatus.UNDER_REVIEW) && (
                     <div style={{ display: 'flex', gap: '8px' }}>
-                      <button
-                        onClick={() => setShowRejectModal(true)}
-                        style={styles.rejectBtn}
-                      >
+                      <button onClick={() => setShowRejectModal(true)} style={styles.rejectBtn}>
                         ✕ Reject
                       </button>
-                      <button
-                        onClick={() => setShowApprovalModal(true)}
-                        style={styles.approveBtn}
-                      >
+                      <button onClick={() => setShowApprovalModal(true)} style={styles.approveBtn}>
                         ✓ Approve & Execute Test Refund
                       </button>
                     </div>
@@ -283,7 +286,10 @@ export default function RefundsOperationsPage() {
                   </div>
                   <div style={styles.infoRow}>
                     <span>Amount (Integer Paise):</span>
-                    <strong>{selectedRefund.amountPaise} paise ({formatPaiseToInr(selectedRefund.amountPaise)})</strong>
+                    <strong>
+                      {selectedRefund.amountPaise} paise (
+                      {formatPaiseToInr(selectedRefund.amountPaise)})
+                    </strong>
                   </div>
                   <div style={styles.infoRow}>
                     <span>Idempotency Key:</span>
@@ -308,7 +314,10 @@ export default function RefundsOperationsPage() {
                 </div>
 
                 <div style={styles.ledgerNotice}>
-                  <strong>Financial Invariant:</strong> When approved, the system issues an idempotent refund through Razorpay Test Mode and simultaneously posts a balanced double-entry ledger journal debiting <code>vendor_payable</code> and crediting <code>gateway_clearing</code>.
+                  <strong>Financial Invariant:</strong> When approved, the system issues an
+                  idempotent refund through Razorpay Test Mode and simultaneously posts a balanced
+                  double-entry ledger journal debiting <code>vendor_payable</code> and crediting{' '}
+                  <code>gateway_clearing</code>.
                 </div>
               </div>
             ) : (
@@ -325,7 +334,10 @@ export default function RefundsOperationsPage() {
             <div style={styles.modalBox}>
               <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Confirm Refund Approval</h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
-                You are approving a refund of <strong>{selectedRefund && formatPaiseToInr(selectedRefund.amountPaise)}</strong>. This will execute the provider test adapter and post immutable entries to the PostgreSQL general ledger.
+                You are approving a refund of{' '}
+                <strong>{selectedRefund && formatPaiseToInr(selectedRefund.amountPaise)}</strong>.
+                This will execute the provider test adapter and post immutable entries to the
+                PostgreSQL general ledger.
               </p>
               <textarea
                 rows={3}
@@ -361,7 +373,8 @@ export default function RefundsOperationsPage() {
             <div style={styles.modalBox}>
               <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Reject Refund Request</h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
-                Provide the policy reason for rejecting this refund request. This will be preserved in the audit log.
+                Provide the policy reason for rejecting this refund request. This will be preserved
+                in the audit log.
               </p>
               <textarea
                 rows={3}

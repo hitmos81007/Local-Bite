@@ -1,7 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { AuditService } from '../auth/audit.service';
 import {
@@ -233,7 +230,11 @@ export class ReconciliationService {
     return {
       id: run.id,
       provider: run.provider,
-      runDate: run.runDate ? (typeof run.runDate.toISOString === 'function' ? run.runDate.toISOString() : String(run.runDate)) : new Date().toISOString(),
+      runDate: run.runDate
+        ? typeof run.runDate.toISOString === 'function'
+          ? run.runDate.toISOString()
+          : String(run.runDate)
+        : new Date().toISOString(),
       status: run.status,
       discrepancyCount: run.discrepancyCount,
       cases: (run.cases || []).map((c: any) => this.mapCaseToDto(c)),

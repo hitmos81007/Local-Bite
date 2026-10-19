@@ -51,7 +51,9 @@ export default function OnboardingStatusPage() {
       <div style={styles.container}>
         <div style={styles.card}>
           <h2 style={styles.title}>No Active Application</h2>
-          <p style={styles.desc}>You do not currently have a vendor onboarding application in progress.</p>
+          <p style={styles.desc}>
+            You do not currently have a vendor onboarding application in progress.
+          </p>
           <Link href="/onboarding" style={styles.primaryBtn}>
             Start Vendor Application
           </Link>
@@ -66,7 +68,13 @@ export default function OnboardingStatusPage() {
     <div style={styles.container}>
       <div style={styles.card}>
         <div style={styles.iconCircle(status)}>
-          {status === 'APPROVED' ? '✓' : status === 'REJECTED' ? '✕' : status === 'SUSPENDED' ? '⏸' : '⏳'}
+          {status === 'APPROVED'
+            ? '✓'
+            : status === 'REJECTED'
+              ? '✕'
+              : status === 'SUSPENDED'
+                ? '⏸'
+                : '⏳'}
         </div>
 
         <h1 style={styles.title}>Application Status: {status}</h1>
@@ -79,30 +87,44 @@ export default function OnboardingStatusPage() {
         {status === 'SUBMITTED' && (
           <div style={styles.infoAlert}>
             <p>
-              Your onboarding application has been submitted to the LocalBite Operations Review queue.
+              Your onboarding application has been submitted to the LocalBite Operations Review
+              queue.
             </p>
             <p style={{ fontSize: '13px', color: '#59635E', marginTop: '6px' }}>
-              Our compliance team reviews FSSAI credentials, outlet pickup location accuracy, and municipal trade authorizations within 24–48 business hours.
+              Our compliance team reviews FSSAI credentials, outlet pickup location accuracy, and
+              municipal trade authorizations within 24–48 business hours.
             </p>
           </div>
         )}
 
         {status === 'UNDER_REVIEW' && (
           <div style={styles.infoAlert}>
-            <p>
-              An operations officer is actively reviewing your food business application.
-            </p>
+            <p>An operations officer is actively reviewing your food business application.</p>
             <p style={{ fontSize: '13px', color: '#59635E', marginTop: '6px' }}>
-              We will notify you if any additional food safety documentation or location clarifications are required.
+              We will notify you if any additional food safety documentation or location
+              clarifications are required.
             </p>
           </div>
         )}
 
         {status === 'INFO_REQUIRED' && (
           <div style={styles.warningAlert}>
-            <p style={{ fontWeight: 700 }}>Additional Information Requested by Reviewing Officer:</p>
-            <div style={{ fontStyle: 'italic', margin: '8px 0', padding: '8px 12px', backgroundColor: '#FFFDF5', borderRadius: '6px' }}>
-              &ldquo;{vendor.reviewNotes || 'Please update your food license details or provide higher-resolution documentation.'}&rdquo;
+            <p style={{ fontWeight: 700 }}>
+              Additional Information Requested by Reviewing Officer:
+            </p>
+            <div
+              style={{
+                fontStyle: 'italic',
+                margin: '8px 0',
+                padding: '8px 12px',
+                backgroundColor: '#FFFDF5',
+                borderRadius: '6px',
+              }}
+            >
+              &ldquo;
+              {vendor.reviewNotes ||
+                'Please update your food license details or provide higher-resolution documentation.'}
+              &rdquo;
             </div>
             <Link href="/onboarding/business" style={styles.editBtn}>
               Update Application Details →
@@ -116,7 +138,8 @@ export default function OnboardingStatusPage() {
               Congratulations! Your vendor partnership is approved.
             </p>
             <p style={{ fontSize: '13px', marginTop: '6px' }}>
-              Your outlets are verified and your menu management console is ready. You can now build your dishes, configure opening hours, and manage stall staff.
+              Your outlets are verified and your menu management console is ready. You can now build
+              your dishes, configure opening hours, and manage stall staff.
             </p>
             <div style={{ marginTop: '20px' }}>
               <button
@@ -138,11 +161,23 @@ export default function OnboardingStatusPage() {
             <p style={{ fontSize: '13px', marginTop: '6px' }}>
               Reason recorded by reviewing officer:
             </p>
-            <div style={{ fontStyle: 'italic', margin: '8px 0', padding: '8px 12px', backgroundColor: '#FFF5F5', borderRadius: '6px' }}>
-              &ldquo;{vendor.rejectionReason || 'Food safety documentation did not meet regulatory standards.'}&rdquo;
+            <div
+              style={{
+                fontStyle: 'italic',
+                margin: '8px 0',
+                padding: '8px 12px',
+                backgroundColor: '#FFF5F5',
+                borderRadius: '6px',
+              }}
+            >
+              &ldquo;
+              {vendor.rejectionReason ||
+                'Food safety documentation did not meet regulatory standards.'}
+              &rdquo;
             </div>
             <p style={{ fontSize: '12px', color: '#6F7873' }}>
-              If you have updated valid credentials, you may revise your application or contact merchant partner support.
+              If you have updated valid credentials, you may revise your application or contact
+              merchant partner support.
             </p>
           </div>
         )}
@@ -201,8 +236,18 @@ const styles: Record<string, any> = {
     width: '64px',
     height: '64px',
     borderRadius: '50%',
-    backgroundColor: status === 'APPROVED' ? '#ECFDF3' : status === 'REJECTED' || status === 'SUSPENDED' ? '#FEF3F2' : '#FFF4EE',
-    color: status === 'APPROVED' ? '#027A48' : status === 'REJECTED' || status === 'SUSPENDED' ? '#B42318' : '#E94B2B',
+    backgroundColor:
+      status === 'APPROVED'
+        ? '#ECFDF3'
+        : status === 'REJECTED' || status === 'SUSPENDED'
+          ? '#FEF3F2'
+          : '#FFF4EE',
+    color:
+      status === 'APPROVED'
+        ? '#027A48'
+        : status === 'REJECTED' || status === 'SUSPENDED'
+          ? '#B42318'
+          : '#E94B2B',
     fontSize: '28px',
     display: 'flex',
     alignItems: 'center',

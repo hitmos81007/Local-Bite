@@ -162,13 +162,9 @@ export const ShoppingCartScreen: React.FC<ShoppingCartScreenProps> = ({
                     )}
 
                     {/* Customer Cooking Note */}
-                    {item.note && (
-                      <Text style={styles.itemNote}>📝 "{item.note}"</Text>
-                    )}
+                    {item.note && <Text style={styles.itemNote}>📝 "{item.note}"</Text>}
 
-                    <Text style={styles.itemPrice}>
-                      {formatPaiseToInr(item.lineTotalPaise)}
-                    </Text>
+                    <Text style={styles.itemPrice}>{formatPaiseToInr(item.lineTotalPaise)}</Text>
                   </View>
 
                   {/* Quantity Stepper */}

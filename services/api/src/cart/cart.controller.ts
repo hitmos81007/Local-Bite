@@ -105,10 +105,7 @@ export class CartController {
   }
 
   @Post('merge')
-  async mergeGuestCart(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: unknown,
-  ) {
+  async mergeGuestCart(@CurrentUser() user: AuthenticatedUser, @Body() body: unknown) {
     const parsed = MergeCartSchema.parse(body);
     return this.cartService.mergeGuestCart(user.id, parsed.guest_token);
   }

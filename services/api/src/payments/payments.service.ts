@@ -126,11 +126,7 @@ export class PaymentsService {
     }
 
     // 7. Atomically finalize order, quote, outbox, and post balanced ledger entries
-    return this.finalizeOrderAndAccounting(
-      paymentAttempt,
-      dto.razorpayPaymentId,
-      userId,
-    );
+    return this.finalizeOrderAndAccounting(paymentAttempt, dto.razorpayPaymentId, userId);
   }
 
   /**
@@ -451,10 +447,7 @@ export class PaymentsService {
    */
   async handleWebhook(rawBody: string, signature: string) {
     // 1. Verify Webhook Signature
-    const isValid = this.razorpayAdapter.verifyWebhookSignature(
-      rawBody,
-      signature,
-    );
+    const isValid = this.razorpayAdapter.verifyWebhookSignature(rawBody, signature);
     if (!isValid) {
       throw new BadRequestException({
         code: 'INVALID_WEBHOOK_SIGNATURE',
@@ -464,16 +457,11 @@ export class PaymentsService {
 
     const payload = JSON.parse(rawBody);
     const eventType = payload.event;
-    const bodySha256 = crypto
-      .createHash('sha256')
-      .update(rawBody)
-      .digest('hex');
+    const bodySha256 = crypto.createHash('sha256').update(rawBody).digest('hex');
 
     // Deduplicate event ID
     const providerEventId =
-      payload.event_id ||
-      payload.payload?.payment?.entity?.id ||
-      bodySha256.substring(0, 32);
+      payload.event_id || payload.payload?.payment?.entity?.id || bodySha256.substring(0, 32);
 
     const existingEvent = await this.prisma.paymentProviderEvent.findUnique({
       where: {

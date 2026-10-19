@@ -80,7 +80,9 @@ export default function VendorNav({ children, activeOutletStatus }: VendorNavPro
           )}
 
           <div style={styles.userProfile}>
-            <span style={styles.userName}>{user?.displayName || user?.phoneE164 || 'Merchant'}</span>
+            <span style={styles.userName}>
+              {user?.displayName || user?.phoneE164 || 'Merchant'}
+            </span>
             <button
               onClick={() => {
                 logout();
@@ -106,7 +108,9 @@ export default function VendorNav({ children, activeOutletStatus }: VendorNavPro
           <nav style={styles.navGroup}>
             <div style={styles.navSectionHeader}>OPERATIONS</div>
             {navItems.map((item) => {
-              const isActive = pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href));
+              const isActive =
+                pathname === item.href ||
+                (item.href !== '/dashboard' && pathname.startsWith(item.href));
               return (
                 <Link
                   key={item.href}

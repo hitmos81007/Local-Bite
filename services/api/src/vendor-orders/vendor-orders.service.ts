@@ -148,10 +148,7 @@ export class VendorOrdersService {
   /**
    * Retrieves full vendor order details with items, customizations, and operational timeline.
    */
-  async getOrderDetails(
-    user: AuthenticatedUser,
-    orderId: string,
-  ): Promise<VendorOrderDto> {
+  async getOrderDetails(user: AuthenticatedUser, orderId: string): Promise<VendorOrderDto> {
     const order = await this.prisma.order.findUnique({
       where: { id: orderId },
       include: {
@@ -344,9 +341,7 @@ export class VendorOrdersService {
     }
 
     const reasonCode = (dto.reasonCode || (dto as any).reason_code || 'other') as string;
-    const rejectionText = dto.reason
-      ? `${reasonCode}: ${dto.reason}`
-      : reasonCode;
+    const rejectionText = dto.reason ? `${reasonCode}: ${dto.reason}` : reasonCode;
 
     await this.prisma.runInTransaction(async (tx) => {
       const updateRes = await tx.order.updateMany({
@@ -661,10 +656,7 @@ export class VendorOrdersService {
   /**
    * Retrieves operational summary metrics for a vendor outlet.
    */
-  async getOrderSummary(
-    user: AuthenticatedUser,
-    outletId: string,
-  ): Promise<VendorOrderSummaryDto> {
+  async getOrderSummary(user: AuthenticatedUser, outletId: string): Promise<VendorOrderSummaryDto> {
     const outlet = await this.prisma.outlet.findUnique({
       where: { id: outletId },
       include: { vendor: true },
@@ -902,8 +894,7 @@ export class VendorOrdersService {
       unacceptedOverdue: unacceptedOverdue.map((o) => this.mapToVendorOrderDto(o)),
       rejectedPrepaid: rejectedPrepaid.map((o) => this.mapToVendorOrderDto(o)),
       longPreparing: longPreparing.map((o) => this.mapToVendorOrderDto(o)),
-      totalExceptions:
-        unacceptedOverdue.length + rejectedPrepaid.length + longPreparing.length,
+      totalExceptions: unacceptedOverdue.length + rejectedPrepaid.length + longPreparing.length,
     };
   }
 
@@ -1023,31 +1014,23 @@ export class VendorOrdersService {
       note: i.note || undefined,
     }));
 
-    const timeline: OrderTimelineEventDto[] = (order.statusEvents || []).map(
-      (ev: any) => ({
-        status: ev.toStatus.toLowerCase(),
-        occurredAt: ev.occurredAt.toISOString(),
-        reasonCode: ev.reasonCode || undefined,
-        actorKind: ev.actorKind || undefined,
-        metadata: ev.metadataJson || undefined,
-      }),
-    );
+    const timeline: OrderTimelineEventDto[] = (order.statusEvents || []).map((ev: any) => ({
+      status: ev.toStatus.toLowerCase(),
+      occurredAt: ev.occurredAt.toISOString(),
+      reasonCode: ev.reasonCode || undefined,
+      actorKind: ev.actorKind || undefined,
+      metadata: ev.metadataJson || undefined,
+    }));
 
     // Extract accepted prep time if recorded in statusEvents
-    const acceptedEvent = order.statusEvents?.find(
-      (e: any) => e.toStatus === 'ACCEPTED',
-    );
+    const acceptedEvent = order.statusEvents?.find((e: any) => e.toStatus === 'ACCEPTED');
     const estimatedPrepMinutes =
-      (acceptedEvent?.metadataJson as any)?.prepTimeMinutes ??
-      order.outlet?.prepMinutes ??
-      15;
+      (acceptedEvent?.metadataJson as any)?.prepTimeMinutes ?? order.outlet?.prepMinutes ?? 15;
 
     // Mask phone number for privacy: "+91 98*** **210"
     let phoneMasked: string | null = null;
     const phone =
-      addressSnapshot.phoneE164 ||
-      addressSnapshot.phone_e164 ||
-      order.customer?.phoneE164;
+      addressSnapshot.phoneE164 || addressSnapshot.phone_e164 || order.customer?.phoneE164;
     if (phone && phone.length >= 8) {
       phoneMasked = `${phone.slice(0, 5)}*** **${phone.slice(-3)}`;
     }
@@ -1067,8 +1050,8 @@ export class VendorOrdersService {
       },
       outletId: order.outletId,
       outletName: order.outlet?.name || '',
-      status: (order.status.toLowerCase() as OrderStatus),
-      paymentStatus: (order.paymentStatus.toLowerCase() as PaymentStatus),
+      status: order.status.toLowerCase() as OrderStatus,
+      paymentStatus: order.paymentStatus.toLowerCase() as PaymentStatus,
       fulfillmentStatus: (order.fulfillmentStatus || 'pending').toLowerCase(),
       foodSubtotalPaise: Number(order.foodSubtotalPaise),
       packagingPaise: Number(order.packagingPaise),

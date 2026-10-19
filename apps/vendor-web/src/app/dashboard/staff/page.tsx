@@ -36,7 +36,9 @@ export default function VendorStaffPage() {
         </div>
 
         <button
-          onClick={() => alert('Staff invitation via SMS will be enabled for multiple stall managers.')}
+          onClick={() =>
+            alert('Staff invitation via SMS will be enabled for multiple stall managers.')
+          }
           style={styles.primaryBtn}
         >
           + Invite Team Member
@@ -93,13 +95,15 @@ export default function VendorStaffPage() {
           <div style={styles.roleItem}>
             <strong style={{ color: '#E94B2B' }}>Stall Owner</strong>
             <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#59635E' }}>
-              Full control over bank accounts, legal onboarding, menu pricing, stall pause, and staff invitations.
+              Full control over bank accounts, legal onboarding, menu pricing, stall pause, and
+              staff invitations.
             </p>
           </div>
           <div style={styles.roleItem}>
             <strong style={{ color: '#1B2420' }}>Stall Manager</strong>
             <p style={{ margin: '4px 0 0', fontSize: '12px', color: '#59635E' }}>
-              Can update menu item availability, toggle pause during rush hours, and edit dish descriptions.
+              Can update menu item availability, toggle pause during rush hours, and edit dish
+              descriptions.
             </p>
           </div>
           <div style={styles.roleItem}>

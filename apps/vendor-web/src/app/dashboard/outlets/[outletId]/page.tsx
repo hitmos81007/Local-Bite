@@ -128,7 +128,8 @@ export default function EditOutletPage() {
         <div>
           <h1 style={styles.title}>Edit Stall Configuration</h1>
           <p style={styles.subtitle}>
-            Adjust physical stall coordinates, hyperlocal delivery radius, and order volume throughput.
+            Adjust physical stall coordinates, hyperlocal delivery radius, and order volume
+            throughput.
           </p>
         </div>
 
@@ -164,7 +165,11 @@ export default function EditOutletPage() {
                 <input
                   type="text"
                   disabled
-                  value={outletType === 'FOOD_TRUCK' ? 'Food Truck / Mobile Cart' : 'Fixed Street Food Stall'}
+                  value={
+                    outletType === 'FOOD_TRUCK'
+                      ? 'Food Truck / Mobile Cart'
+                      : 'Fixed Street Food Stall'
+                  }
                   style={{ ...styles.input, backgroundColor: '#F0F4F2', cursor: 'not-allowed' }}
                 />
               </div>
@@ -245,7 +250,9 @@ export default function EditOutletPage() {
                   type="number"
                   step="0.000001"
                   value={longitude}
-                  onChange={(e) => setLongitude(e.target.value === '' ? '' : Number(e.target.value))}
+                  onChange={(e) =>
+                    setLongitude(e.target.value === '' ? '' : Number(e.target.value))
+                  }
                   style={styles.input}
                 />
               </div>
@@ -302,11 +309,7 @@ export default function EditOutletPage() {
             <Link href="/dashboard/outlets" style={styles.cancelLink}>
               Cancel
             </Link>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              style={styles.submitBtn(isSubmitting)}
-            >
+            <button type="submit" disabled={isSubmitting} style={styles.submitBtn(isSubmitting)}>
               {isSubmitting ? 'Saving Changes...' : 'Save Outlet Parameters'}
             </button>
           </div>

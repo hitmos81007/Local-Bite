@@ -203,10 +203,7 @@ export class RiderApiClient {
   }
 
   static async getPayouts(token: string | null) {
-    const res = await this.request<{ status: string; payouts: any[] }>(
-      '/v1/rider/payouts',
-      token,
-    );
+    const res = await this.request<{ status: string; payouts: any[] }>('/v1/rider/payouts', token);
     return res.payouts || [];
   }
 }

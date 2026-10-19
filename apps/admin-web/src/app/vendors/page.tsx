@@ -38,7 +38,9 @@ export default function AdminVendorsPage() {
 
   // Review Drawer / Modal
   const [activeVendor, setActiveVendor] = useState<VendorApplication | null>(null);
-  const [reviewAction, setReviewAction] = useState<'approve' | 'reject' | 'request_info' | 'suspend'>('approve');
+  const [reviewAction, setReviewAction] = useState<
+    'approve' | 'reject' | 'request_info' | 'suspend'
+  >('approve');
   const [reviewNotes, setReviewNotes] = useState('');
   const [rejectionReason, setRejectionReason] = useState('');
   const [commissionBps, setCommissionBps] = useState<number>(1200);
@@ -189,7 +191,8 @@ export default function AdminVendorsPage() {
           <div>
             <h2 style={styles.pageTitle}>Vendor Onboarding Review Console</h2>
             <p style={styles.pageSub}>
-              Review street food stall applications, inspect FSSAI 14-digit licenses, verify GPS locations, and set commercial commission rates.
+              Review street food stall applications, inspect FSSAI 14-digit licenses, verify GPS
+              locations, and set commercial commission rates.
             </p>
           </div>
 
@@ -246,9 +249,12 @@ export default function AdminVendorsPage() {
                   return (
                     <tr key={v.id} style={styles.tr}>
                       <td style={styles.td}>
-                        <strong style={{ fontSize: '15px', color: '#1B2420' }}>{v.displayName}</strong>
+                        <strong style={{ fontSize: '15px', color: '#1B2420' }}>
+                          {v.displayName}
+                        </strong>
                         <div style={styles.smallMeta}>
-                          Applied: {new Date(v.createdAt).toLocaleDateString()} • Phone: {v.contactPhone || 'N/A'}
+                          Applied: {new Date(v.createdAt).toLocaleDateString()} • Phone:{' '}
+                          {v.contactPhone || 'N/A'}
                         </div>
                       </td>
 
@@ -260,7 +266,8 @@ export default function AdminVendorsPage() {
                       <td style={styles.td}>
                         <div>{v.operatingCity || 'Bengaluru'}</div>
                         <span style={styles.outletCountTag}>
-                          🏪 {v.outlets?.length || 0} {v.outlets?.length === 1 ? 'outlet' : 'outlets'}
+                          🏪 {v.outlets?.length || 0}{' '}
+                          {v.outlets?.length === 1 ? 'outlet' : 'outlets'}
                         </span>
                       </td>
 
@@ -282,16 +289,11 @@ export default function AdminVendorsPage() {
                       </td>
 
                       <td style={styles.td}>
-                        <span style={styles.statusBadge(status)}>
-                          {status}
-                        </span>
+                        <span style={styles.statusBadge(status)}>{status}</span>
                       </td>
 
                       <td style={styles.td}>
-                        <button
-                          onClick={() => handleOpenReview(v)}
-                          style={styles.reviewBtn}
-                        >
+                        <button onClick={() => handleOpenReview(v)} style={styles.reviewBtn}>
                           Inspect & Decide ⚙️
                         </button>
                       </td>
@@ -404,10 +406,30 @@ export default function AdminVendorsPage() {
                   <label style={styles.formLabel}>Select Decision Action</label>
                   <div style={styles.actionRadioGrid}>
                     {[
-                      { val: 'approve', label: '✓ Approve Application', color: '#166534', bg: '#DCFCE7' },
-                      { val: 'request_info', label: '⚠️ Request More Info', color: '#92400E', bg: '#FEF3C7' },
-                      { val: 'reject', label: '✕ Reject Application', color: '#991B1B', bg: '#FEE2E2' },
-                      { val: 'suspend', label: '⏸ Suspend Vendor', color: '#6B7280', bg: '#F3F4F6' },
+                      {
+                        val: 'approve',
+                        label: '✓ Approve Application',
+                        color: '#166534',
+                        bg: '#DCFCE7',
+                      },
+                      {
+                        val: 'request_info',
+                        label: '⚠️ Request More Info',
+                        color: '#92400E',
+                        bg: '#FEF3C7',
+                      },
+                      {
+                        val: 'reject',
+                        label: '✕ Reject Application',
+                        color: '#991B1B',
+                        bg: '#FEE2E2',
+                      },
+                      {
+                        val: 'suspend',
+                        label: '⏸ Suspend Vendor',
+                        color: '#6B7280',
+                        bg: '#F3F4F6',
+                      },
                     ].map((act) => (
                       <button
                         key={act.val}
@@ -429,7 +451,9 @@ export default function AdminVendorsPage() {
 
                 {reviewAction === 'approve' && (
                   <div style={styles.formGroup}>
-                    <label style={styles.formLabel}>Contracted Commission Rate (Basis Points)</label>
+                    <label style={styles.formLabel}>
+                      Contracted Commission Rate (Basis Points)
+                    </label>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                       <input
                         type="number"
@@ -486,7 +510,9 @@ export default function AdminVendorsPage() {
                     disabled={isSubmittingReview}
                     style={styles.submitDecisionBtn(reviewAction, isSubmittingReview)}
                   >
-                    {isSubmittingReview ? 'Executing Decision...' : `Confirm ${reviewAction.toUpperCase()}`}
+                    {isSubmittingReview
+                      ? 'Executing Decision...'
+                      : `Confirm ${reviewAction.toUpperCase()}`}
                   </button>
                 </div>
               </form>

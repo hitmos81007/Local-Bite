@@ -26,7 +26,12 @@ import {
 
 @Controller('v1/finance/reconciliation')
 @UseGuards(FirebaseAuthGuard, RolesGuard)
-@Roles(RoleType.SUPER_ADMIN, RoleType.FINANCE_ADMIN, RoleType.FINANCE_ANALYST, RoleType.FINANCE_APPROVER)
+@Roles(
+  RoleType.SUPER_ADMIN,
+  RoleType.FINANCE_ADMIN,
+  RoleType.FINANCE_ANALYST,
+  RoleType.FINANCE_APPROVER,
+)
 export class ReconciliationController {
   constructor(private readonly reconciliationService: ReconciliationService) {}
 
@@ -45,11 +50,7 @@ export class ReconciliationController {
     const provider = parsed.success ? parsed.data.provider : 'razorpay';
     const runDate = parsed.success ? new Date(parsed.data.runDate) : new Date();
 
-    const run = await this.reconciliationService.executeReconciliationRun(
-      provider,
-      runDate,
-      user,
-    );
+    const run = await this.reconciliationService.executeReconciliationRun(provider, runDate, user);
 
     return { status: 'ok', run };
   }

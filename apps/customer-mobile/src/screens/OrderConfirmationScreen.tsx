@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { colors, spacing, radii } from '@localbite/design-tokens';
 import { PaymentVerificationResponseDto } from '@localbite/shared-types';
 
@@ -20,7 +14,8 @@ export const OrderConfirmationScreen: React.FC<OrderConfirmationScreenProps> = (
   onViewOrderDetails,
   onBackToHome,
 }) => {
-  const orderNumber = confirmationData.publicOrderNo || confirmationData.orderId.substring(0, 8).toUpperCase();
+  const orderNumber =
+    confirmationData.publicOrderNo || confirmationData.orderId.substring(0, 8).toUpperCase();
 
   return (
     <View style={styles.container}>
@@ -63,11 +58,13 @@ export const OrderConfirmationScreen: React.FC<OrderConfirmationScreenProps> = (
         <View style={styles.statusCard}>
           <Text style={styles.statusStepTitle}>⏳ Waiting for Vendor Acceptance</Text>
           <Text style={styles.statusStepDesc}>
-            The street food stall or kitchen has received your order request and will review it shortly.
+            The street food stall or kitchen has received your order request and will review it
+            shortly.
           </Text>
           <View style={styles.truthBox}>
             <Text style={styles.truthText}>
-              ℹ️ LocalBite Real-Time Policy: Rider dispatch and preparation updates will begin once the vendor accepts your order in Phase 07.
+              ℹ️ LocalBite Real-Time Policy: Rider dispatch and preparation updates will begin once
+              the vendor accepts your order in Phase 07.
             </Text>
           </View>
         </View>
@@ -81,11 +78,7 @@ export const OrderConfirmationScreen: React.FC<OrderConfirmationScreenProps> = (
           <Text style={styles.viewDetailsBtnText}>View Full Order Details</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity
-          style={styles.homeBtn}
-          onPress={onBackToHome}
-          activeOpacity={0.8}
-        >
+        <TouchableOpacity style={styles.homeBtn} onPress={onBackToHome} activeOpacity={0.8}>
           <Text style={styles.homeBtnText}>Back to Home</Text>
         </TouchableOpacity>
       </ScrollView>

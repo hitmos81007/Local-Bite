@@ -1,20 +1,9 @@
-import {
-  Controller,
-  Post,
-  Get,
-  Patch,
-  Body,
-  Param,
-  UseGuards,
-} from '@nestjs/common';
+import { Controller, Post, Get, Patch, Body, Param, UseGuards } from '@nestjs/common';
 import { VendorService } from './vendor.service';
 import { FirebaseAuthGuard } from '../auth/guards/firebase-auth.guard';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { AuthenticatedUser } from '@localbite/shared-types';
-import {
-  CreateVendorDraft,
-  UpdateVendorDraft,
-} from '@localbite/shared-validation';
+import { CreateVendorDraft, UpdateVendorDraft } from '@localbite/shared-validation';
 
 @Controller('v1/vendor-onboarding')
 @UseGuards(FirebaseAuthGuard)
@@ -22,10 +11,7 @@ export class VendorOnboardingController {
   constructor(private readonly vendorService: VendorService) {}
 
   @Post('draft')
-  async createDraft(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: CreateVendorDraft,
-  ) {
+  async createDraft(@CurrentUser() user: AuthenticatedUser, @Body() body: CreateVendorDraft) {
     return this.vendorService.createDraft(user, body);
   }
 
@@ -35,10 +21,7 @@ export class VendorOnboardingController {
   }
 
   @Get(':vendorId')
-  async getVendorById(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('vendorId') vendorId: string,
-  ) {
+  async getVendorById(@CurrentUser() user: AuthenticatedUser, @Param('vendorId') vendorId: string) {
     return this.vendorService.getVendorProfile(user, vendorId);
   }
 
@@ -72,7 +55,8 @@ export class VendorOnboardingController {
   async uploadComplianceDoc(
     @CurrentUser() user: AuthenticatedUser,
     @Param('vendorId') vendorId: string,
-    @Body() body: {
+    @Body()
+    body: {
       documentType: string;
       encryptedObjectKey: string;
       issuingAuthority?: string;

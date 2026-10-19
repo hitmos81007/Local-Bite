@@ -1,11 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  Query,
-  UseGuards,
-  Req,
-} from '@nestjs/common';
+import { Controller, Get, Param, Query, UseGuards, Req } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 import { FirebaseAuthGuard } from '../auth/guards/firebase-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -30,18 +23,12 @@ export class OrdersController {
   }
 
   @Get(':orderId')
-  async getOrderDetails(
-    @Req() req: any,
-    @Param('orderId') orderId: string,
-  ) {
+  async getOrderDetails(@Req() req: any, @Param('orderId') orderId: string) {
     return this.ordersService.getOrderDetails(req.user.id, orderId);
   }
 
   @Get(':orderId/status')
-  async getOrderStatus(
-    @Req() req: any,
-    @Param('orderId') orderId: string,
-  ) {
+  async getOrderStatus(@Req() req: any, @Param('orderId') orderId: string) {
     return this.ordersService.getOrderStatus(req.user.id, orderId);
   }
 }

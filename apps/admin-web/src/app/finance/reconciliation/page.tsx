@@ -89,7 +89,9 @@ export default function FinancialReconciliationPage() {
       });
 
       if (res.ok) {
-        setActionSuccess('Reconciliation run executed. Matched transactions and flagged discrepancies.');
+        setActionSuccess(
+          'Reconciliation run executed. Matched transactions and flagged discrepancies.',
+        );
         fetchReconciliationData();
       } else {
         const err = await res.json();
@@ -148,7 +150,8 @@ export default function FinancialReconciliationPage() {
           <div>
             <h2 style={styles.pageTitle}>Daily Financial Reconciliation & Discrepancy Cases</h2>
             <p style={styles.pageSub}>
-              Compares captured customer payments against internal orders, gateway fees, settlement batches, and ledger journals.
+              Compares captured customer payments against internal orders, gateway fees, settlement
+              batches, and ledger journals.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '12px' }}>
@@ -190,7 +193,9 @@ export default function FinancialReconciliationPage() {
                       {run.status.toUpperCase()}
                     </span>
                   </div>
-                  <div style={styles.runDate}>Run Date: {new Date(run.runDate).toLocaleDateString()}</div>
+                  <div style={styles.runDate}>
+                    Run Date: {new Date(run.runDate).toLocaleDateString()}
+                  </div>
                   <div style={styles.discrepancyCount}>
                     Discrepancies Flagged: <strong>{run.discrepancyCount}</strong>
                   </div>
@@ -210,7 +215,9 @@ export default function FinancialReconciliationPage() {
             {loading ? (
               <div style={styles.subtleText}>Loading discrepancy cases...</div>
             ) : cases.length === 0 ? (
-              <div style={styles.emptyBox}>✓ Zero open discrepancy cases. All payments, orders, and settlements match.</div>
+              <div style={styles.emptyBox}>
+                ✓ Zero open discrepancy cases. All payments, orders, and settlements match.
+              </div>
             ) : (
               cases.map((c) => {
                 const isSelected = selectedCase?.id === c.id;
@@ -228,7 +235,9 @@ export default function FinancialReconciliationPage() {
                     }}
                   >
                     <div style={styles.caseTop}>
-                      <span style={styles.caseTypeBadge}>{c.discrepancyType.replace(/_/g, ' ')}</span>
+                      <span style={styles.caseTypeBadge}>
+                        {c.discrepancyType.replace(/_/g, ' ')}
+                      </span>
                       <span
                         style={{
                           ...styles.caseStatusBadge,
@@ -242,8 +251,12 @@ export default function FinancialReconciliationPage() {
                       Reference: <code>{c.referenceId}</code>
                     </div>
                     <div style={styles.amountCompareRow}>
-                      <span>Expected: <strong>{formatPaiseToInr(c.expectedPaise)}</strong></span>
-                      <span>Observed: <strong>{formatPaiseToInr(c.observedPaise)}</strong></span>
+                      <span>
+                        Expected: <strong>{formatPaiseToInr(c.expectedPaise)}</strong>
+                      </span>
+                      <span>
+                        Observed: <strong>{formatPaiseToInr(c.observedPaise)}</strong>
+                      </span>
                     </div>
                   </div>
                 );
@@ -258,10 +271,12 @@ export default function FinancialReconciliationPage() {
                 <div style={styles.detailHeader}>
                   <div>
                     <h3 style={styles.detailTitle}>
-                      Case #{selectedCase.id.slice(0, 8)} • {selectedCase.discrepancyType.replace(/_/g, ' ')}
+                      Case #{selectedCase.id.slice(0, 8)} •{' '}
+                      {selectedCase.discrepancyType.replace(/_/g, ' ')}
                     </h3>
                     <div style={styles.detailSub}>
-                      Reference: <code>{selectedCase.referenceId}</code> | Status: <strong>{selectedCase.status.toUpperCase()}</strong>
+                      Reference: <code>{selectedCase.referenceId}</code> | Status:{' '}
+                      <strong>{selectedCase.status.toUpperCase()}</strong>
                     </div>
                   </div>
 
@@ -291,7 +306,9 @@ export default function FinancialReconciliationPage() {
                   <div style={styles.infoRow}>
                     <span>Discrepancy Difference:</span>
                     <strong style={{ color: '#F87171' }}>
-                      {formatPaiseToInr(Math.abs(selectedCase.expectedPaise - selectedCase.observedPaise))}
+                      {formatPaiseToInr(
+                        Math.abs(selectedCase.expectedPaise - selectedCase.observedPaise),
+                      )}
                     </strong>
                   </div>
                   {selectedCase.resolutionNotes && (
@@ -305,12 +322,16 @@ export default function FinancialReconciliationPage() {
                 </div>
 
                 <div style={styles.noticeBox}>
-                  <strong>Reconciliation Policy:</strong> Never balance differences by directly altering historical order records. All discrepancies must be investigated in the payment provider portal and reconciled using adjusting double-entry ledger journals.
+                  <strong>Reconciliation Policy:</strong> Never balance differences by directly
+                  altering historical order records. All discrepancies must be investigated in the
+                  payment provider portal and reconciled using adjusting double-entry ledger
+                  journals.
                 </div>
               </div>
             ) : (
               <div style={styles.noSelectedBox}>
-                Select a discrepancy case from the queue to inspect expected vs observed amounts and record resolution.
+                Select a discrepancy case from the queue to inspect expected vs observed amounts and
+                record resolution.
               </div>
             )}
           </div>
@@ -320,7 +341,9 @@ export default function FinancialReconciliationPage() {
         {showResolveModal && (
           <div style={styles.modalOverlay}>
             <div style={styles.modalBox}>
-              <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Resolve Reconciliation Discrepancy</h3>
+              <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>
+                Resolve Reconciliation Discrepancy
+              </h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
                 Document the investigation result and authorized corrective action taken.
               </p>
@@ -333,7 +356,9 @@ export default function FinancialReconciliationPage() {
                 >
                   <option value="ADJUSTMENT_POSTED">Compensating Ledger Adjustment Posted</option>
                   <option value="GATEWAY_FEE_VERIFIED">Gateway Service Fee Reconciled</option>
-                  <option value="FALSE_POSITIVE_CLEARED">Verified External Evidence (False Positive)</option>
+                  <option value="FALSE_POSITIVE_CLEARED">
+                    Verified External Evidence (False Positive)
+                  </option>
                   <option value="DISPUTE_RAISED">Gateway Dispute / Chargeback Ticket Raised</option>
                 </select>
               </div>

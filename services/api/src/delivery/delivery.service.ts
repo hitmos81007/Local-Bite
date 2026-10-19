@@ -70,13 +70,7 @@ export class DeliveryService {
         deliveryTasks: {
           where: {
             status: {
-              in: [
-                'OFFERED',
-                'ACCEPTED',
-                'ARRIVED_PICKUP',
-                'PICKED_UP',
-                'ARRIVED_DROPOFF',
-              ],
+              in: ['OFFERED', 'ACCEPTED', 'ARRIVED_PICKUP', 'PICKED_UP', 'ARRIVED_DROPOFF'],
             },
           },
         },
@@ -337,13 +331,7 @@ export class DeliveryService {
         deliveryTasks: {
           none: {
             status: {
-              in: [
-                'OFFERED',
-                'ACCEPTED',
-                'ARRIVED_PICKUP',
-                'PICKED_UP',
-                'ARRIVED_DROPOFF',
-              ],
+              in: ['OFFERED', 'ACCEPTED', 'ARRIVED_PICKUP', 'PICKED_UP', 'ARRIVED_DROPOFF'],
             },
           },
         },
@@ -502,12 +490,7 @@ export class DeliveryService {
         deliveryTasks: {
           where: {
             status: {
-              in: [
-                'ACCEPTED',
-                'ARRIVED_PICKUP',
-                'PICKED_UP',
-                'ARRIVED_DROPOFF',
-              ],
+              in: ['ACCEPTED', 'ARRIVED_PICKUP', 'PICKED_UP', 'ARRIVED_DROPOFF'],
             },
           },
         },
@@ -786,7 +769,8 @@ export class DeliveryService {
     if (task.verificationAttempts >= 5) {
       throw new ForbiddenException({
         code: 'VERIFICATION_ATTEMPTS_EXCEEDED',
-        message: 'Maximum pickup verification attempts exceeded. Please contact operations support.',
+        message:
+          'Maximum pickup verification attempts exceeded. Please contact operations support.',
       });
     }
 
@@ -1080,11 +1064,7 @@ export class DeliveryService {
   /**
    * Reports an operational delivery exception or problem.
    */
-  async reportDeliveryIssue(
-    userId: string,
-    taskId: string,
-    dto: ReportDeliveryIssueDto,
-  ) {
+  async reportDeliveryIssue(userId: string, taskId: string, dto: ReportDeliveryIssueDto) {
     const rider = await this.prisma.rider.findUnique({ where: { userId } });
     if (!rider) {
       throw new NotFoundException({
@@ -1170,9 +1150,7 @@ export class DeliveryService {
       deliveredAt: t.deliveredAt?.toISOString() || t.createdAt.toISOString(),
       distanceMeters: t.distanceMeters,
       payPaise: Number(t.finalRiderPayPaise || t.expectedRiderPayPaise || 0n),
-      formattedPay: formatPaiseToInr(
-        Number(t.finalRiderPayPaise || t.expectedRiderPayPaise || 0n),
-      ),
+      formattedPay: formatPaiseToInr(Number(t.finalRiderPayPaise || t.expectedRiderPayPaise || 0n)),
     }));
   }
 
@@ -1227,9 +1205,7 @@ export class DeliveryService {
       outletName: t.order.outlet.name,
       deliveredAt: t.deliveredAt?.toISOString() || t.createdAt.toISOString(),
       payPaise: Number(t.finalRiderPayPaise || t.expectedRiderPayPaise || 0n),
-      formattedPay: formatPaiseToInr(
-        Number(t.finalRiderPayPaise || t.expectedRiderPayPaise || 0n),
-      ),
+      formattedPay: formatPaiseToInr(Number(t.finalRiderPayPaise || t.expectedRiderPayPaise || 0n)),
     }));
 
     return {
@@ -1328,7 +1304,8 @@ export class DeliveryService {
       milestoneDesc = order.rejectionReason || 'Order could not be fulfilled.';
     } else if (task?.status === 'ARRIVED_DROPOFF') {
       milestone = 'Partner Arrived';
-      milestoneDesc = 'Your delivery partner has arrived at your location. Share your OTP to collect food.';
+      milestoneDesc =
+        'Your delivery partner has arrived at your location. Share your OTP to collect food.';
     } else if (order.status === 'EN_ROUTE' || task?.status === 'PICKED_UP') {
       milestone = 'Out for Delivery';
       milestoneDesc = 'Your delivery partner has picked up your order and is heading your way.';
@@ -1486,11 +1463,7 @@ export class DeliveryService {
   /**
    * Admin manual reassignment of an active delivery with audit trail.
    */
-  async adminReassignDelivery(
-    taskId: string,
-    dto: AdminReassignDeliveryDto,
-    adminUserId: string,
-  ) {
+  async adminReassignDelivery(taskId: string, dto: AdminReassignDeliveryDto, adminUserId: string) {
     const task = await this.prisma.deliveryTask.findUnique({
       where: { id: taskId },
     });
@@ -1600,9 +1573,7 @@ export class DeliveryService {
       })),
       orderTotalPaise: Number(task.order.totalPaise),
       expectedPayPaise: Number(task.expectedRiderPayPaise || 4000n),
-      formattedExpectedPay: formatPaiseToInr(
-        Number(task.expectedRiderPayPaise || 4000n),
-      ),
+      formattedExpectedPay: formatPaiseToInr(Number(task.expectedRiderPayPaise || 4000n)),
       pickupCode: task.pickupCode,
       distanceMeters: task.distanceMeters,
       estimatedDurationSecs: task.estimatedDurationSecs,

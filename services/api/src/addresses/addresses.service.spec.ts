@@ -1,6 +1,4 @@
-import {
-  NotFoundException,
-} from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
 import { AddressesService } from './addresses.service';
 
 describe('AddressesService', () => {

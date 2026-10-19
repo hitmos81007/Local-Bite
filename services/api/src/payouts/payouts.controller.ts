@@ -13,11 +13,7 @@ import { FirebaseAuthGuard } from '../auth/guards/firebase-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import {
-  RoleType,
-  AuthenticatedUser,
-  PayoutBatchDto,
-} from '@localbite/shared-types';
+import { RoleType, AuthenticatedUser, PayoutBatchDto } from '@localbite/shared-types';
 import {
   PreparePayoutBatchSchema,
   ApprovePayoutBatchSchema,
@@ -34,7 +30,12 @@ export class PayoutsController {
   // =========================================================================
 
   @Get('v1/finance/payout-batches')
-  @Roles(RoleType.SUPER_ADMIN, RoleType.FINANCE_ADMIN, RoleType.FINANCE_ANALYST, RoleType.FINANCE_APPROVER)
+  @Roles(
+    RoleType.SUPER_ADMIN,
+    RoleType.FINANCE_ADMIN,
+    RoleType.FINANCE_ANALYST,
+    RoleType.FINANCE_APPROVER,
+  )
   async listPayoutBatches(
     @Query('type') type?: 'vendor' | 'rider',
     @Query('status') status?: string,
@@ -56,7 +57,12 @@ export class PayoutsController {
   }
 
   @Get('v1/finance/payout-batches/:id')
-  @Roles(RoleType.SUPER_ADMIN, RoleType.FINANCE_ADMIN, RoleType.FINANCE_ANALYST, RoleType.FINANCE_APPROVER)
+  @Roles(
+    RoleType.SUPER_ADMIN,
+    RoleType.FINANCE_ADMIN,
+    RoleType.FINANCE_ANALYST,
+    RoleType.FINANCE_APPROVER,
+  )
   async getPayoutBatch(
     @Param('id') batchId: string,
   ): Promise<{ status: string; batch: PayoutBatchDto }> {
@@ -126,11 +132,7 @@ export class PayoutsController {
       });
     }
 
-    const batch = await this.payoutsService.rejectPayoutBatch(
-      batchId,
-      user,
-      parsed.data.reason,
-    );
+    const batch = await this.payoutsService.rejectPayoutBatch(batchId, user, parsed.data.reason);
 
     return { status: 'ok', batch };
   }

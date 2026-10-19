@@ -19,10 +19,7 @@ describe('HealthController', () => {
       }),
     };
     safetyService = new FinancialSafetyService();
-    controller = new HealthController(
-      mockDbHealth as DatabaseHealthService,
-      safetyService,
-    );
+    controller = new HealthController(mockDbHealth as DatabaseHealthService, safetyService);
   });
 
   it('returns valid healthcheck payload with status ok', () => {

@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  Modal,
-  TouchableOpacity,
-} from 'react-native';
+import { StyleSheet, Text, View, Modal, TouchableOpacity } from 'react-native';
 import { colors, spacing } from '@localbite/design-tokens';
 import { RiderActiveTaskDto } from '@localbite/shared-types';
 
@@ -40,9 +34,7 @@ export const DeliveryCompletedModal: React.FC<DeliveryCompletedModalProps> = ({
           <View style={styles.earningsBox}>
             <Text style={styles.earningsLabel}>EARNED FOR THIS TRIP</Text>
             <Text style={styles.earningsValue}>{task.formattedExpectedPay}</Text>
-            <Text style={styles.earningsCredited}>
-              ✓ Added to your pending payout balance
-            </Text>
+            <Text style={styles.earningsCredited}>✓ Added to your pending payout balance</Text>
           </View>
 
           <View style={styles.tripSummary}>

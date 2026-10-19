@@ -42,7 +42,12 @@ export const LocationSelectionScreen: React.FC<LocationSelectionScreenProps> = (
     onBack();
   };
 
-  const handleTestCoordinates = async (lat: number, lng: number, name: string, locality: string) => {
+  const handleTestCoordinates = async (
+    lat: number,
+    lng: number,
+    name: string,
+    locality: string,
+  ) => {
     try {
       setIsChecking(true);
       const res = await checkServiceability(lat, lng);
@@ -234,12 +239,7 @@ export const LocationSelectionScreen: React.FC<LocationSelectionScreenProps> = (
             style={styles.simulateBtn}
             disabled={isChecking}
             onPress={() =>
-              handleTestCoordinates(
-                12.8399,
-                77.677,
-                'Electronic City Phase 1',
-                'Electronic City',
-              )
+              handleTestCoordinates(12.8399, 77.677, 'Electronic City Phase 1', 'Electronic City')
             }
           >
             {isChecking ? (

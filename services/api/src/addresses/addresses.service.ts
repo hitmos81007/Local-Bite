@@ -108,7 +108,8 @@ export class AddressesService {
         where: { id: addressId },
         data: {
           label: dto.label !== undefined ? dto.label : existing.label,
-          recipientName: dto.recipient_name !== undefined ? dto.recipient_name : existing.recipientName,
+          recipientName:
+            dto.recipient_name !== undefined ? dto.recipient_name : existing.recipientName,
           phoneE164: dto.phone_e164 !== undefined ? dto.phone_e164 : existing.phoneE164,
           line1: dto.line1 !== undefined ? dto.line1 : existing.line1,
           line2: dto.line2 !== undefined ? dto.line2 : existing.line2,

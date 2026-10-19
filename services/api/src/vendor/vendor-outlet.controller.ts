@@ -26,10 +26,7 @@ export class VendorOutletController {
   constructor(private readonly vendorService: VendorService) {}
 
   @Post()
-  async createOutlet(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: CreateOutlet,
-  ) {
+  async createOutlet(@CurrentUser() user: AuthenticatedUser, @Body() body: CreateOutlet) {
     if (!body.vendor_id) {
       throw new BadRequestException({
         code: 'MISSING_VENDOR_ID',
@@ -40,10 +37,7 @@ export class VendorOutletController {
   }
 
   @Get()
-  async listOutlets(
-    @CurrentUser() user: AuthenticatedUser,
-    @Query('vendor_id') vendorId?: string,
-  ) {
+  async listOutlets(@CurrentUser() user: AuthenticatedUser, @Query('vendor_id') vendorId?: string) {
     let targetVendorId = vendorId;
     if (!targetVendorId) {
       const active = user.vendorMemberships?.find((m) => m.active);
@@ -59,10 +53,7 @@ export class VendorOutletController {
   }
 
   @Get(':outletId')
-  async getOutlet(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('outletId') outletId: string,
-  ) {
+  async getOutlet(@CurrentUser() user: AuthenticatedUser, @Param('outletId') outletId: string) {
     return this.vendorService.getOutlet(user, outletId);
   }
 

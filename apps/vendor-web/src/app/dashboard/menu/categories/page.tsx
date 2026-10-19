@@ -188,7 +188,8 @@ export default function VendorCategoriesPage() {
           </div>
           <h1 style={styles.title}>Menu Categories</h1>
           <p style={styles.subtitle}>
-            Organize dishes into customer-facing sections (e.g. Samosas, Chaats, Beverages, Evening Combos).
+            Organize dishes into customer-facing sections (e.g. Samosas, Chaats, Beverages, Evening
+            Combos).
           </p>
         </div>
 
@@ -208,8 +209,16 @@ export default function VendorCategoriesPage() {
           <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#1B2420' }}>
             No categories defined yet
           </h3>
-          <p style={{ color: '#59635E', fontSize: '14px', maxWidth: '420px', margin: '8px auto 20px' }}>
-            Categories help customers navigate your menu quickly during peak lunchtime and evening rush hours.
+          <p
+            style={{
+              color: '#59635E',
+              fontSize: '14px',
+              maxWidth: '420px',
+              margin: '8px auto 20px',
+            }}
+          >
+            Categories help customers navigate your menu quickly during peak lunchtime and evening
+            rush hours.
           </p>
           <button onClick={handleOpenAdd} style={styles.primaryBtn}>
             + Add Your First Category
@@ -256,7 +265,9 @@ export default function VendorCategoriesPage() {
           <div style={styles.modalCard}>
             <div style={styles.modalHeader}>
               <h2 style={styles.modalTitle}>
-                {editingCategory ? `Edit Category: ${editingCategory.name}` : 'Create Menu Category'}
+                {editingCategory
+                  ? `Edit Category: ${editingCategory.name}`
+                  : 'Create Menu Category'}
               </h2>
               <button onClick={() => setIsModalOpen(false)} style={styles.closeBtn}>
                 ✕
@@ -298,9 +309,7 @@ export default function VendorCategoriesPage() {
                   onChange={(e) => setSortOrder(Number(e.target.value))}
                   style={styles.input}
                 />
-                <span style={styles.hint}>
-                  Lower numbers appear first on customer menus.
-                </span>
+                <span style={styles.hint}>Lower numbers appear first on customer menus.</span>
               </div>
 
               <div style={styles.modalActions}>
@@ -319,8 +328,8 @@ export default function VendorCategoriesPage() {
                   {isSubmitting
                     ? 'Saving...'
                     : editingCategory
-                    ? 'Save Changes'
-                    : 'Create Category'}
+                      ? 'Save Changes'
+                      : 'Create Category'}
                 </button>
               </div>
             </form>

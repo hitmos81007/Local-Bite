@@ -30,12 +30,7 @@ export class CheckoutService {
   /**
    * Calculates straight-line distance between two coordinates in kilometers (Haversine formula).
    */
-  private calculateDistanceKm(
-    lat1: number,
-    lon1: number,
-    lat2: number,
-    lon2: number,
-  ): number {
+  private calculateDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
     const R = 6371; // Earth radius in km
     const dLat = ((lat2 - lat1) * Math.PI) / 180;
     const dLon = ((lon2 - lon1) * Math.PI) / 180;
@@ -151,9 +146,7 @@ export class CheckoutService {
       const selectedOpts = (cartItem.selectedOptionsJson as any[]) || [];
 
       for (const sel of selectedOpts) {
-        const opt = item.optionGroups
-          .flatMap((g) => g.options)
-          .find((o) => o.id === sel.optionId);
+        const opt = item.optionGroups.flatMap((g) => g.options).find((o) => o.id === sel.optionId);
         if (opt) {
           unitPricePaise += opt.deltaPricePaise;
         }
@@ -442,71 +435,69 @@ export class CheckoutService {
     const snapshot = quote.snapshot as any;
     const publicOrderNo = `LB-${Date.now().toString(36).toUpperCase()}-${Math.floor(100 + Math.random() * 900)}`;
 
-    const { paymentAttempt, order } = await this.prisma.runInTransaction(
-      async (tx) => {
-        // Create pending Order reservation
-        const pendingOrder = await tx.order.create({
-          data: {
-            publicOrderNo,
-            customerId: userId,
-            outletId: quote.outletId,
-            quoteId: quote.id,
-            vendorSnapshot: (snapshot?.outlet || {}) as any,
-            addressSnapshot: (snapshot?.address || {}) as any,
-            pricingSnapshot: (snapshot?.pricing || {}) as any,
-            status: 'PLACED',
-            paymentStatus: 'PENDING',
-            fulfillmentStatus: 'PENDING',
-            foodSubtotalPaise: quote.foodSubtotalPaise,
-            packagingPaise: quote.packagingPaise,
-            deliveryFeePaise: quote.deliveryFeePaise,
-            platformFeePaise: quote.platformFeePaise,
-            discountPaise: quote.discountPaise,
-            taxTotalPaise: quote.taxTotalPaise,
-            totalPaise: quote.payablePaise,
-            commissionBps: 1000, // 10% introductory commission
-            items: {
-              create: (snapshot?.items || []).map((item: QuoteItemDto) => ({
-                menuItemId: item.menuItemId,
-                itemNameSnapshot: item.name,
-                optionsSnapshot: (item.selectedOptions || []) as any,
-                quantity: item.quantity,
-                unitPricePaise: BigInt(item.unitPricePaise),
-                lineTotalPaise: BigInt(item.lineTotalPaise),
-                note: item.note || null,
-              })),
-            },
+    const { paymentAttempt, order } = await this.prisma.runInTransaction(async (tx) => {
+      // Create pending Order reservation
+      const pendingOrder = await tx.order.create({
+        data: {
+          publicOrderNo,
+          customerId: userId,
+          outletId: quote.outletId,
+          quoteId: quote.id,
+          vendorSnapshot: (snapshot?.outlet || {}) as any,
+          addressSnapshot: (snapshot?.address || {}) as any,
+          pricingSnapshot: (snapshot?.pricing || {}) as any,
+          status: 'PLACED',
+          paymentStatus: 'PENDING',
+          fulfillmentStatus: 'PENDING',
+          foodSubtotalPaise: quote.foodSubtotalPaise,
+          packagingPaise: quote.packagingPaise,
+          deliveryFeePaise: quote.deliveryFeePaise,
+          platformFeePaise: quote.platformFeePaise,
+          discountPaise: quote.discountPaise,
+          taxTotalPaise: quote.taxTotalPaise,
+          totalPaise: quote.payablePaise,
+          commissionBps: 1000, // 10% introductory commission
+          items: {
+            create: (snapshot?.items || []).map((item: QuoteItemDto) => ({
+              menuItemId: item.menuItemId,
+              itemNameSnapshot: item.name,
+              optionsSnapshot: (item.selectedOptions || []) as any,
+              quantity: item.quantity,
+              unitPricePaise: BigInt(item.unitPricePaise),
+              lineTotalPaise: BigInt(item.lineTotalPaise),
+              note: item.note || null,
+            })),
           },
-        });
+        },
+      });
 
-        // Record initial status event
-        await tx.orderStatusEvent.create({
-          data: {
-            orderId: pendingOrder.id,
-            fromStatus: null,
-            toStatus: 'PENDING_PAYMENT',
-            actorId: userId,
-            actorKind: 'CUSTOMER',
-            reasonCode: 'CHECKOUT_INITIATED',
-          },
-        });
+      // Record initial status event
+      await tx.orderStatusEvent.create({
+        data: {
+          orderId: pendingOrder.id,
+          fromStatus: null,
+          toStatus: 'PENDING_PAYMENT',
+          actorId: userId,
+          actorKind: 'CUSTOMER',
+          reasonCode: 'CHECKOUT_INITIATED',
+        },
+      });
 
-        // Create PaymentAttempt record linked to pending order
-        const attempt = await tx.paymentAttempt.create({
-          data: {
-            quoteId: quote.id,
-            orderId: pendingOrder.id,
-            provider: 'RAZORPAY',
-            providerOrderId: razorpayOrder.id,
-            status: 'CREATED',
-            amountPaise: quote.payablePaise,
-            currency: 'INR',
-          },
-        });
+      // Create PaymentAttempt record linked to pending order
+      const attempt = await tx.paymentAttempt.create({
+        data: {
+          quoteId: quote.id,
+          orderId: pendingOrder.id,
+          provider: 'RAZORPAY',
+          providerOrderId: razorpayOrder.id,
+          status: 'CREATED',
+          amountPaise: quote.payablePaise,
+          currency: 'INR',
+        },
+      });
 
-        return { paymentAttempt: attempt, order: pendingOrder };
-      },
-    );
+      return { paymentAttempt: attempt, order: pendingOrder };
+    });
 
     return {
       quoteId: quote.id,

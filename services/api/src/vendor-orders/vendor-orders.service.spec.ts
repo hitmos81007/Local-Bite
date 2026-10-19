@@ -222,11 +222,11 @@ describe('VendorOrdersService', () => {
 
   describe('Order Intake & Security Scoping', () => {
     it('returns orders filtered by outlet and verified CAPTURED payment status', async () => {
-      const result = await service.getOutletOrders(
-        mockVendorOwner,
-        'outlet-1',
-        { page: 1, limit: 10, status: 'NEW' },
-      );
+      const result = await service.getOutletOrders(mockVendorOwner, 'outlet-1', {
+        page: 1,
+        limit: 10,
+        status: 'NEW',
+      });
 
       expect(prisma.order.findMany).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -243,16 +243,16 @@ describe('VendorOrdersService', () => {
     });
 
     it('denies access if user belongs to a different vendor (Cross-Vendor Protection)', async () => {
-      await expect(
-        service.getOutletOrders(mockOtherVendor, 'outlet-1'),
-      ).rejects.toThrow(ForbiddenException);
+      await expect(service.getOutletOrders(mockOtherVendor, 'outlet-1')).rejects.toThrow(
+        ForbiddenException,
+      );
     });
 
     it('throws NotFoundException if outlet does not exist', async () => {
       prisma.outlet.findUnique.mockResolvedValue(null);
-      await expect(
-        service.getOutletOrders(mockVendorOwner, 'unknown-outlet'),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.getOutletOrders(mockVendorOwner, 'unknown-outlet')).rejects.toThrow(
+        NotFoundException,
+      );
     });
   });
 
@@ -530,9 +530,9 @@ describe('VendorOrdersService', () => {
     it('rejects startPreparing if order is not in ACCEPTED state', async () => {
       prisma.order.findUnique.mockResolvedValue(mockPlacedOrder); // PLACED not accepted
 
-      await expect(
-        service.startPreparing(mockVendorOwner, 'order-1'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.startPreparing(mockVendorOwner, 'order-1')).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 
@@ -562,11 +562,9 @@ describe('VendorOrdersService', () => {
         .mockResolvedValueOnce(preparingOrder)
         .mockResolvedValueOnce(readyOrder);
 
-      const result = await service.markReadyForPickup(
-        mockVendorOwner,
-        'order-1',
-        { note: 'Packed with biodegradable spoons' },
-      );
+      const result = await service.markReadyForPickup(mockVendorOwner, 'order-1', {
+        note: 'Packed with biodegradable spoons',
+      });
 
       expect(prisma.order.updateMany).toHaveBeenCalledWith({
         where: { id: 'order-1', status: { in: ['PREPARING', 'ACCEPTED'] } },
@@ -596,9 +594,9 @@ describe('VendorOrdersService', () => {
       const cancelledOrder = { ...mockPlacedOrder, status: 'CANCELLED' };
       prisma.order.findUnique.mockResolvedValue(cancelledOrder);
 
-      await expect(
-        service.markReadyForPickup(mockVendorOwner, 'order-1'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.markReadyForPickup(mockVendorOwner, 'order-1')).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 
@@ -624,14 +622,10 @@ describe('VendorOrdersService', () => {
     });
 
     it('toggles outlet order pause state and records shift exception', async () => {
-      const res = await service.toggleAcceptingOrders(
-        mockVendorOwner,
-        'outlet-1',
-        {
-          isPaused: true,
-          reason: 'Kitchen overloaded with dinner rush',
-        },
-      );
+      const res = await service.toggleAcceptingOrders(mockVendorOwner, 'outlet-1', {
+        isPaused: true,
+        reason: 'Kitchen overloaded with dinner rush',
+      });
 
       expect(prisma.outlet.update).toHaveBeenCalledWith({
         where: { id: 'outlet-1' },

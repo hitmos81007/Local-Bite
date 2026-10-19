@@ -248,7 +248,8 @@ export default function AdminDispatchConsolePage() {
               <div>
                 <h2 style={styles.sectionTitle}>Unassigned Orders Queue</h2>
                 <p style={styles.sectionDesc}>
-                  Orders that have been placed and marked ready or approaching readiness, but do not yet have an active delivery assignment.
+                  Orders that have been placed and marked ready or approaching readiness, but do not
+                  yet have an active delivery assignment.
                 </p>
               </div>
               <button onClick={fetchOverview} style={styles.refreshBtn}>
@@ -311,7 +312,8 @@ export default function AdminDispatchConsolePage() {
               <div>
                 <h2 style={styles.sectionTitle}>Active In-Transit Deliveries</h2>
                 <p style={styles.sectionDesc}>
-                  Live assigned delivery tasks with telemetry freshness indicators and operational reassignment controls.
+                  Live assigned delivery tasks with telemetry freshness indicators and operational
+                  reassignment controls.
                 </p>
               </div>
               <button onClick={fetchOverview} style={styles.refreshBtn}>
@@ -389,7 +391,9 @@ export default function AdminDispatchConsolePage() {
             {loading ? (
               <div style={styles.loadingState}>Loading delivery partners...</div>
             ) : (overview?.onlineRiders.length ?? 0) === 0 ? (
-              <div style={styles.emptyState}>No delivery partners are currently online in this zone.</div>
+              <div style={styles.emptyState}>
+                No delivery partners are currently online in this zone.
+              </div>
             ) : (
               <table style={styles.table}>
                 <thead>
@@ -413,9 +417,7 @@ export default function AdminDispatchConsolePage() {
                           <span style={styles.busyTag}>BUSY / IN TRANSIT</span>
                         )}
                       </td>
-                      <td style={styles.td}>
-                        {rdr.hasActiveTask ? 'Active Task' : 'None (Idle)'}
-                      </td>
+                      <td style={styles.td}>{rdr.hasActiveTask ? 'Active Task' : 'None (Idle)'}</td>
                       <td style={styles.td}>
                         {rdr.lastLocationAt
                           ? new Date(rdr.lastLocationAt).toLocaleTimeString()

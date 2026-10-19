@@ -58,7 +58,8 @@ export default function VendorSettingsPage() {
               <div>
                 <h2 style={styles.cardTitle}>Platform Commission Agreement</h2>
                 <p style={styles.cardSub}>
-                  Assigned by LocalBite Platform Policy. Vendors cannot unilaterally modify commercial rates.
+                  Assigned by LocalBite Platform Policy. Vendors cannot unilaterally modify
+                  commercial rates.
                 </p>
               </div>
               <span style={styles.verifiedBadge}>✓ Active & Enforced</span>
@@ -85,7 +86,9 @@ export default function VendorSettingsPage() {
             </div>
 
             <div style={styles.feeBreakdown}>
-              <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 10px', color: '#1B2420' }}>
+              <h3
+                style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 10px', color: '#1B2420' }}
+              >
                 How Payouts Work on an Example ₹100 Street Food Order
               </h3>
               <ul style={styles.feeList}>
@@ -95,11 +98,16 @@ export default function VendorSettingsPage() {
                 </li>
                 <li>
                   <span>LocalBite Platform Fee ({commissionPercent}%):</span>
-                  <strong style={{ color: '#DC2626' }}>-₹{(100 * (commissionBps / 10000)).toFixed(2)} (-{commissionBps} paise)</strong>
+                  <strong style={{ color: '#DC2626' }}>
+                    -₹{(100 * (commissionBps / 10000)).toFixed(2)} (-{commissionBps} paise)
+                  </strong>
                 </li>
                 <li>
                   <span>Net Merchant Payout into Bank:</span>
-                  <strong style={{ color: '#166534' }}>₹{(100 * (1 - commissionBps / 10000)).toFixed(2)} ({10000 - commissionBps} paise)</strong>
+                  <strong style={{ color: '#166534' }}>
+                    ₹{(100 * (1 - commissionBps / 10000)).toFixed(2)} ({10000 - commissionBps}{' '}
+                    paise)
+                  </strong>
                 </li>
               </ul>
             </div>
@@ -116,7 +124,9 @@ export default function VendorSettingsPage() {
               <div style={styles.bankField}>
                 <span style={styles.fieldLabel}>Account Beneficiary Name</span>
                 <strong style={styles.fieldVal}>
-                  {vendor?.bankBeneficiaryName || vendor?.legalEntityName || 'Registered Vendor Owner'}
+                  {vendor?.bankBeneficiaryName ||
+                    vendor?.legalEntityName ||
+                    'Registered Vendor Owner'}
                 </strong>
               </div>
 
@@ -130,15 +140,14 @@ export default function VendorSettingsPage() {
               <div style={styles.bankField}>
                 <span style={styles.fieldLabel}>Bank Account Number</span>
                 <strong style={styles.fieldVal}>
-                  •••• •••• {vendor?.bankAccountNumber ? vendor.bankAccountNumber.slice(-4) : '4821'}
+                  •••• ••••{' '}
+                  {vendor?.bankAccountNumber ? vendor.bankAccountNumber.slice(-4) : '4821'}
                 </strong>
               </div>
 
               <div style={styles.bankField}>
                 <span style={styles.fieldLabel}>IFSC Code</span>
-                <strong style={styles.fieldVal}>
-                  {vendor?.bankIfsc || 'SBIN0001234'}
-                </strong>
+                <strong style={styles.fieldVal}>{vendor?.bankIfsc || 'SBIN0001234'}</strong>
               </div>
             </div>
           </div>
@@ -151,10 +160,14 @@ export default function VendorSettingsPage() {
                 <strong>Agreement Version:</strong> <code>v1.0-standard-hyperlocal</code>
               </div>
               <div>
-                <strong>Execution Status:</strong> <span style={{ color: '#166534', fontWeight: 700 }}>LEGALLY ACCEPTED</span>
+                <strong>Execution Status:</strong>{' '}
+                <span style={{ color: '#166534', fontWeight: 700 }}>LEGALLY ACCEPTED</span>
               </div>
               <div>
-                <strong>Accepted At:</strong> {vendor?.commercialAgreements?.[0]?.acceptedAt ? new Date(vendor.commercialAgreements[0].acceptedAt).toLocaleString() : '2026-10-11 09:30 AM'}
+                <strong>Accepted At:</strong>{' '}
+                {vendor?.commercialAgreements?.[0]?.acceptedAt
+                  ? new Date(vendor.commercialAgreements[0].acceptedAt).toLocaleString()
+                  : '2026-10-11 09:30 AM'}
               </div>
             </div>
           </div>

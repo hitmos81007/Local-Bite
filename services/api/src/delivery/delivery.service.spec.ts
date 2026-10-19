@@ -4,11 +4,7 @@ import { PrismaService } from '../database/prisma.service';
 import { LedgerService } from '../database/ledger.service';
 import { RealtimeService } from '../realtime/realtime.service';
 import { RoutingService } from './routing/routing.service';
-import {
-  BadRequestException,
-  ForbiddenException,
-  ConflictException,
-} from '@nestjs/common';
+import { BadRequestException, ForbiddenException, ConflictException } from '@nestjs/common';
 
 describe('DeliveryService', () => {
   let service: DeliveryService;
@@ -115,7 +111,9 @@ describe('DeliveryService', () => {
     };
 
     ledgerService = {
-      postJournalTransaction: jest.fn().mockResolvedValue({ id: 'journal-1', postingStatus: 'POSTED' }),
+      postJournalTransaction: jest
+        .fn()
+        .mockResolvedValue({ id: 'journal-1', postingStatus: 'POSTED' }),
     };
 
     realtimeService = {
@@ -370,9 +368,9 @@ describe('DeliveryService', () => {
       });
       prisma.deliveryTask.update.mockResolvedValue({});
 
-      await expect(
-        service.verifyPickup(mockRider.userId, assignedTask.id, '9999'),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.verifyPickup(mockRider.userId, assignedTask.id, '9999')).rejects.toThrow(
+        BadRequestException,
+      );
       expect(prisma.deliveryTask.update).toHaveBeenCalledWith(
         expect.objectContaining({
           data: { verificationAttempts: { increment: 1 } },

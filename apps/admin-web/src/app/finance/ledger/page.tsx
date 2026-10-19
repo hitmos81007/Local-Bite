@@ -58,7 +58,8 @@ export default function LedgerPage() {
           <div>
             <h2 style={styles.pageTitle}>Double-Entry General Ledger (System of Record)</h2>
             <p style={styles.pageSub}>
-              Immutable PostgreSQL journals posted by transaction lifecycle events. Every entry is audited with strict balancing invariants (sum of debits equals sum of credits).
+              Immutable PostgreSQL journals posted by transaction lifecycle events. Every entry is
+              audited with strict balancing invariants (sum of debits equals sum of credits).
             </p>
           </div>
           <button onClick={fetchJournals} style={styles.refreshBtn}>
@@ -145,14 +146,18 @@ export default function LedgerPage() {
                               <span
                                 style={{
                                   ...styles.directionBadge,
-                                  backgroundColor: isDebit ? 'rgba(59, 130, 246, 0.2)' : 'rgba(16, 185, 129, 0.2)',
+                                  backgroundColor: isDebit
+                                    ? 'rgba(59, 130, 246, 0.2)'
+                                    : 'rgba(16, 185, 129, 0.2)',
                                   color: isDebit ? '#60A5FA' : '#34D399',
                                 }}
                               >
                                 {entry.direction.toUpperCase()}
                               </span>
                             </td>
-                            <td style={{ ...styles.td, textAlign: 'right', fontFamily: 'monospace' }}>
+                            <td
+                              style={{ ...styles.td, textAlign: 'right', fontFamily: 'monospace' }}
+                            >
                               {entry.amountPaise.toLocaleString()}
                             </td>
                             <td style={{ ...styles.td, textAlign: 'right', fontWeight: 700 }}>
@@ -186,19 +191,30 @@ export default function LedgerPage() {
                       )}
                     </strong>
                   </div>
-                  <div style={{ ...styles.balanceRow, borderTop: '1px solid #334155', paddingTop: '8px', color: '#10B981' }}>
+                  <div
+                    style={{
+                      ...styles.balanceRow,
+                      borderTop: '1px solid #334155',
+                      paddingTop: '8px',
+                      color: '#10B981',
+                    }}
+                  >
                     <span>Ledger Invariant Check:</span>
                     <strong>✓ Balanced down to 0 paise difference</strong>
                   </div>
                 </div>
 
                 <div style={styles.noticeBox}>
-                  <strong>Audit Trail Notice:</strong> In accordance with Indian accounting standards and the LocalBite Blueprint, once a journal is posted to PostgreSQL, it cannot be modified or deleted. Any financial adjustment must be recorded as an explicit reversing or compensating journal.
+                  <strong>Audit Trail Notice:</strong> In accordance with Indian accounting
+                  standards and the LocalBite Blueprint, once a journal is posted to PostgreSQL, it
+                  cannot be modified or deleted. Any financial adjustment must be recorded as an
+                  explicit reversing or compensating journal.
                 </div>
               </div>
             ) : (
               <div style={styles.noSelectedBox}>
-                Select a journal transaction from the ledger to view the balanced double-entry postings.
+                Select a journal transaction from the ledger to view the balanced double-entry
+                postings.
               </div>
             )}
           </div>

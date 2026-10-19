@@ -47,9 +47,7 @@ export default function CancellationsOperationsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        const list = Array.isArray(data)
-          ? data
-          : data.orders || (data.cancellations || []);
+        const list = Array.isArray(data) ? data : data.orders || data.cancellations || [];
         setOrders(list);
       } else {
         const err = await res.json().catch(() => ({}));
@@ -119,7 +117,8 @@ export default function CancellationsOperationsPage() {
           <div>
             <h2 style={styles.pageTitle}>Order Cancellations & Exception Review</h2>
             <p style={styles.pageSub}>
-              Evaluate customer-initiated and vendor rejection cancellation requests against policy guidelines and reserve refund capacity.
+              Evaluate customer-initiated and vendor rejection cancellation requests against policy
+              guidelines and reserve refund capacity.
             </p>
           </div>
           <button onClick={fetchCancellations} style={styles.refreshBtn}>
@@ -136,7 +135,9 @@ export default function CancellationsOperationsPage() {
             {loading ? (
               <div style={styles.subtleText}>Loading cancellation requests...</div>
             ) : orders.length === 0 ? (
-              <div style={styles.emptyBox}>No active cancellation requests or exceptions currently pending review.</div>
+              <div style={styles.emptyBox}>
+                No active cancellation requests or exceptions currently pending review.
+              </div>
             ) : (
               orders.map((o) => {
                 const isSelected = selectedOrder?.id === o.id;
@@ -162,10 +163,13 @@ export default function CancellationsOperationsPage() {
                       </span>
                     </div>
                     <div style={styles.reasonText}>
-                      <strong>Reason:</strong> {o.cancellationReason || 'Vendor rejected / Customer requested'}
+                      <strong>Reason:</strong>{' '}
+                      {o.cancellationReason || 'Vendor rejected / Customer requested'}
                     </div>
                     <div style={styles.cardMetaRow}>
-                      <span>Total: <strong>{formatPaiseToInr(o.totalPaise)}</strong></span>
+                      <span>
+                        Total: <strong>{formatPaiseToInr(o.totalPaise)}</strong>
+                      </span>
                       <span>{new Date(o.placedAt).toLocaleTimeString()}</span>
                     </div>
                   </div>
@@ -182,7 +186,8 @@ export default function CancellationsOperationsPage() {
                   <div>
                     <h3 style={styles.detailTitle}>Order {selectedOrder.publicOrderNo}</h3>
                     <div style={styles.detailSub}>
-                      Status: <strong>{selectedOrder.status}</strong> | Placed: {new Date(selectedOrder.placedAt).toLocaleString()}
+                      Status: <strong>{selectedOrder.status}</strong> | Placed:{' '}
+                      {new Date(selectedOrder.placedAt).toLocaleString()}
                     </div>
                   </div>
                   {selectedOrder.status !== 'CANCELLED' && (
@@ -205,7 +210,14 @@ export default function CancellationsOperationsPage() {
                   </div>
                   <div style={styles.breakdownRow}>
                     <span>Packaging Charges:</span>
-                    <span>{formatPaiseToInr(selectedOrder.totalPaise - selectedOrder.foodSubtotalPaise - selectedOrder.deliveryFeePaise - selectedOrder.platformFeePaise)}</span>
+                    <span>
+                      {formatPaiseToInr(
+                        selectedOrder.totalPaise -
+                          selectedOrder.foodSubtotalPaise -
+                          selectedOrder.deliveryFeePaise -
+                          selectedOrder.platformFeePaise,
+                      )}
+                    </span>
                   </div>
                   <div style={styles.breakdownRow}>
                     <span>Delivery Fee:</span>
@@ -215,19 +227,32 @@ export default function CancellationsOperationsPage() {
                     <span>Platform Fee:</span>
                     <span>{formatPaiseToInr(selectedOrder.platformFeePaise)}</span>
                   </div>
-                  <div style={{ ...styles.breakdownRow, borderTop: '1px solid #334155', paddingTop: '8px', marginTop: '8px' }}>
+                  <div
+                    style={{
+                      ...styles.breakdownRow,
+                      borderTop: '1px solid #334155',
+                      paddingTop: '8px',
+                      marginTop: '8px',
+                    }}
+                  >
                     <span style={{ fontWeight: 700 }}>Total Order Value:</span>
-                    <strong style={{ color: '#F8FAFC', fontSize: '15px' }}>{formatPaiseToInr(selectedOrder.totalPaise)}</strong>
+                    <strong style={{ color: '#F8FAFC', fontSize: '15px' }}>
+                      {formatPaiseToInr(selectedOrder.totalPaise)}
+                    </strong>
                   </div>
                 </div>
 
                 <div style={styles.policyNotice}>
-                  <strong>Policy Guideline:</strong> If cancelled prior to kitchen acceptance, 100% of captured payment is refundable. If preparation has commenced, merchant compensation rules apply and food subtotal liability is assessed under the vendor agreement.
+                  <strong>Policy Guideline:</strong> If cancelled prior to kitchen acceptance, 100%
+                  of captured payment is refundable. If preparation has commenced, merchant
+                  compensation rules apply and food subtotal liability is assessed under the vendor
+                  agreement.
                 </div>
               </div>
             ) : (
               <div style={styles.noSelectedBox}>
-                Select an order from the cancellation queue to view eligibility and process interventions.
+                Select an order from the cancellation queue to view eligibility and process
+                interventions.
               </div>
             )}
           </div>
@@ -239,7 +264,8 @@ export default function CancellationsOperationsPage() {
             <div style={styles.modalBox}>
               <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Authorize Cancellation</h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
-                Please specify the verified operational reason for overriding and cancelling this order. An append-only audit event and refund record will be generated.
+                Please specify the verified operational reason for overriding and cancelling this
+                order. An append-only audit event and refund record will be generated.
               </p>
               <textarea
                 rows={3}

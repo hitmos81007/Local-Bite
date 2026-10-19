@@ -88,12 +88,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
                   style={[styles.categoryItem, isSelected && styles.categorySelected]}
                   onPress={() => setSelectedType(cat.id)}
                 >
-                  <Text
-                    style={[
-                      styles.categoryLabel,
-                      isSelected && styles.categoryLabelSelected,
-                    ]}
-                  >
+                  <Text style={[styles.categoryLabel, isSelected && styles.categoryLabelSelected]}>
                     {cat.label}
                   </Text>
                 </TouchableOpacity>
@@ -117,11 +112,7 @@ export const ReportIssueModal: React.FC<ReportIssueModalProps> = ({
               <Text style={styles.cancelBtnText}>Back</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.submitBtn}
-              onPress={handleSubmit}
-              disabled={submitting}
-            >
+            <TouchableOpacity style={styles.submitBtn} onPress={handleSubmit} disabled={submitting}>
               {submitting ? (
                 <ActivityIndicator color="#FFFFFF" />
               ) : (

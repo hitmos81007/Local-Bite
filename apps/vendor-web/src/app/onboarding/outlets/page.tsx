@@ -58,7 +58,7 @@ export default function OnboardingOutletsPage() {
     }
   };
 
-  const handleApplyPreset = (preset: typeof PRESET_LOCATIONS[0]) => {
+  const handleApplyPreset = (preset: (typeof PRESET_LOCATIONS)[0]) => {
     setLatitude(preset.lat);
     setLongitude(preset.lng);
     setPincode(preset.pincode);
@@ -96,7 +96,9 @@ export default function OnboardingOutletsPage() {
         outlet_type: outletType,
         pickup_address: pickupAddress.trim(),
         current_serving_location:
-          outletType === 'food_truck' ? currentServingLocation.trim() || pickupAddress.trim() : undefined,
+          outletType === 'food_truck'
+            ? currentServingLocation.trim() || pickupAddress.trim()
+            : undefined,
         pincode: pincode.trim(),
         contact_phone: contactPhone.trim(),
         latitude,
@@ -154,7 +156,8 @@ export default function OnboardingOutletsPage() {
       <div style={styles.card}>
         <h2 style={styles.title}>Step 3: Outlet Setup & PostGIS Coordinates</h2>
         <p style={styles.subtitle}>
-          Configure your primary stall or food truck. Outlets will be activated after administrative food-safety review.
+          Configure your primary stall or food truck. Outlets will be activated after administrative
+          food-safety review.
         </p>
 
         {error && <div style={styles.errorBox}>{error}</div>}
@@ -162,19 +165,23 @@ export default function OnboardingOutletsPage() {
         {/* List of already created outlets */}
         {outlets.length > 0 && (
           <div style={{ marginBottom: '28px' }}>
-            <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 12px 0' }}>Configured Outlets ({outlets.length})</h3>
+            <h3 style={{ fontSize: '15px', fontWeight: 700, margin: '0 0 12px 0' }}>
+              Configured Outlets ({outlets.length})
+            </h3>
             <div style={styles.outletList}>
               {outlets.map((o) => (
                 <div key={o.id} style={styles.outletItem}>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '14px', color: '#1B2420' }}>
-                      {o.name} {o.outletType === 'food_truck' ? '🚚 (Food Truck)' : '🏪 (Fixed Stall)'}
+                      {o.name}{' '}
+                      {o.outletType === 'food_truck' ? '🚚 (Food Truck)' : '🏪 (Fixed Stall)'}
                     </div>
                     <div style={{ fontSize: '12px', color: '#59635E', marginTop: '2px' }}>
                       {o.pickupAddress} • Pincode: {o.pincode}
                     </div>
                     <div style={{ fontSize: '11px', color: '#88908B', marginTop: '2px' }}>
-                      GPS: {o.latitude.toFixed(4)}, {o.longitude.toFixed(4)} • Service Radius: {o.serviceRadiusKmCap} km
+                      GPS: {o.latitude.toFixed(4)}, {o.longitude.toFixed(4)} • Service Radius:{' '}
+                      {o.serviceRadiusKmCap} km
                     </div>
                   </div>
                   <span style={styles.unverifiedBadge}>Pending Approval</span>
@@ -234,7 +241,8 @@ export default function OnboardingOutletsPage() {
                 style={styles.input}
               />
               <span style={styles.hint}>
-                For mobile trucks, current serving location is maintained separately from registered business address.
+                For mobile trucks, current serving location is maintained separately from registered
+                business address.
               </span>
             </div>
           )}
@@ -267,7 +275,9 @@ export default function OnboardingOutletsPage() {
           <div style={styles.fieldGroup}>
             <label style={styles.label}>Geospatial Coordinates (Latitude & Longitude) *</label>
             <div style={styles.presetRow}>
-              <span style={{ fontSize: '12px', color: '#59635E', fontWeight: 600 }}>Quick Pin:</span>
+              <span style={{ fontSize: '12px', color: '#59635E', fontWeight: 600 }}>
+                Quick Pin:
+              </span>
               {PRESET_LOCATIONS.map((preset) => (
                 <button
                   key={preset.name}

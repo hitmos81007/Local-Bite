@@ -89,17 +89,13 @@ export const RiderEarningsScreen: React.FC<RiderEarningsScreenProps> = ({ onBack
           <View style={styles.statsGrid}>
             <View style={styles.statBox}>
               <Text style={styles.statLabel}>Pending Balance</Text>
-              <Text style={styles.statValue}>
-                {earnings?.formattedPendingEarnings || '₹0.00'}
-              </Text>
+              <Text style={styles.statValue}>{earnings?.formattedPendingEarnings || '₹0.00'}</Text>
               <Text style={styles.statDesc}>Payable weekly</Text>
             </View>
 
             <View style={styles.statBox}>
               <Text style={styles.statLabel}>Settled Payouts</Text>
-              <Text style={styles.statValue}>
-                {earnings?.formattedSettledEarnings || '₹0.00'}
-              </Text>
+              <Text style={styles.statValue}>{earnings?.formattedSettledEarnings || '₹0.00'}</Text>
               <Text style={styles.statDesc}>Bank transfers</Text>
             </View>
           </View>
@@ -137,16 +133,28 @@ export const RiderEarningsScreen: React.FC<RiderEarningsScreenProps> = ({ onBack
 
           {payouts.length === 0 ? (
             <View style={styles.emptyCard}>
-              <Text style={styles.emptyText}>No payout batches processed yet. Pending earnings accrue to weekly settlement cycle.</Text>
+              <Text style={styles.emptyText}>
+                No payout batches processed yet. Pending earnings accrue to weekly settlement cycle.
+              </Text>
             </View>
           ) : (
             payouts.map((p) => {
-              const isPaid = p.status?.toLowerCase() === 'completed' || p.status?.toLowerCase() === 'approved';
+              const isPaid =
+                p.status?.toLowerCase() === 'completed' || p.status?.toLowerCase() === 'approved';
               return (
                 <View key={p.id} style={styles.deliveryCard}>
                   <View>
-                    <Text style={styles.orderNo}>{p.batchReference || `Batch #${p.id.slice(0, 8)}`}</Text>
-                    <Text style={{ fontSize: 12, color: isPaid ? '#059669' : '#D97706', fontWeight: '700', marginTop: 2 }}>
+                    <Text style={styles.orderNo}>
+                      {p.batchReference || `Batch #${p.id.slice(0, 8)}`}
+                    </Text>
+                    <Text
+                      style={{
+                        fontSize: 12,
+                        color: isPaid ? '#059669' : '#D97706',
+                        fontWeight: '700',
+                        marginTop: 2,
+                      }}
+                    >
                       Status: {p.status?.toUpperCase()}
                     </Text>
                     <Text style={styles.deliveryDate}>
@@ -154,7 +162,8 @@ export const RiderEarningsScreen: React.FC<RiderEarningsScreenProps> = ({ onBack
                     </Text>
                   </View>
                   <Text style={[styles.deliveryPay, { color: isPaid ? '#059669' : '#D97706' }]}>
-                    {p.formattedTotalAmount || `₹${(Number(p.amountPaise || p.totalAmountPaise || 0) / 100).toFixed(2)}`}
+                    {p.formattedTotalAmount ||
+                      `₹${(Number(p.amountPaise || p.totalAmountPaise || 0) / 100).toFixed(2)}`}
                   </Text>
                 </View>
               );

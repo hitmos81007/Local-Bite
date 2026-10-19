@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  ForbiddenException,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { PaymentsService } from './payments.service';
 
 describe('PaymentsService', () => {
@@ -49,7 +45,9 @@ describe('PaymentsService', () => {
     };
 
     mockLedgerService = {
-      ensureAccount: jest.fn().mockImplementation((ownerType, _ownerId, type) => `acc_${ownerType}_${type}`),
+      ensureAccount: jest
+        .fn()
+        .mockImplementation((ownerType, _ownerId, type) => `acc_${ownerType}_${type}`),
       postJournalTransaction: jest.fn().mockResolvedValue({ id: 'journal-1', status: 'POSTED' }),
     };
 
@@ -59,11 +57,7 @@ describe('PaymentsService', () => {
       fetchPayment: jest.fn(),
     };
 
-    service = new PaymentsService(
-      mockPrisma,
-      mockLedgerService,
-      mockRazorpayAdapter,
-    );
+    service = new PaymentsService(mockPrisma, mockLedgerService, mockRazorpayAdapter);
   });
 
   describe('verifyPayment', () => {

@@ -25,8 +25,8 @@ export const ConfirmReplaceCartModal: React.FC = () => {
           </Text>
 
           <Text style={styles.subMessage}>
-            LocalBite orders from one street food stall at a time for fast 25-minute delivery.
-            Would you like to discard the existing items and start a new cart from{' '}
+            LocalBite orders from one street food stall at a time for fast 25-minute delivery. Would
+            you like to discard the existing items and start a new cart from{' '}
             <Text style={styles.stallHighlight}>{conflictData.newOutletName}</Text>?
           </Text>
 

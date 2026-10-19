@@ -43,7 +43,7 @@ export default function RiderAndVendorPayoutsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.batches || []);
+        const list = Array.isArray(data) ? data : data.batches || [];
         setBatches(list);
         if (list.length > 0 && !selectedBatch) {
           setSelectedBatch(list[0]);
@@ -187,7 +187,8 @@ export default function RiderAndVendorPayoutsPage() {
           <div>
             <h2 style={styles.pageTitle}>Partner Payout Batches (Maker-Checker Dual Control)</h2>
             <p style={styles.pageSub}>
-              Prepare frozen payable batches for vendors and riders. Enforces strict Maker-Checker dual control: the user who prepared a batch cannot approve it.
+              Prepare frozen payable batches for vendors and riders. Enforces strict Maker-Checker
+              dual control: the user who prepared a batch cannot approve it.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '12px' }}>
@@ -209,12 +210,15 @@ export default function RiderAndVendorPayoutsPage() {
             {loading ? (
               <div style={styles.subtleText}>Loading payout batches...</div>
             ) : batches.length === 0 ? (
-              <div style={styles.emptyBox}>No payout batches generated yet. Click above to prepare a batch.</div>
+              <div style={styles.emptyBox}>
+                No payout batches generated yet. Click above to prepare a batch.
+              </div>
             ) : (
               batches.map((b) => {
                 const isSelected = selectedBatch?.id === b.id;
                 const isPending = b.status === PayoutStatus.PENDING_APPROVAL;
-                const isApproved = b.status === PayoutStatus.APPROVED || b.status === PayoutStatus.SETTLED;
+                const isApproved =
+                  b.status === PayoutStatus.APPROVED || b.status === PayoutStatus.SETTLED;
 
                 return (
                   <div
@@ -224,7 +228,11 @@ export default function RiderAndVendorPayoutsPage() {
                       ...styles.batchCard,
                       backgroundColor: isSelected ? '#1E293B' : '#0F172A',
                       borderColor: isSelected ? '#E23744' : '#1E293B',
-                      borderLeft: isPending ? '4px solid #F59E0B' : isApproved ? '4px solid #10B981' : '4px solid #64748B',
+                      borderLeft: isPending
+                        ? '4px solid #F59E0B'
+                        : isApproved
+                          ? '4px solid #10B981'
+                          : '4px solid #64748B',
                     }}
                   >
                     <div style={styles.cardTop}>
@@ -232,14 +240,21 @@ export default function RiderAndVendorPayoutsPage() {
                       <span
                         style={{
                           ...styles.statusBadge,
-                          backgroundColor: isApproved ? '#065F46' : isPending ? '#92400E' : '#334155',
+                          backgroundColor: isApproved
+                            ? '#065F46'
+                            : isPending
+                              ? '#92400E'
+                              : '#334155',
                         }}
                       >
                         {b.status.toUpperCase()}
                       </span>
                     </div>
                     <div style={styles.amountText}>
-                      Total: <strong>{b.formattedTotalAmount || formatPaiseToInr(b.totalAmountPaise)}</strong>
+                      Total:{' '}
+                      <strong>
+                        {b.formattedTotalAmount || formatPaiseToInr(b.totalAmountPaise)}
+                      </strong>
                     </div>
                     <div style={styles.cardMeta}>
                       <span>Maker: {b.createdByName || 'Finance Analyst'}</span>
@@ -258,25 +273,22 @@ export default function RiderAndVendorPayoutsPage() {
                 <div style={styles.detailHeader}>
                   <div>
                     <h3 style={styles.detailTitle}>
-                      {selectedBatch.batchReference} • {selectedBatch.formattedTotalAmount || formatPaiseToInr(selectedBatch.totalAmountPaise)}
+                      {selectedBatch.batchReference} •{' '}
+                      {selectedBatch.formattedTotalAmount ||
+                        formatPaiseToInr(selectedBatch.totalAmountPaise)}
                     </h3>
                     <div style={styles.detailSub}>
-                      Status: <strong>{selectedBatch.status.toUpperCase()}</strong> | Created: {new Date(selectedBatch.createdAt).toLocaleString()}
+                      Status: <strong>{selectedBatch.status.toUpperCase()}</strong> | Created:{' '}
+                      {new Date(selectedBatch.createdAt).toLocaleString()}
                     </div>
                   </div>
 
                   {selectedBatch.status === PayoutStatus.PENDING_APPROVAL && (
                     <div style={{ display: 'flex', gap: '8px' }}>
-                      <button
-                        onClick={() => setShowRejectModal(true)}
-                        style={styles.rejectBtn}
-                      >
+                      <button onClick={() => setShowRejectModal(true)} style={styles.rejectBtn}>
                         ✕ Reject Batch
                       </button>
-                      <button
-                        onClick={() => setShowApprovalModal(true)}
-                        style={styles.approveBtn}
-                      >
+                      <button onClick={() => setShowApprovalModal(true)} style={styles.approveBtn}>
                         ✓ Dual-Control Approve
                       </button>
                     </div>
@@ -296,13 +308,18 @@ export default function RiderAndVendorPayoutsPage() {
                     <span>Checker (Approver):</span>
                     <strong>
                       {selectedBatch.approvedByName || selectedBatch.approvedBy || (
-                        <span style={{ color: '#F59E0B' }}>Pending Independent Approver Review</span>
+                        <span style={{ color: '#F59E0B' }}>
+                          Pending Independent Approver Review
+                        </span>
                       )}
                     </strong>
                   </div>
                   {selectedBatch.createdBy === user?.id && (
                     <div style={styles.selfApprovalWarning}>
-                      ⚠️ <strong>Maker-Checker Constraint Active:</strong> You prepared this payout batch. In compliance with the LocalBite Financial Governance Architecture, you cannot approve your own batch. Another authorized finance approver must review and approve it.
+                      ⚠️ <strong>Maker-Checker Constraint Active:</strong> You prepared this payout
+                      batch. In compliance with the LocalBite Financial Governance Architecture, you
+                      cannot approve your own batch. Another authorized finance approver must review
+                      and approve it.
                     </div>
                   )}
                 </div>
@@ -311,7 +328,10 @@ export default function RiderAndVendorPayoutsPage() {
                 <div style={styles.infoCard}>
                   <div style={styles.infoRow}>
                     <span>Total Amount (Paise):</span>
-                    <strong>{selectedBatch.totalAmountPaise.toLocaleString()} paise ({formatPaiseToInr(selectedBatch.totalAmountPaise)})</strong>
+                    <strong>
+                      {selectedBatch.totalAmountPaise.toLocaleString()} paise (
+                      {formatPaiseToInr(selectedBatch.totalAmountPaise)})
+                    </strong>
                   </div>
                   <div style={styles.infoRow}>
                     <span>Period Start:</span>
@@ -336,12 +356,17 @@ export default function RiderAndVendorPayoutsPage() {
                 </div>
 
                 <div style={styles.noticeBox}>
-                  <strong>Sandbox / Test Mode Security:</strong> Live bank payouts remain strictly disabled in this MVP build. Upon Checker approval, the system simulates payment execution through the provider adapter and posts balancing credit to <code>cash_settlement</code> and debit to <code>vendor_payable</code>/<code>rider_payable</code> in the ledger.
+                  <strong>Sandbox / Test Mode Security:</strong> Live bank payouts remain strictly
+                  disabled in this MVP build. Upon Checker approval, the system simulates payment
+                  execution through the provider adapter and posts balancing credit to{' '}
+                  <code>cash_settlement</code> and debit to <code>vendor_payable</code>/
+                  <code>rider_payable</code> in the ledger.
                 </div>
               </div>
             ) : (
               <div style={styles.noSelectedBox}>
-                Select a payout batch from the list to inspect authorization and process dual approvals.
+                Select a payout batch from the list to inspect authorization and process dual
+                approvals.
               </div>
             )}
           </div>
@@ -353,7 +378,8 @@ export default function RiderAndVendorPayoutsPage() {
             <div style={styles.modalBox}>
               <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Prepare New Payout Batch</h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
-                Create a frozen snapshot of accrued payables for a partner. This will place the batch in PENDING_APPROVAL.
+                Create a frozen snapshot of accrued payables for a partner. This will place the
+                batch in PENDING_APPROVAL.
               </p>
               <form onSubmit={handlePrepareBatch}>
                 <div style={{ marginBottom: '12px' }}>
@@ -368,7 +394,9 @@ export default function RiderAndVendorPayoutsPage() {
                   </select>
                 </div>
                 <div style={{ marginBottom: '12px' }}>
-                  <label style={styles.modalLabel}>{batchType === 'VENDOR' ? 'Vendor ID:' : 'Rider ID:'}</label>
+                  <label style={styles.modalLabel}>
+                    {batchType === 'VENDOR' ? 'Vendor ID:' : 'Rider ID:'}
+                  </label>
                   <input
                     type="text"
                     required
@@ -419,7 +447,8 @@ export default function RiderAndVendorPayoutsPage() {
               <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Checker Payout Approval</h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
                 You are approving payout batch <strong>{selectedBatch?.batchReference}</strong> for{' '}
-                <strong>{selectedBatch && formatPaiseToInr(selectedBatch.totalAmountPaise)}</strong>.
+                <strong>{selectedBatch && formatPaiseToInr(selectedBatch.totalAmountPaise)}</strong>
+                .
               </p>
               <textarea
                 rows={3}
@@ -455,7 +484,8 @@ export default function RiderAndVendorPayoutsPage() {
             <div style={styles.modalBox}>
               <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Reject Payout Batch</h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
-                Specify the reason for rejecting this payout batch. The claim on underlying ledger entries will be released.
+                Specify the reason for rejecting this payout batch. The claim on underlying ledger
+                entries will be released.
               </p>
               <textarea
                 rows={3}

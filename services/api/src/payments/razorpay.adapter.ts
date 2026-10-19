@@ -42,8 +42,16 @@ export class RazorpayAdapter {
     this.webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || 'test_webhook_secret_sandbox';
 
     const paymentsLiveEnabled = process.env.PAYMENTS_LIVE_ENABLED === 'true';
-    if (!process.env.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID.includes('sandbox') || !paymentsLiveEnabled) {
-      if (!paymentsLiveEnabled && process.env.RAZORPAY_KEY_ID && !process.env.RAZORPAY_KEY_ID.includes('sandbox')) {
+    if (
+      !process.env.RAZORPAY_KEY_ID ||
+      process.env.RAZORPAY_KEY_ID.includes('sandbox') ||
+      !paymentsLiveEnabled
+    ) {
+      if (
+        !paymentsLiveEnabled &&
+        process.env.RAZORPAY_KEY_ID &&
+        !process.env.RAZORPAY_KEY_ID.includes('sandbox')
+      ) {
         this.logger.warn(
           'Live Razorpay credentials detected, but PAYMENTS_LIVE_ENABLED is false. Enforcing SAFE SANDBOX/TEST mode.',
         );
@@ -315,4 +323,3 @@ export class RazorpayAdapter {
     }
   }
 }
-

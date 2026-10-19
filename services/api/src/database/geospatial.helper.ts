@@ -105,4 +105,3 @@ export function calculateHaversineDistanceKm(
 ): number {
   return GeospatialHelper.calculateHaversineDistanceKm(lat1, lon1, lat2, lon2);
 }
-

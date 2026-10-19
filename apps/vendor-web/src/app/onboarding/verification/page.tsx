@@ -156,15 +156,20 @@ export default function OnboardingVerificationPage() {
       <div style={styles.card}>
         <h2 style={styles.title}>Step 4: Food Safety & Regulatory Verification</h2>
         <p style={styles.subtitle}>
-          Provide food-safety registration and business identification documents according to Indian municipal guidelines.
+          Provide food-safety registration and business identification documents according to Indian
+          municipal guidelines.
         </p>
 
         <div style={styles.complianceNotice}>
           <span style={{ fontSize: '18px' }}>⚖️</span>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '13px' }}>Regulatory Verification Safeguard</div>
+            <div style={{ fontWeight: 700, fontSize: '13px' }}>
+              Regulatory Verification Safeguard
+            </div>
             <div style={{ fontSize: '12px', marginTop: '2px', lineHeight: 1.4 }}>
-              LocalBite complies with the Food Safety and Standards Authority of India (FSSAI). All uploaded documents are manually reviewed by platform officers before merchant activation. Uploaded documents are not auto-approved.
+              LocalBite complies with the Food Safety and Standards Authority of India (FSSAI). All
+              uploaded documents are manually reviewed by platform officers before merchant
+              activation. Uploaded documents are not auto-approved.
             </div>
           </div>
         </div>
@@ -214,7 +219,8 @@ export default function OnboardingVerificationPage() {
                         📄 {d.documentType.toUpperCase()}
                       </div>
                       <div style={{ fontSize: '11px', color: '#6F7873', marginTop: '2px' }}>
-                        Authority: {d.issuingAuthority || 'N/A'} • Reg No: {d.registrationNoEncrypted || 'N/A'}
+                        Authority: {d.issuingAuthority || 'N/A'} • Reg No:{' '}
+                        {d.registrationNoEncrypted || 'N/A'}
                       </div>
                     </div>
                     <span style={styles.pendingBadge}>Pending Officer Verification</span>
@@ -226,7 +232,9 @@ export default function OnboardingVerificationPage() {
 
           {/* Add Document Section */}
           <div style={styles.uploadSection}>
-            <h4 style={{ fontSize: '14px', fontWeight: 700, margin: '0 0 12px 0' }}>Attach New Compliance Document</h4>
+            <h4 style={{ fontSize: '14px', fontWeight: 700, margin: '0 0 12px 0' }}>
+              Attach New Compliance Document
+            </h4>
             <div style={styles.grid2}>
               <div style={styles.fieldGroup}>
                 <label style={styles.label}>Document Type</label>
@@ -263,7 +271,11 @@ export default function OnboardingVerificationPage() {
                 disabled={isUploading}
                 style={{ fontSize: '13px' }}
               />
-              {isUploading && <span style={{ fontSize: '12px', color: '#E94B2B', marginLeft: '12px' }}>Uploading...</span>}
+              {isUploading && (
+                <span style={{ fontSize: '12px', color: '#E94B2B', marginLeft: '12px' }}>
+                  Uploading...
+                </span>
+              )}
             </div>
           </div>
 

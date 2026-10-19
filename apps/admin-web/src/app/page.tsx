@@ -167,7 +167,9 @@ export default function AdminHomePage() {
           <div style={styles.statCard}>
             <h3 style={styles.statLabel}>Orders Placed & Delivered</h3>
             <p style={styles.statValue}>
-              {metrics ? `${metrics.ordersDeliveredCount} / ${metrics.ordersConfirmedCount}` : '...'}
+              {metrics
+                ? `${metrics.ordersDeliveredCount} / ${metrics.ordersConfirmedCount}`
+                : '...'}
             </p>
             <span style={styles.statSub}>Delivered / Total Confirmed</span>
           </div>
@@ -198,10 +200,23 @@ export default function AdminHomePage() {
 
           <div style={styles.statCard}>
             <h3 style={styles.statLabel}>Open Support Tickets</h3>
-            <p style={{ ...styles.statValue, color: metrics?.openSupportTicketsCount ? '#EF4444' : '#10B981' }}>
+            <p
+              style={{
+                ...styles.statValue,
+                color: metrics?.openSupportTicketsCount ? '#EF4444' : '#10B981',
+              }}
+            >
               {metrics?.openSupportTicketsCount ?? '...'}
             </p>
-            <a href="/ops/support" style={{ color: '#38BDF8', fontSize: '12px', fontWeight: 700, textDecoration: 'none' }}>
+            <a
+              href="/ops/support"
+              style={{
+                color: '#38BDF8',
+                fontSize: '12px',
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
               Open Support Desk →
             </a>
           </div>

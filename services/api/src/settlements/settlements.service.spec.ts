@@ -12,14 +12,30 @@ describe('SettlementsService', () => {
   const mockVendorUser = {
     id: 'user-vendor-1',
     displayName: 'Stall Owner',
-    roles: [{ id: 'r1', role: RoleType.VENDOR_OWNER, resourceType: 'vendor', resourceId: 'vendor-1', active: true }],
+    roles: [
+      {
+        id: 'r1',
+        role: RoleType.VENDOR_OWNER,
+        resourceType: 'vendor',
+        resourceId: 'vendor-1',
+        active: true,
+      },
+    ],
     vendorMemberships: [{ id: 'm1', vendorId: 'vendor-1', role: 'owner' as any, active: true }],
   };
 
   const mockOtherVendorUser = {
     id: 'user-vendor-2',
     displayName: 'Other Stall Owner',
-    roles: [{ id: 'r2', role: RoleType.VENDOR_OWNER, resourceType: 'vendor', resourceId: 'vendor-2', active: true }],
+    roles: [
+      {
+        id: 'r2',
+        role: RoleType.VENDOR_OWNER,
+        resourceType: 'vendor',
+        resourceId: 'vendor-2',
+        active: true,
+      },
+    ],
     vendorMemberships: [{ id: 'm2', vendorId: 'vendor-2', role: 'owner' as any, active: true }],
   };
 

@@ -99,9 +99,7 @@ export class PublicCatalogService {
           vendorDisplayName: outlet.vendor.displayName,
           entityType: outlet.vendor.entityType,
           cuisine: outlet.vendor.primaryCuisine,
-          logoUrl: outlet.vendor.logoObjectKey
-            ? `/v1/media/${outlet.vendor.logoObjectKey}`
-            : null,
+          logoUrl: outlet.vendor.logoObjectKey ? `/v1/media/${outlet.vendor.logoObjectKey}` : null,
           pickupAddress: outlet.pickupAddress,
           outletType: outlet.outletType,
           currentServingLocation: outlet.currentServingLocation,
@@ -115,7 +113,10 @@ export class PublicCatalogService {
         };
       })
       .filter((outlet) => {
-        if (outlet.distanceKm !== null && outlet.distanceKm > (outlet.serviceRadiusKm || radiusKm)) {
+        if (
+          outlet.distanceKm !== null &&
+          outlet.distanceKm > (outlet.serviceRadiusKm || radiusKm)
+        ) {
           return false;
         }
         return true;
@@ -287,9 +288,7 @@ export class PublicCatalogService {
       vendorDescription: outlet.vendor.description,
       cuisine: outlet.vendor.primaryCuisine,
       fssaiLicenseNumber: outlet.vendor.fssaiLicenseNumber,
-      logoUrl: outlet.vendor.logoObjectKey
-        ? `/v1/media/${outlet.vendor.logoObjectKey}`
-        : null,
+      logoUrl: outlet.vendor.logoObjectKey ? `/v1/media/${outlet.vendor.logoObjectKey}` : null,
       pickupAddress: outlet.pickupAddress,
       outletType: outlet.outletType,
       currentServingLocation: outlet.currentServingLocation,

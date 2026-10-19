@@ -241,12 +241,7 @@ export class CatalogService {
     };
   }
 
-  async listItems(
-    user: AuthenticatedUser,
-    outletId: string,
-    categoryId?: string,
-    search?: string,
-  ) {
+  async listItems(user: AuthenticatedUser, outletId: string, categoryId?: string, search?: string) {
     await this.verifyOutletAccess(user, outletId);
 
     const where: any = {
@@ -346,9 +341,7 @@ export class CatalogService {
         name: validated.name ?? undefined,
         description: validated.description !== undefined ? validated.description : undefined,
         basePricePaise:
-          validated.base_price_paise !== undefined
-            ? BigInt(validated.base_price_paise)
-            : undefined,
+          validated.base_price_paise !== undefined ? BigInt(validated.base_price_paise) : undefined,
         vegKind: validated.veg_kind ? (validated.veg_kind.toUpperCase() as any) : undefined,
         available: validated.available !== undefined ? validated.available : undefined,
         isArchived: validated.is_archived !== undefined ? validated.is_archived : undefined,

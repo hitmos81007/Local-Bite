@@ -97,7 +97,11 @@ export const ActiveDeliveryScreen: React.FC<ActiveDeliveryScreenProps> = ({
     setLoadingAction(true);
     setErrorMessage(null);
     try {
-      const completed = await RiderApiClient.verifyDelivery(idToken, task.id, dropoffOtpInput.trim());
+      const completed = await RiderApiClient.verifyDelivery(
+        idToken,
+        task.id,
+        dropoffOtpInput.trim(),
+      );
       onCompleted(completed);
     } catch (err: unknown) {
       setErrorMessage((err as Error).message);
@@ -134,7 +138,7 @@ export const ActiveDeliveryScreen: React.FC<ActiveDeliveryScreenProps> = ({
       )}
 
       {/* PHASE 1 & 2: PICKUP STALL */}
-      {(!isHeadingDropoff && !isAtDropoff) && (
+      {!isHeadingDropoff && !isAtDropoff && (
         <View style={styles.card}>
           <View style={styles.cardHeader}>
             <Text style={styles.stepIndicator}>STEP 1 OF 2: PICKUP</Text>
@@ -268,10 +272,7 @@ export const ActiveDeliveryScreen: React.FC<ActiveDeliveryScreenProps> = ({
         </View>
       )}
 
-      <TouchableOpacity
-        style={styles.issueBtn}
-        onPress={() => setShowIssueModal(true)}
-      >
+      <TouchableOpacity style={styles.issueBtn} onPress={() => setShowIssueModal(true)}>
         <Text style={styles.issueBtnText}>⚠️ Report Problem / Need Help</Text>
       </TouchableOpacity>
 

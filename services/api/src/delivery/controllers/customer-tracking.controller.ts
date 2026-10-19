@@ -1,10 +1,4 @@
-import {
-  Controller,
-  Get,
-  Param,
-  UseGuards,
-  Sse,
-} from '@nestjs/common';
+import { Controller, Get, Param, UseGuards, Sse } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { FirebaseAuthGuard } from '../../auth/guards/firebase-auth.guard';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator';
@@ -24,10 +18,7 @@ export class CustomerTrackingController {
    * Fetches customer-facing live order delivery tracking and milestone progression.
    */
   @Get(':id/tracking')
-  async getOrderTracking(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('id') orderId: string,
-  ) {
+  async getOrderTracking(@CurrentUser() user: AuthenticatedUser, @Param('id') orderId: string) {
     const tracking = await this.deliveryService.getCustomerTracking(orderId, user.id);
     return { status: 'ok', tracking };
   }

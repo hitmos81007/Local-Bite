@@ -1,8 +1,4 @@
-import {
-  VendorOrderDto,
-  VendorOrderSummaryDto,
-  RejectReasonCode,
-} from '@localbite/shared-types';
+import { VendorOrderDto, VendorOrderSummaryDto, RejectReasonCode } from '@localbite/shared-types';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
 
@@ -32,14 +28,11 @@ export async function fetchOutletOrders(
   if (query?.page) params.set('page', query.page.toString());
   if (query?.limit) params.set('limit', query.limit.toString());
 
-  const res = await fetch(
-    `${API_BASE}/v1/vendor/outlets/${outletId}/orders?${params.toString()}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+  const res = await fetch(`${API_BASE}/v1/vendor/outlets/${outletId}/orders?${params.toString()}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
     },
-  );
+  });
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -49,10 +42,7 @@ export async function fetchOutletOrders(
   return res.json();
 }
 
-export async function fetchOrderDetails(
-  token: string,
-  orderId: string,
-): Promise<VendorOrderDto> {
+export async function fetchOrderDetails(token: string, orderId: string): Promise<VendorOrderDto> {
   const res = await fetch(`${API_BASE}/v1/vendor/orders/${orderId}`, {
     headers: {
       Authorization: `Bearer ${token}`,
@@ -71,14 +61,11 @@ export async function fetchOutletOrderSummary(
   token: string,
   outletId: string,
 ): Promise<VendorOrderSummaryDto> {
-  const res = await fetch(
-    `${API_BASE}/v1/vendor/outlets/${outletId}/order-summary`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+  const res = await fetch(`${API_BASE}/v1/vendor/outlets/${outletId}/order-summary`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
     },
-  );
+  });
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -138,17 +125,14 @@ export async function startPreparing(
   orderId: string,
   note?: string,
 ): Promise<VendorOrderDto> {
-  const res = await fetch(
-    `${API_BASE}/v1/vendor/orders/${orderId}/start-preparing`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ note }),
+  const res = await fetch(`${API_BASE}/v1/vendor/orders/${orderId}/start-preparing`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
     },
-  );
+    body: JSON.stringify({ note }),
+  });
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -186,17 +170,14 @@ export async function toggleAcceptingOrders(
   isPaused: boolean,
   reason?: string,
 ): Promise<{ outletId: string; isPaused: boolean; reason?: string }> {
-  const res = await fetch(
-    `${API_BASE}/v1/vendor/outlets/${outletId}/accepting-orders`,
-    {
-      method: 'PATCH',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ is_paused: isPaused, reason }),
+  const res = await fetch(`${API_BASE}/v1/vendor/outlets/${outletId}/accepting-orders`, {
+    method: 'PATCH',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`,
     },
-  );
+    body: JSON.stringify({ is_paused: isPaused, reason }),
+  });
 
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));

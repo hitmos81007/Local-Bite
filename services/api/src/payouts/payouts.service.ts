@@ -59,7 +59,9 @@ export class PayoutsService {
       const existingActiveBatch = await this.prisma.payout.findFirst({
         where: {
           vendorId: params.vendorId,
-          status: { in: ['DRAFT', 'PREPARED', 'PENDING_APPROVAL', 'APPROVED', 'INITIATED', 'PROCESSING'] },
+          status: {
+            in: ['DRAFT', 'PREPARED', 'PENDING_APPROVAL', 'APPROVED', 'INITIATED', 'PROCESSING'],
+          },
         },
       });
 
@@ -82,7 +84,9 @@ export class PayoutsService {
       });
 
       if (orders.length === 0) {
-        throw new BadRequestException('No eligible delivered orders found for payout in this period');
+        throw new BadRequestException(
+          'No eligible delivered orders found for payout in this period',
+        );
       }
 
       let totalPayablePaise = 0n;
@@ -149,7 +153,9 @@ export class PayoutsService {
       const existingActiveBatch = await this.prisma.payout.findFirst({
         where: {
           riderId: params.riderId,
-          status: { in: ['DRAFT', 'PREPARED', 'PENDING_APPROVAL', 'APPROVED', 'INITIATED', 'PROCESSING'] },
+          status: {
+            in: ['DRAFT', 'PREPARED', 'PENDING_APPROVAL', 'APPROVED', 'INITIATED', 'PROCESSING'],
+          },
         },
       });
 
@@ -531,8 +537,16 @@ export class PayoutsService {
       approvedByName: b.approvedByUser?.displayName || null,
       approvedAt: b.approvedAt ? b.approvedAt.toISOString() : null,
       rejectionReason: b.rejectionReason,
-      createdAt: b.createdAt ? (typeof b.createdAt.toISOString === 'function' ? b.createdAt.toISOString() : String(b.createdAt)) : new Date().toISOString(),
-      settledAt: b.settledAt ? (typeof b.settledAt.toISOString === 'function' ? b.settledAt.toISOString() : String(b.settledAt)) : null,
+      createdAt: b.createdAt
+        ? typeof b.createdAt.toISOString === 'function'
+          ? b.createdAt.toISOString()
+          : String(b.createdAt)
+        : new Date().toISOString(),
+      settledAt: b.settledAt
+        ? typeof b.settledAt.toISOString === 'function'
+          ? b.settledAt.toISOString()
+          : String(b.settledAt)
+        : null,
       items: (b.items || []).map((item: any) => ({
         id: item.id,
         payoutId: item.payoutId,

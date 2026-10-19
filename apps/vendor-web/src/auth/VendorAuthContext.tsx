@@ -22,7 +22,6 @@ export interface VendorAuthContextType {
   refreshAuth: () => Promise<void>;
 }
 
-
 const VendorAuthContext = createContext<VendorAuthContextType | undefined>(undefined);
 
 export const VendorAuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {

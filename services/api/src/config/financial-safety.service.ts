@@ -25,8 +25,7 @@ export class FinancialSafetyService {
     this.paymentsLiveEnabled = process.env.PAYMENTS_LIVE_ENABLED === 'true';
     this.refundsLiveEnabled = process.env.REFUNDS_LIVE_ENABLED === 'true';
     this.payoutsLiveEnabled = process.env.PAYOUTS_LIVE_ENABLED === 'true';
-    this.marketplaceTransfersEnabled =
-      process.env.MARKETPLACE_TRANSFERS_ENABLED === 'true';
+    this.marketplaceTransfersEnabled = process.env.MARKETPLACE_TRANSFERS_ENABLED === 'true';
 
     this.logger.log(
       `Financial Live-Safety Gates Initialized: [Payments: ${this.paymentsLiveEnabled ? 'LIVE' : 'DISABLED/SANDBOX'} | Refunds: ${this.refundsLiveEnabled ? 'LIVE' : 'DISABLED/SANDBOX'} | Payouts: ${this.payoutsLiveEnabled ? 'LIVE' : 'DISABLED/SANDBOX'} | Transfers: ${this.marketplaceTransfersEnabled ? 'LIVE' : 'DISABLED/SANDBOX'}]`,

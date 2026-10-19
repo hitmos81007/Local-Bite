@@ -15,10 +15,7 @@ export class WebhooksController {
 
   @Post('razorpay')
   @HttpCode(HttpStatus.OK)
-  async handleRazorpayWebhook(
-    @Headers('x-razorpay-signature') signature: string,
-    @Req() req: any,
-  ) {
+  async handleRazorpayWebhook(@Headers('x-razorpay-signature') signature: string, @Req() req: any) {
     if (!signature) {
       throw new BadRequestException({
         code: 'MISSING_SIGNATURE',

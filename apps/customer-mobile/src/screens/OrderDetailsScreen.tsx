@@ -11,7 +11,12 @@ import {
   TextInput,
 } from 'react-native';
 import { colors, spacing, radii } from '@localbite/design-tokens';
-import { OrderDto, PaymentStatus, formatPaiseToInr, CustomerOrderTrackingDto } from '@localbite/shared-types';
+import {
+  OrderDto,
+  PaymentStatus,
+  formatPaiseToInr,
+  CustomerOrderTrackingDto,
+} from '@localbite/shared-types';
 import { CustomerApiClient } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 
@@ -73,7 +78,9 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
       await CustomerApiClient.requestOrderCancellation(orderId, cancelReason.trim(), idToken);
       setShowCancelModal(false);
       setCancelReason('');
-      setActionNotice('Cancellation request submitted successfully. Our operations team is evaluating policy eligibility.');
+      setActionNotice(
+        'Cancellation request submitted successfully. Our operations team is evaluating policy eligibility.',
+      );
       fetchOrderDetails();
     } catch (err: any) {
       setActionNotice(err.message || 'Failed to request cancellation');
@@ -87,10 +94,18 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
     setIsSubmittingSupport(true);
     setActionNotice(null);
     try {
-      await CustomerApiClient.createSupportTicket(orderId, supportCategory, supportDesc.trim(), 'NORMAL', idToken);
+      await CustomerApiClient.createSupportTicket(
+        orderId,
+        supportCategory,
+        supportDesc.trim(),
+        'NORMAL',
+        idToken,
+      );
       setShowSupportModal(false);
       setSupportDesc('');
-      setActionNotice('Support case opened. An operations representative has been assigned to your inquiry.');
+      setActionNotice(
+        'Support case opened. An operations representative has been assigned to your inquiry.',
+      );
       fetchOrderDetails();
     } catch (err: any) {
       setActionNotice(err.message || 'Failed to create support ticket');
@@ -321,7 +336,9 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
               </Text>
             </View>
             <View style={styles.paymentBadge}>
-              <Text style={styles.paymentBadgeText}>PAYMENT: {order.paymentStatus.toUpperCase()}</Text>
+              <Text style={styles.paymentBadgeText}>
+                PAYMENT: {order.paymentStatus.toUpperCase()}
+              </Text>
             </View>
           </View>
           <Text style={styles.statusTitle}>{statusInfo.title}</Text>
@@ -330,25 +347,26 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
         </View>
 
         {/* Customer Delivery OTP Card */}
-        {tracking?.customerDeliveryOtp && !['delivered', 'cancelled'].includes(order.status.toLowerCase()) && (
-          <View style={styles.otpCard}>
-            <View style={styles.otpHeaderRow}>
-              <Text style={styles.otpIcon}>🔒</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.otpBadge}>DELIVERY VERIFICATION CODE</Text>
-                <Text style={styles.otpInstruction}>
-                  Share this 4-digit code with your delivery partner upon arrival:
-                </Text>
+        {tracking?.customerDeliveryOtp &&
+          !['delivered', 'cancelled'].includes(order.status.toLowerCase()) && (
+            <View style={styles.otpCard}>
+              <View style={styles.otpHeaderRow}>
+                <Text style={styles.otpIcon}>🔒</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.otpBadge}>DELIVERY VERIFICATION CODE</Text>
+                  <Text style={styles.otpInstruction}>
+                    Share this 4-digit code with your delivery partner upon arrival:
+                  </Text>
+                </View>
               </View>
+              <View style={styles.otpBox}>
+                <Text style={styles.otpCode}>{tracking.customerDeliveryOtp}</Text>
+              </View>
+              <Text style={styles.otpSecurityNote}>
+                ✓ Keep this confidential until you inspect and receive your food packages.
+              </Text>
             </View>
-            <View style={styles.otpBox}>
-              <Text style={styles.otpCode}>{tracking.customerDeliveryOtp}</Text>
-            </View>
-            <Text style={styles.otpSecurityNote}>
-              ✓ Keep this confidential until you inspect and receive your food packages.
-            </Text>
-          </View>
-        )}
+          )}
 
         {/* Assigned Delivery Partner & Realtime GPS Telemetry Card */}
         {tracking?.rider && (
@@ -389,7 +407,8 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
             </View>
             {tracking.distanceMeters ? (
               <Text style={styles.riderDistanceText}>
-                Trip Distance: ~{(tracking.distanceMeters / 1000).toFixed(1)} km • Single-stall transit
+                Trip Distance: ~{(tracking.distanceMeters / 1000).toFixed(1)} km • Single-stall
+                transit
               </Text>
             ) : null}
           </View>
@@ -604,8 +623,20 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
 
         {/* Action Notice */}
         {actionNotice && (
-          <View style={{ backgroundColor: '#ECFDF5', borderColor: '#10B981', borderWidth: 1, borderRadius: radii.md, padding: spacing.md, marginHorizontal: spacing.md, marginBottom: spacing.md }}>
-            <Text style={{ fontSize: 13, color: '#065F46', fontWeight: '600' }}>{actionNotice}</Text>
+          <View
+            style={{
+              backgroundColor: '#ECFDF5',
+              borderColor: '#10B981',
+              borderWidth: 1,
+              borderRadius: radii.md,
+              padding: spacing.md,
+              marginHorizontal: spacing.md,
+              marginBottom: spacing.md,
+            }}
+          >
+            <Text style={{ fontSize: 13, color: '#065F46', fontWeight: '600' }}>
+              {actionNotice}
+            </Text>
           </View>
         )}
 
@@ -614,13 +645,35 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
           <View style={styles.sectionCard}>
             <Text style={styles.cardHeader}>REFUND STATUS</Text>
             {refunds.map((rfnd, rIdx) => (
-              <View key={rfnd.id || rIdx} style={{ backgroundColor: '#F8FAFC', borderRadius: radii.sm, padding: spacing.sm, marginTop: spacing.xs, borderWidth: 1, borderColor: '#E2E8F0' }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
+              <View
+                key={rfnd.id || rIdx}
+                style={{
+                  backgroundColor: '#F8FAFC',
+                  borderRadius: radii.sm,
+                  padding: spacing.sm,
+                  marginTop: spacing.xs,
+                  borderWidth: 1,
+                  borderColor: '#E2E8F0',
+                }}
+              >
+                <View
+                  style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}
+                >
                   <Text style={{ fontSize: 14, fontWeight: '700', color: '#1E293B' }}>
                     {formatPaiseToInr(rfnd.amountPaise)}
                   </Text>
-                  <Text style={{ fontSize: 11, fontWeight: '700', color: rfnd.status === 'COMPLETED' ? '#059669' : '#D97706' }}>
-                    {rfnd.status === 'COMPLETED' ? 'Refund completed' : rfnd.status === 'APPROVED' ? 'Refund approved' : 'Refund under review'}
+                  <Text
+                    style={{
+                      fontSize: 11,
+                      fontWeight: '700',
+                      color: rfnd.status === 'COMPLETED' ? '#059669' : '#D97706',
+                    }}
+                  >
+                    {rfnd.status === 'COMPLETED'
+                      ? 'Refund completed'
+                      : rfnd.status === 'APPROVED'
+                        ? 'Refund approved'
+                        : 'Refund under review'}
                   </Text>
                 </View>
                 <Text style={{ fontSize: 12, color: '#64748B' }}>Reason: {rfnd.reason}</Text>
@@ -636,9 +689,18 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
 
         {/* Phase 09 Support & Cancellation Action Buttons */}
         <View style={{ paddingHorizontal: spacing.md, gap: spacing.sm, marginBottom: spacing.lg }}>
-          {['placed', 'accepted', 'preparing', 'confirmed'].includes(order.status.toLowerCase()) && (
+          {['placed', 'accepted', 'preparing', 'confirmed'].includes(
+            order.status.toLowerCase(),
+          ) && (
             <TouchableOpacity
-              style={{ backgroundColor: '#FEF2F2', borderColor: '#FCA5A5', borderWidth: 1, borderRadius: radii.md, paddingVertical: spacing.md, alignItems: 'center' }}
+              style={{
+                backgroundColor: '#FEF2F2',
+                borderColor: '#FCA5A5',
+                borderWidth: 1,
+                borderRadius: radii.md,
+                paddingVertical: spacing.md,
+                alignItems: 'center',
+              }}
               onPress={() => setShowCancelModal(true)}
             >
               <Text style={{ color: '#DC2626', fontSize: 14, fontWeight: '700' }}>
@@ -648,7 +710,14 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
           )}
 
           <TouchableOpacity
-            style={{ backgroundColor: '#FFFFFF', borderColor: colors.primary, borderWidth: 1, borderRadius: radii.md, paddingVertical: spacing.md, alignItems: 'center' }}
+            style={{
+              backgroundColor: '#FFFFFF',
+              borderColor: colors.primary,
+              borderWidth: 1,
+              borderRadius: radii.md,
+              paddingVertical: spacing.md,
+              alignItems: 'center',
+            }}
             onPress={() => setShowSupportModal(true)}
           >
             <Text style={{ color: colors.primary, fontSize: 14, fontWeight: '700' }}>
@@ -659,16 +728,43 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
 
         {/* Cancellation Modal */}
         <Modal visible={showCancelModal} transparent animationType="slide">
-          <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: spacing.lg }}>
-            <View style={{ backgroundColor: '#FFFFFF', borderRadius: radii.lg, padding: spacing.lg }}>
-              <Text style={{ fontSize: 18, fontWeight: '700', color: '#1E293B', marginBottom: spacing.xs }}>
+          <View
+            style={{
+              flex: 1,
+              backgroundColor: 'rgba(0,0,0,0.5)',
+              justifyContent: 'center',
+              padding: spacing.lg,
+            }}
+          >
+            <View
+              style={{ backgroundColor: '#FFFFFF', borderRadius: radii.lg, padding: spacing.lg }}
+            >
+              <Text
+                style={{
+                  fontSize: 18,
+                  fontWeight: '700',
+                  color: '#1E293B',
+                  marginBottom: spacing.xs,
+                }}
+              >
                 Cancel Order
               </Text>
               <Text style={{ fontSize: 13, color: '#64748B', marginBottom: spacing.md }}>
-                Please provide the reason for your cancellation. Policy eligibility and refund capacity will be evaluated by operations.
+                Please provide the reason for your cancellation. Policy eligibility and refund
+                capacity will be evaluated by operations.
               </Text>
               <TextInput
-                style={{ borderWidth: 1, borderColor: '#CBD5E1', borderRadius: radii.md, padding: spacing.sm, fontSize: 14, color: '#1E293B', minHeight: 80, textAlignVertical: 'top', marginBottom: spacing.md }}
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#CBD5E1',
+                  borderRadius: radii.md,
+                  padding: spacing.sm,
+                  fontSize: 14,
+                  color: '#1E293B',
+                  minHeight: 80,
+                  textAlignVertical: 'top',
+                  marginBottom: spacing.md,
+                }}
                 placeholder="Why do you need to cancel this order?"
                 multiline
                 numberOfLines={3}
@@ -680,10 +776,17 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
                   style={{ paddingVertical: spacing.sm, paddingHorizontal: spacing.md }}
                   onPress={() => setShowCancelModal(false)}
                 >
-                  <Text style={{ fontSize: 14, color: '#64748B', fontWeight: '600' }}>Keep Order</Text>
+                  <Text style={{ fontSize: 14, color: '#64748B', fontWeight: '600' }}>
+                    Keep Order
+                  </Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  style={{ backgroundColor: '#DC2626', paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, borderRadius: radii.md }}
+                  style={{
+                    backgroundColor: '#DC2626',
+                    paddingVertical: spacing.sm,
+                    paddingHorizontal: spacing.lg,
+                    borderRadius: radii.md,
+                  }}
                   disabled={isSubmittingCancel || !cancelReason.trim()}
                   onPress={handleRequestCancel}
                 >
@@ -698,9 +801,25 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
 
         {/* Support Ticket Modal */}
         <Modal visible={showSupportModal} transparent animationType="slide">
-          <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: spacing.lg }}>
-            <View style={{ backgroundColor: '#FFFFFF', borderRadius: radii.lg, padding: spacing.lg }}>
-              <Text style={{ fontSize: 18, fontWeight: '700', color: '#1E293B', marginBottom: spacing.xs }}>
+          <View
+            style={{
+              flex: 1,
+              backgroundColor: 'rgba(0,0,0,0.5)',
+              justifyContent: 'center',
+              padding: spacing.lg,
+            }}
+          >
+            <View
+              style={{ backgroundColor: '#FFFFFF', borderRadius: radii.lg, padding: spacing.lg }}
+            >
+              <Text
+                style={{
+                  fontSize: 18,
+                  fontWeight: '700',
+                  color: '#1E293B',
+                  marginBottom: spacing.xs,
+                }}
+              >
                 Customer Support Request
               </Text>
               <Text style={{ fontSize: 13, color: '#64748B', marginBottom: spacing.sm }}>
@@ -708,7 +827,9 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
               </Text>
 
               {/* Category picker pills */}
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: spacing.md }}>
+              <View
+                style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: spacing.md }}
+              >
                 {[
                   { label: 'Wrong Item', val: 'WRONG_ITEM' },
                   { label: 'Food Quality', val: 'FOOD_QUALITY' },
@@ -740,7 +861,17 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
               </View>
 
               <TextInput
-                style={{ borderWidth: 1, borderColor: '#CBD5E1', borderRadius: radii.md, padding: spacing.sm, fontSize: 14, color: '#1E293B', minHeight: 80, textAlignVertical: 'top', marginBottom: spacing.md }}
+                style={{
+                  borderWidth: 1,
+                  borderColor: '#CBD5E1',
+                  borderRadius: radii.md,
+                  padding: spacing.sm,
+                  fontSize: 14,
+                  color: '#1E293B',
+                  minHeight: 80,
+                  textAlignVertical: 'top',
+                  marginBottom: spacing.md,
+                }}
                 placeholder="Describe your issue in detail for our support team..."
                 multiline
                 numberOfLines={3}
@@ -756,7 +887,12 @@ export const OrderDetailsScreen: React.FC<OrderDetailsScreenProps> = ({ orderId,
                   <Text style={{ fontSize: 14, color: '#64748B', fontWeight: '600' }}>Cancel</Text>
                 </TouchableOpacity>
                 <TouchableOpacity
-                  style={{ backgroundColor: colors.primary, paddingVertical: spacing.sm, paddingHorizontal: spacing.lg, borderRadius: radii.md }}
+                  style={{
+                    backgroundColor: colors.primary,
+                    paddingVertical: spacing.sm,
+                    paddingHorizontal: spacing.lg,
+                    borderRadius: radii.md,
+                  }}
                   disabled={isSubmittingSupport || !supportDesc.trim()}
                   onPress={handleCreateSupportTicket}
                 >

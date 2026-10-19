@@ -78,7 +78,9 @@ export class PricingService {
       }
 
       if (item.basePricePaise < 0) {
-        throw new BadRequestException(`Invalid base price ${item.basePricePaise} for item ${item.name}`);
+        throw new BadRequestException(
+          `Invalid base price ${item.basePricePaise} for item ${item.name}`,
+        );
       }
 
       const itemBaseTotal = item.basePricePaise * item.quantity;
@@ -91,7 +93,9 @@ export class PricingService {
 
     // B. Packaging fee
     const packagingPaise =
-      input.packagingFeePaise !== undefined ? input.packagingFeePaise : this.DEFAULT_PACKAGING_PAISE;
+      input.packagingFeePaise !== undefined
+        ? input.packagingFeePaise
+        : this.DEFAULT_PACKAGING_PAISE;
 
     // C. Delivery fee
     const deliveryFeePaise = this.calculateDeliveryFeePaise(input.distanceKm);

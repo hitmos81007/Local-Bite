@@ -61,11 +61,7 @@ export class AdminDispatchController {
       });
     }
 
-    const result = await this.deliveryService.adminReassignDelivery(
-      taskId,
-      parsed.data,
-      user.id,
-    );
+    const result = await this.deliveryService.adminReassignDelivery(taskId, parsed.data, user.id);
     return { status: 'ok', ...result };
   }
 }

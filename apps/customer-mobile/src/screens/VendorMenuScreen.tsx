@@ -282,10 +282,7 @@ export const VendorMenuScreen: React.FC<VendorMenuScreenProps> = ({
                     onPress={() => setSelectedCategoryId(cat.id)}
                   >
                     <Text
-                      style={[
-                        styles.categoryPillText,
-                        isActive && styles.categoryPillTextActive,
-                      ]}
+                      style={[styles.categoryPillText, isActive && styles.categoryPillTextActive]}
                     >
                       {cat.name} ({cat.items.length})
                     </Text>

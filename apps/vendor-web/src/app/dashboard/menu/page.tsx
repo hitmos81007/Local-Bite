@@ -84,7 +84,11 @@ export default function VendorMenuPage() {
   };
 
   const handleArchive = async (itemId: string, itemName: string) => {
-    if (!window.confirm(`Are you sure you want to deactivate "${itemName}"? Historical order records will be preserved.`)) {
+    if (
+      !window.confirm(
+        `Are you sure you want to deactivate "${itemName}"? Historical order records will be preserved.`,
+      )
+    ) {
       return;
     }
 
@@ -180,7 +184,9 @@ export default function VendorMenuPage() {
         </div>
       ) : filteredItems.length === 0 ? (
         <div style={styles.emptyState}>
-          <p style={{ color: '#59635E', fontSize: '15px' }}>No dishes found matching your selection.</p>
+          <p style={{ color: '#59635E', fontSize: '15px' }}>
+            No dishes found matching your selection.
+          </p>
           <Link href="/dashboard/menu/items/new" style={styles.primaryBtn}>
             + Add a Menu Dish
           </Link>
@@ -239,10 +245,7 @@ export default function VendorMenuPage() {
 
                   <td style={styles.td}>
                     <div style={{ display: 'flex', gap: '8px' }}>
-                      <Link
-                        href={`/dashboard/menu/items/${item.id}/edit`}
-                        style={styles.editBtn}
-                      >
+                      <Link href={`/dashboard/menu/items/${item.id}/edit`} style={styles.editBtn}>
                         Edit
                       </Link>
                       <button

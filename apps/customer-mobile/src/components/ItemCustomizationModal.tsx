@@ -73,9 +73,7 @@ export const ItemCustomizationModal: React.FC<ItemCustomizationModalProps> = ({
       if (selectedOptionIds.includes(optionId)) {
         setSelectedOptionIds(selectedOptionIds.filter((id) => id !== optionId));
       } else {
-        const currentSelectedInGroup = grp.options.filter((o) =>
-          selectedOptionIds.includes(o.id),
-        );
+        const currentSelectedInGroup = grp.options.filter((o) => selectedOptionIds.includes(o.id));
         if (currentSelectedInGroup.length < maxSelect) {
           setSelectedOptionIds([...selectedOptionIds, optionId]);
         }
@@ -149,9 +147,7 @@ export const ItemCustomizationModal: React.FC<ItemCustomizationModalProps> = ({
             <View style={styles.itemOverview}>
               <View style={styles.overviewText}>
                 <Text style={styles.itemBasePrice}>{formatPaiseToInr(item.basePricePaise)}</Text>
-                {item.description ? (
-                  <Text style={styles.itemDesc}>{item.description}</Text>
-                ) : null}
+                {item.description ? <Text style={styles.itemDesc}>{item.description}</Text> : null}
               </View>
 
               {imageUrl ? (
@@ -171,7 +167,9 @@ export const ItemCustomizationModal: React.FC<ItemCustomizationModalProps> = ({
                     <View>
                       <Text style={styles.groupName}>{grp.name}</Text>
                       <Text style={styles.groupSub}>
-                        {grp.required ? `Required • Choose ${grp.maxSelect}` : `Optional • Up to ${grp.maxSelect}`}
+                        {grp.required
+                          ? `Required • Choose ${grp.maxSelect}`
+                          : `Optional • Up to ${grp.maxSelect}`}
                       </Text>
                     </View>
                     {!satisfiesGroup && (
@@ -203,9 +201,7 @@ export const ItemCustomizationModal: React.FC<ItemCustomizationModalProps> = ({
                             ]}
                           >
                             {isSelected && (
-                              <View
-                                style={isSingle ? styles.radioInner : styles.checkboxInner}
-                              />
+                              <View style={isSingle ? styles.radioInner : styles.checkboxInner} />
                             )}
                           </View>
                           <Text

@@ -30,10 +30,7 @@ export class CartService {
   /**
    * Find or create active cart for user or guest
    */
-  async getActiveCart(
-    userId?: string | null,
-    guestToken?: string | null,
-  ): Promise<CartDto | null> {
+  async getActiveCart(userId?: string | null, guestToken?: string | null): Promise<CartDto | null> {
     const cart = await this.findActiveCartRecord(userId, guestToken);
     if (!cart) {
       return null;
@@ -218,7 +215,7 @@ export class CartService {
         if (item.menuItemId !== dto.menu_item_id) return false;
         if ((item.note || '') !== (dto.note || '')) return false;
 
-        const itemOpts = (item.selectedOptionsJson as unknown) as CartItemOptionSelection[];
+        const itemOpts = item.selectedOptionsJson as unknown as CartItemOptionSelection[];
         const sortedExistingOptIds = (itemOpts || [])
           .map((o) => o.optionId)
           .sort()
@@ -227,10 +224,7 @@ export class CartService {
       });
 
       if (existingLineItem) {
-        const newQty = Math.min(
-          existingLineItem.quantity + dto.quantity,
-          menuItem.maxQtyPerOrder,
-        );
+        const newQty = Math.min(existingLineItem.quantity + dto.quantity, menuItem.maxQtyPerOrder);
         await tx.cartItem.update({
           where: { id: existingLineItem.id },
           data: {
@@ -244,7 +238,7 @@ export class CartService {
             cartId: cart.id,
             menuItemId: dto.menu_item_id,
             quantity: Math.min(dto.quantity, menuItem.maxQtyPerOrder),
-            selectedOptionsJson: (selectedOptionsData as unknown) as any,
+            selectedOptionsJson: selectedOptionsData as unknown as any,
             note: dto.note || null,
             observedMenuVersion: menuItem.itemVersion,
           },
@@ -484,9 +478,7 @@ export class CartService {
     if (userCart.outletId === guestCart.outletId) {
       await this.prisma.$transaction(async (tx) => {
         for (const guestItem of guestCart.items) {
-          const userItem = userCart.items.find(
-            (i) => i.menuItemId === guestItem.menuItemId,
-          );
+          const userItem = userCart.items.find((i) => i.menuItemId === guestItem.menuItemId);
           if (userItem) {
             await tx.cartItem.update({
               where: { id: userItem.id },
@@ -530,10 +522,7 @@ export class CartService {
   /**
    * Internal helper to query active cart record with all relational data
    */
-  private async findActiveCartRecord(
-    userId?: string | null,
-    guestToken?: string | null,
-  ) {
+  private async findActiveCartRecord(userId?: string | null, guestToken?: string | null) {
     if (!userId && !guestToken) {
       return null;
     }

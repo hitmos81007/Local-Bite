@@ -367,7 +367,8 @@ async function main() {
       id: '50000000-0000-0000-0000-000000000002',
       vendorId: vendorAnnapurna.id,
       name: 'Annapurna Tiffin - Koramangala 4th Block',
-      description: 'Authentic Bangalore thatte idli, crispy benne masala dosa and degree filter coffee',
+      description:
+        'Authentic Bangalore thatte idli, crispy benne masala dosa and degree filter coffee',
       pickupAddress: 'Plot 22, 17th Main, 4th Block, Koramangala, Bengaluru',
       latitude: 12.9335,
       longitude: 77.6255,
@@ -411,7 +412,8 @@ async function main() {
       outletId: outletAnnapurna.id,
       categoryId: categoryTiffin.id,
       name: 'Steaming Thatte Idli (2 Pcs)',
-      description: 'Soft pillow-like plate idlis served with spicy red chutney, coconut chutney and hot sambar',
+      description:
+        'Soft pillow-like plate idlis served with spicy red chutney, coconut chutney and hot sambar',
       basePricePaise: 5000n, // ₹50.00
       vegKind: VegKind.VEG,
       available: true,
@@ -466,7 +468,9 @@ async function main() {
     },
   });
 
-  console.log(`✓ Seeded outlet: ${outletAnnapurna.name} with items ${thatteIdli.name}, ${masalaDosa.name}`);
+  console.log(
+    `✓ Seeded outlet: ${outletAnnapurna.name} with items ${thatteIdli.name}, ${masalaDosa.name}`,
+  );
 
   // 9. Delivery Partner Profile
   await prisma.rider.upsert({

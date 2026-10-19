@@ -6,12 +6,24 @@ import Link from 'next/link';
 import { useVendorAuth } from '../../../auth/VendorAuthContext';
 
 const BUSINESS_TYPES = [
-  { id: 'stall', label: 'Street-Food Stall', desc: 'Roadside stall, corner counter, or market booth' },
+  {
+    id: 'stall',
+    label: 'Street-Food Stall',
+    desc: 'Roadside stall, corner counter, or market booth',
+  },
   { id: 'truck', label: 'Food Truck', desc: 'Mobile food vehicle or mobile serving counter' },
-  { id: 'restaurant', label: 'Restaurant', desc: 'Dine-in or takeaway independent food establishment' },
+  {
+    id: 'restaurant',
+    label: 'Restaurant',
+    desc: 'Dine-in or takeaway independent food establishment',
+  },
   { id: 'cafe', label: 'Cafe / Tea Counter', desc: 'Beverage counter, bakery, or cafe' },
   { id: 'cloud_kitchen', label: 'Cloud Kitchen', desc: 'Delivery-only commercial prep kitchen' },
-  { id: 'other', label: 'Other Food Maker', desc: 'Independent food artisan or cottage food producer' },
+  {
+    id: 'other',
+    label: 'Other Food Maker',
+    desc: 'Independent food artisan or cottage food producer',
+  },
 ];
 
 export default function OnboardingBusinessPage() {
@@ -275,7 +287,9 @@ export default function OnboardingBusinessPage() {
                 onChange={(e) => setSocialInstagram(e.target.value)}
                 style={styles.input}
               />
-              <span style={styles.hint}>Online following does not substitute for regulatory verification.</span>
+              <span style={styles.hint}>
+                Online following does not substitute for regulatory verification.
+              </span>
             </div>
           </div>
 
@@ -299,7 +313,12 @@ export default function OnboardingBusinessPage() {
                   <img
                     src={`http://localhost:4000/v1/media/${logoObjectKey}`}
                     alt="Logo preview"
-                    style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px' }}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      borderRadius: '8px',
+                    }}
                   />
                 </div>
               ) : (

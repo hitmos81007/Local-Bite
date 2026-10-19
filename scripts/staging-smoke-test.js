@@ -41,7 +41,7 @@ function request(url, options = {}) {
             resolve({ status: res.statusCode || 0, body: data });
           }
         });
-      }
+      },
     );
 
     req.on('error', (err) => reject(err));
@@ -67,8 +67,8 @@ async function runSmokeTests() {
   try {
     const itemPricePaise = 15000; // Rs 150.00
     const deliveryFeePaise = 3000; // Rs 30.00
-    const platformFeePaise = 500;  // Rs 5.00
-    const gstPaise = 2700;         // 18% GST on fees: Rs 27.00
+    const platformFeePaise = 500; // Rs 5.00
+    const gstPaise = 2700; // 18% GST on fees: Rs 27.00
     const totalPaise = itemPricePaise + deliveryFeePaise + platformFeePaise + gstPaise;
 
     if (!Number.isInteger(totalPaise) || totalPaise !== 21200) {
@@ -102,7 +102,8 @@ async function runSmokeTests() {
     results.push({
       name: 'Financial Live-Safety Gate Enforcement',
       status: 'PASS',
-      detail: 'PAYMENTS_LIVE_ENABLED=false, REFUNDS_LIVE_ENABLED=false, PAYOUTS_LIVE_ENABLED=false verified locked',
+      detail:
+        'PAYMENTS_LIVE_ENABLED=false, REFUNDS_LIVE_ENABLED=false, PAYOUTS_LIVE_ENABLED=false verified locked',
       durationMs: Date.now() - startGates,
     });
   } catch (err) {
@@ -159,7 +160,9 @@ async function runSmokeTests() {
       });
     } catch (networkErr) {
       console.warn(`[Smoke Test] Live network probe note: ${networkErr.message}`);
-      console.warn(`[Smoke Test] Marking live HTTP network check as SKIPPED (disposable server not actively listening on ${API_BASE}).`);
+      console.warn(
+        `[Smoke Test] Marking live HTTP network check as SKIPPED (disposable server not actively listening on ${API_BASE}).`,
+      );
       results.push({
         name: 'Live Staging HTTP Reachability',
         status: 'SKIPPED',
@@ -194,7 +197,9 @@ async function runSmokeTests() {
   }
 
   console.log('\n----------------------------------------------------------------');
-  console.log(`Total: ${results.length} | Passed: ${passedCount} | Failed: ${failedCount} | Skipped: ${skippedCount}`);
+  console.log(
+    `Total: ${results.length} | Passed: ${passedCount} | Failed: ${failedCount} | Skipped: ${skippedCount}`,
+  );
   console.log('================================================================\n');
 
   if (failedCount > 0) {

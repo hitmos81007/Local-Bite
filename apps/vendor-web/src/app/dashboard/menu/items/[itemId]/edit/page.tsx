@@ -331,15 +331,13 @@ export default function EditMenuItemPage() {
         <div>
           <h1 style={styles.title}>Edit Dish: {name || 'Loading...'}</h1>
           <p style={styles.subtitle}>
-            Update pricing, dietary specifications, food image, and variants. Stored in integer paise.
+            Update pricing, dietary specifications, food image, and variants. Stored in integer
+            paise.
           </p>
         </div>
 
         <div style={{ display: 'flex', gap: '12px' }}>
-          <button
-            onClick={() => router.push('/dashboard/menu')}
-            style={styles.backBtn}
-          >
+          <button onClick={() => router.push('/dashboard/menu')} style={styles.backBtn}>
             ← Back to Menu
           </button>
         </div>
@@ -406,7 +404,9 @@ export default function EditMenuItemPage() {
                       min="1"
                       required
                       value={priceRupees}
-                      onChange={(e) => setPriceRupees(e.target.value === '' ? '' : Number(e.target.value))}
+                      onChange={(e) =>
+                        setPriceRupees(e.target.value === '' ? '' : Number(e.target.value))
+                      }
                       style={styles.inputWithPrefix}
                     />
                   </div>
@@ -449,7 +449,11 @@ export default function EditMenuItemPage() {
                   {imageUrl ? (
                     <div style={styles.previewBox}>
                       <img
-                        src={imageUrl.startsWith('http') ? imageUrl : `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}${imageUrl}`}
+                        src={
+                          imageUrl.startsWith('http')
+                            ? imageUrl
+                            : `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}${imageUrl}`
+                        }
                         alt="Dish Preview"
                         style={styles.previewImg}
                       />
@@ -477,17 +481,15 @@ export default function EditMenuItemPage() {
                       style={styles.fileInput}
                     />
                     <span style={styles.hint}>Max 5MB (JPEG, PNG, WebP)</span>
-                    {uploadError && <div style={{ color: '#DC2626', fontSize: '12px' }}>{uploadError}</div>}
+                    {uploadError && (
+                      <div style={{ color: '#DC2626', fontSize: '12px' }}>{uploadError}</div>
+                    )}
                   </div>
                 </div>
               </div>
 
               <div style={styles.formActions}>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  style={styles.saveBtn(isSubmitting)}
-                >
+                <button type="submit" disabled={isSubmitting} style={styles.saveBtn(isSubmitting)}>
                   {isSubmitting ? 'Saving Changes...' : 'Save Dish Details'}
                 </button>
               </div>
@@ -499,9 +501,7 @@ export default function EditMenuItemPage() {
             <div style={styles.cardHeaderRow}>
               <div>
                 <h2 style={styles.sectionTitle}>Customizations & Add-ons</h2>
-                <p style={styles.sectionSub}>
-                  Sizes, add-on dips, spice levels, and combos.
-                </p>
+                <p style={styles.sectionSub}>Sizes, add-on dips, spice levels, and combos.</p>
               </div>
 
               <button
@@ -551,7 +551,14 @@ export default function EditMenuItemPage() {
                     </div>
                   </div>
                 </div>
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'flex-end',
+                    gap: '8px',
+                    marginTop: '12px',
+                  }}
+                >
                   <button
                     type="button"
                     onClick={() => setIsAddingGroup(false)}
@@ -568,7 +575,8 @@ export default function EditMenuItemPage() {
 
             {optionGroups.length === 0 ? (
               <div style={styles.emptyVariants}>
-                No variants configured yet. Add groups like &quot;Portion Size&quot; or &quot;Extra Cheese&quot;.
+                No variants configured yet. Add groups like &quot;Portion Size&quot; or &quot;Extra
+                Cheese&quot;.
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
@@ -578,7 +586,8 @@ export default function EditMenuItemPage() {
                       <div>
                         <strong style={{ fontSize: '15px', color: '#1B2420' }}>{group.name}</strong>
                         <span style={styles.groupMeta}>
-                          {group.minSelections > 0 ? 'Mandatory' : 'Optional'} • Max {group.maxSelections}
+                          {group.minSelections > 0 ? 'Mandatory' : 'Optional'} • Max{' '}
+                          {group.maxSelections}
                         </span>
                       </div>
                       <button
@@ -635,7 +644,14 @@ export default function EditMenuItemPage() {
                               onChange={(e) => setNewOptionPriceRupees(Number(e.target.value))}
                               style={{ ...styles.input, width: '80px' }}
                             />
-                            <label style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <label
+                              style={{
+                                fontSize: '12px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                              }}
+                            >
                               <input
                                 type="checkbox"
                                 checked={newOptionDefault}

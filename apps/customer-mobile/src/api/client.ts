@@ -38,7 +38,10 @@ export interface SearchCatalogParams {
 }
 
 export class CustomerApiClient {
-  private static getHeaders(idToken?: string | null, guestToken?: string | null): Record<string, string> {
+  private static getHeaders(
+    idToken?: string | null,
+    guestToken?: string | null,
+  ): Record<string, string> {
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
     };
@@ -80,7 +83,8 @@ export class CustomerApiClient {
     const searchParams = new URLSearchParams();
     if (params.lat !== undefined) searchParams.append('lat', params.lat.toString());
     if (params.lng !== undefined) searchParams.append('lng', params.lng.toString());
-    if (params.radius_km !== undefined) searchParams.append('radius_km', params.radius_km.toString());
+    if (params.radius_km !== undefined)
+      searchParams.append('radius_km', params.radius_km.toString());
     if (params.search) searchParams.append('search', params.search);
     if (params.query) searchParams.append('query', params.query);
     if (params.cuisine) searchParams.append('cuisine', params.cuisine);
@@ -135,7 +139,10 @@ export class CustomerApiClient {
     return res.json();
   }
 
-  static async getCart(idToken?: string | null, guestToken?: string | null): Promise<CartDto | null> {
+  static async getCart(
+    idToken?: string | null,
+    guestToken?: string | null,
+  ): Promise<CartDto | null> {
     const apiBase = getApiBaseUrl();
     const res = await fetch(`${apiBase}/v1/cart`, {
       headers: this.getHeaders(idToken, guestToken),
@@ -267,10 +274,7 @@ export class CustomerApiClient {
     return res.json();
   }
 
-  static async mergeCart(
-    guestToken: string,
-    idToken: string,
-  ): Promise<CartDto | null> {
+  static async mergeCart(guestToken: string, idToken: string): Promise<CartDto | null> {
     const apiBase = getApiBaseUrl();
     const res = await fetch(`${apiBase}/v1/cart/merge`, {
       method: 'POST',
@@ -437,7 +441,10 @@ export class CustomerApiClient {
     return res.json();
   }
 
-  static async getOrderTracking(orderId: string, idToken: string): Promise<CustomerOrderTrackingDto> {
+  static async getOrderTracking(
+    orderId: string,
+    idToken: string,
+  ): Promise<CustomerOrderTrackingDto> {
     const apiBase = getApiBaseUrl();
     const res = await fetch(`${apiBase}/v1/orders/${orderId}/tracking`, {
       headers: this.getHeaders(idToken),
@@ -449,7 +456,11 @@ export class CustomerApiClient {
     return res.json();
   }
 
-  static async requestOrderCancellation(orderId: string, reason: string, idToken: string): Promise<any> {
+  static async requestOrderCancellation(
+    orderId: string,
+    reason: string,
+    idToken: string,
+  ): Promise<any> {
     const apiBase = getApiBaseUrl();
     const res = await fetch(`${apiBase}/v1/orders/${orderId}/cancel-requests`, {
       method: 'POST',

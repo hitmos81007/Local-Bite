@@ -14,11 +14,7 @@ import { FirebaseAuthGuard } from '../auth/guards/firebase-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import {
-  RoleType,
-  AuthenticatedUser,
-  VendorSettlementStatementDto,
-} from '@localbite/shared-types';
+import { RoleType, AuthenticatedUser, VendorSettlementStatementDto } from '@localbite/shared-types';
 
 @Controller()
 @UseGuards(FirebaseAuthGuard, RolesGuard)

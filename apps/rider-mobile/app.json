@@ -18,11 +18,7 @@
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "LocalBite Rider requires foreground location access to broadcast delivery offers and guide you to vendor stalls.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "LocalBite Rider requires background location to transmit live delivery coordinates to the customer while transit is in progress.",
-        "UIBackgroundModes": [
-          "location",
-          "fetch",
-          "remote-notification"
-        ]
+        "UIBackgroundModes": ["location", "fetch", "remote-notification"]
       }
     },
     "android": {

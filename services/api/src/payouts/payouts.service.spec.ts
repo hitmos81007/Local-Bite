@@ -98,7 +98,9 @@ describe('PayoutsService (Maker-Checker Dual Control)', () => {
 
     ledgerService = {
       ensureAccount: jest.fn().mockResolvedValue('acc-ledger-1'),
-      postJournalTransaction: jest.fn().mockResolvedValue({ id: 'journal-payout-1', postingStatus: 'POSTED' }),
+      postJournalTransaction: jest
+        .fn()
+        .mockResolvedValue({ id: 'journal-payout-1', postingStatus: 'POSTED' }),
     };
 
     audit = {

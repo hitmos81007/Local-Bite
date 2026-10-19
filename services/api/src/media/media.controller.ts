@@ -30,9 +30,7 @@ export class MediaController {
   @Post('upload')
   @UseGuards(FirebaseAuthGuard)
   @UseInterceptors(FileInterceptor('file'))
-  async uploadFile(
-    @UploadedFile() file?: UploadedMediaFile,
-  ): Promise<SavedMediaResult> {
+  async uploadFile(@UploadedFile() file?: UploadedMediaFile): Promise<SavedMediaResult> {
     if (!file) {
       throw new BadRequestException({
         code: 'MISSING_FILE',

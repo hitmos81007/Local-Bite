@@ -95,7 +95,10 @@ export const LocationProvider: React.FC<{ children: ReactNode }> = ({ children }
     });
   };
 
-  const checkServiceability = async (lat: number, lng: number): Promise<ServiceabilityResponseDto> => {
+  const checkServiceability = async (
+    lat: number,
+    lng: number,
+  ): Promise<ServiceabilityResponseDto> => {
     return CustomerApiClient.checkServiceability(lat, lng);
   };
 

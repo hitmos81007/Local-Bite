@@ -117,7 +117,8 @@ export default function OnboardingReviewPage() {
       <div style={styles.card}>
         <h2 style={styles.title}>Step 5 & 6: Commercial Agreement & Application Review</h2>
         <p style={styles.subtitle}>
-          Review your complete onboarding information and accept transparent merchant commission terms before submitting.
+          Review your complete onboarding information and accept transparent merchant commission
+          terms before submitting.
         </p>
 
         {error && <div style={styles.errorBox}>{error}</div>}
@@ -138,17 +139,23 @@ export default function OnboardingReviewPage() {
 
           <div style={styles.termsBody}>
             <p>
-              <strong>1. Introductory Commission Rate:</strong> The introductory commission rate for eligible street-food vendors and food stalls is{' '}
-              <strong>{commissionPercent}% (plus applicable GST)</strong> of food item gross orders. This rate is established by platform commercial policy and cannot be altered by merchant self-assignment.
+              <strong>1. Introductory Commission Rate:</strong> The introductory commission rate for
+              eligible street-food vendors and food stalls is{' '}
+              <strong>{commissionPercent}% (plus applicable GST)</strong> of food item gross orders.
+              This rate is established by platform commercial policy and cannot be altered by
+              merchant self-assignment.
             </p>
             <p>
-              <strong>2. Packaging Fee Cap:</strong> To protect hyper-local consumer affordability, customer packaging fees must not exceed ₹20 per order.
+              <strong>2. Packaging Fee Cap:</strong> To protect hyper-local consumer affordability,
+              customer packaging fees must not exceed ₹20 per order.
             </p>
             <p>
-              <strong>3. Food Safety Obligation:</strong> Merchant warrants compliance with FSSAI regulations and local municipal street vending guidelines.
+              <strong>3. Food Safety Obligation:</strong> Merchant warrants compliance with FSSAI
+              regulations and local municipal street vending guidelines.
             </p>
             <p>
-              <strong>4. Order Settlements:</strong> Net vendor payouts are calculated in server-authoritative integer paise and settled into verified vendor bank accounts.
+              <strong>4. Order Settlements:</strong> Net vendor payouts are calculated in
+              server-authoritative integer paise and settled into verified vendor bank accounts.
             </p>
           </div>
 
@@ -160,13 +167,16 @@ export default function OnboardingReviewPage() {
               style={{ width: '18px', height: '18px', cursor: 'pointer' }}
             />
             <span style={{ fontSize: '13px', fontWeight: 600, color: '#1B2420' }}>
-              I confirm that I am an authorized representative of {vendor.displayName || 'this business'} and accept these commercial partner terms.
+              I confirm that I am an authorized representative of{' '}
+              {vendor.displayName || 'this business'} and accept these commercial partner terms.
             </span>
           </label>
         </div>
 
         {/* Summary Sections */}
-        <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '28px 0 12px 0' }}>Application Summary</h3>
+        <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '28px 0 12px 0' }}>
+          Application Summary
+        </h3>
 
         <div style={styles.summaryGrid}>
           <div style={styles.summaryItem}>
@@ -196,7 +206,9 @@ export default function OnboardingReviewPage() {
 
           <div style={styles.summaryItem}>
             <span style={styles.summaryLabel}>FSSAI License No.</span>
-            <span style={styles.summaryValue}>{vendor.fssaiLicenseNumber || 'Pending submission'}</span>
+            <span style={styles.summaryValue}>
+              {vendor.fssaiLicenseNumber || 'Pending submission'}
+            </span>
           </div>
         </div>
 
@@ -210,7 +222,9 @@ export default function OnboardingReviewPage() {
               <div>
                 <strong>{o.name}</strong> ({o.outletType}) • {o.pickupAddress}
               </div>
-              <span style={{ fontSize: '12px', color: '#59635E' }}>GPS: {o.latitude.toFixed(4)}, {o.longitude.toFixed(4)}</span>
+              <span style={{ fontSize: '12px', color: '#59635E' }}>
+                GPS: {o.latitude.toFixed(4)}, {o.longitude.toFixed(4)}
+              </span>
             </div>
           ))}
         </div>

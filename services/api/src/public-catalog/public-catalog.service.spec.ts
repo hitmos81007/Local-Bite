@@ -147,7 +147,12 @@ describe('PublicCatalogService', () => {
                   maxSelect: 1,
                   required: true,
                   options: [
-                    { id: 'opt-1', name: 'Medium Spice', deltaPricePaise: BigInt(0), available: true },
+                    {
+                      id: 'opt-1',
+                      name: 'Medium Spice',
+                      deltaPricePaise: BigInt(0),
+                      available: true,
+                    },
                   ],
                 },
               ],
@@ -168,9 +173,7 @@ describe('PublicCatalogService', () => {
     it('throws NotFoundException for non-approved or unverified outlets', async () => {
       mockPrisma.outlet.findFirst.mockResolvedValue(null);
 
-      await expect(service.getPublicMenu('outlet-unverified')).rejects.toThrow(
-        NotFoundException,
-      );
+      await expect(service.getPublicMenu('outlet-unverified')).rejects.toThrow(NotFoundException);
     });
   });
 

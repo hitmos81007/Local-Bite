@@ -8,11 +8,7 @@ import { AuthModule } from '../auth/auth.module';
 
 @Module({
   imports: [DatabaseModule, AuthModule],
-  controllers: [
-    VendorOnboardingController,
-    VendorOutletController,
-    AdminVendorController,
-  ],
+  controllers: [VendorOnboardingController, VendorOutletController, AdminVendorController],
   providers: [VendorService],
   exports: [VendorService],
 })

@@ -44,7 +44,7 @@ export default function SupportOperationsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        const list = Array.isArray(data) ? data : (data.tickets || []);
+        const list = Array.isArray(data) ? data : data.tickets || [];
         setTickets(list);
         if (selectedTicket) {
           const updated = list.find((t: SupportTicketDto) => t.id === selectedTicket.id);
@@ -105,20 +105,17 @@ export default function SupportOperationsPage() {
     setActionError(null);
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
-      const res = await fetch(
-        `${apiBase}/v1/ops/support/tickets/${selectedTicket.id}/messages`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            body: replyMessage.trim(),
-            isInternal,
-          }),
+      const res = await fetch(`${apiBase}/v1/ops/support/tickets/${selectedTicket.id}/messages`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+          'Content-Type': 'application/json',
         },
-      );
+        body: JSON.stringify({
+          body: replyMessage.trim(),
+          isInternal,
+        }),
+      });
       if (res.ok) {
         setReplyMessage('');
         setIsInternal(false);
@@ -143,19 +140,16 @@ export default function SupportOperationsPage() {
     setActionError(null);
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
-      const res = await fetch(
-        `${apiBase}/v1/ops/support/tickets/${selectedTicket.id}/resolve`,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${idToken}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            resolutionNotes: resolutionNotes.trim(),
-          }),
+      const res = await fetch(`${apiBase}/v1/ops/support/tickets/${selectedTicket.id}/resolve`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+          'Content-Type': 'application/json',
         },
-      );
+        body: JSON.stringify({
+          resolutionNotes: resolutionNotes.trim(),
+        }),
+      });
       if (res.ok) {
         setShowResolveModal(false);
         setResolutionNotes('');
@@ -181,7 +175,8 @@ export default function SupportOperationsPage() {
           <div>
             <h2 style={styles.pageTitle}>Unified Customer, Vendor & Rider Support Desk</h2>
             <p style={styles.pageSub}>
-              Triage complaints, record internal investigation notes, escalate order anomalies and resolve partner inquiries.
+              Triage complaints, record internal investigation notes, escalate order anomalies and
+              resolve partner inquiries.
             </p>
           </div>
           <button onClick={fetchTickets} style={styles.refreshBtn}>
@@ -223,7 +218,9 @@ export default function SupportOperationsPage() {
             ) : (
               tickets.map((t) => {
                 const isSelected = selectedTicket?.id === t.id;
-                const isCritical = t.priority === SupportTicketPriority.CRITICAL || t.priority === SupportTicketPriority.HIGH;
+                const isCritical =
+                  t.priority === SupportTicketPriority.CRITICAL ||
+                  t.priority === SupportTicketPriority.HIGH;
                 return (
                   <div
                     key={t.id}
@@ -235,7 +232,9 @@ export default function SupportOperationsPage() {
                     }}
                   >
                     <div style={styles.ticketCardHeader}>
-                      <span style={styles.ticketCategoryBadge}>{t.category.replace(/_/g, ' ')}</span>
+                      <span style={styles.ticketCategoryBadge}>
+                        {t.category.replace(/_/g, ' ')}
+                      </span>
                       <span
                         style={{
                           ...styles.priorityBadge,
@@ -247,11 +246,19 @@ export default function SupportOperationsPage() {
                       </span>
                     </div>
                     <div style={styles.ticketDescPreview}>
-                      {t.messages && t.messages[0]?.body ? t.messages[0].body : 'Customer/Partner Inquiry'}
+                      {t.messages && t.messages[0]?.body
+                        ? t.messages[0].body
+                        : 'Customer/Partner Inquiry'}
                     </div>
                     <div style={styles.ticketMetaRow}>
-                      <span>Status: <strong>{t.status}</strong></span>
-                      {t.orderId && <span>Order: <code>{t.orderId.slice(0, 8)}</code></span>}
+                      <span>
+                        Status: <strong>{t.status}</strong>
+                      </span>
+                      {t.orderId && (
+                        <span>
+                          Order: <code>{t.orderId.slice(0, 8)}</code>
+                        </span>
+                      )}
                       <span>{new Date(t.createdAt).toLocaleTimeString()}</span>
                     </div>
                   </div>
@@ -267,10 +274,14 @@ export default function SupportOperationsPage() {
                 <div style={styles.detailHeader}>
                   <div>
                     <h3 style={styles.detailTitle}>
-                      Ticket #{selectedTicket.id.slice(0, 8)} • {selectedTicket.category.replace(/_/g, ' ')}
+                      Ticket #{selectedTicket.id.slice(0, 8)} •{' '}
+                      {selectedTicket.category.replace(/_/g, ' ')}
                     </h3>
                     <div style={styles.detailSub}>
-                      Priority: <strong style={{ color: '#EF4444' }}>{selectedTicket.priority}</strong> | Status: <strong>{selectedTicket.status}</strong> | Created: {new Date(selectedTicket.createdAt).toLocaleString()}
+                      Priority:{' '}
+                      <strong style={{ color: '#EF4444' }}>{selectedTicket.priority}</strong> |
+                      Status: <strong>{selectedTicket.status}</strong> | Created:{' '}
+                      {new Date(selectedTicket.createdAt).toLocaleString()}
                     </div>
                   </div>
                   <div style={{ display: 'flex', gap: '8px' }}>
@@ -282,10 +293,7 @@ export default function SupportOperationsPage() {
                     </button>
                     {selectedTicket.status !== SupportTicketStatus.RESOLVED &&
                       selectedTicket.status !== SupportTicketStatus.CLOSED && (
-                        <button
-                          onClick={() => setShowResolveModal(true)}
-                          style={styles.resolveBtn}
-                        >
+                        <button onClick={() => setShowResolveModal(true)} style={styles.resolveBtn}>
                           ✓ Resolve Ticket
                         </button>
                       )}
@@ -312,7 +320,7 @@ export default function SupportOperationsPage() {
                   <h4 style={{ margin: '0 0 12px 0', fontSize: '14px', color: '#94A3B8' }}>
                     Activity & Communication Thread ({selectedTicket.messages?.length || 0})
                   </h4>
-                  {(!selectedTicket.messages || selectedTicket.messages.length === 0) ? (
+                  {!selectedTicket.messages || selectedTicket.messages.length === 0 ? (
                     <div style={styles.emptyThread}>No messages or notes recorded yet.</div>
                   ) : (
                     selectedTicket.messages.map((m) => (
@@ -325,8 +333,11 @@ export default function SupportOperationsPage() {
                         }}
                       >
                         <div style={styles.messageHeader}>
-                          <span style={{ fontWeight: 600, color: m.isInternal ? '#A5B4FC' : '#F8FAFC' }}>
-                            {m.senderName || 'Staff Member'} {m.isInternal && '🔒 [INTERNAL NOTE - STAFF ONLY]'}
+                          <span
+                            style={{ fontWeight: 600, color: m.isInternal ? '#A5B4FC' : '#F8FAFC' }}
+                          >
+                            {m.senderName || 'Staff Member'}{' '}
+                            {m.isInternal && '🔒 [INTERNAL NOTE - STAFF ONLY]'}
                           </span>
                           <span style={{ fontSize: '11px', color: '#94A3B8' }}>
                             {new Date(m.createdAt).toLocaleTimeString()}
@@ -343,13 +354,26 @@ export default function SupportOperationsPage() {
                 {/* Reply / Add Note Form */}
                 <form onSubmit={handleSendReply} style={styles.replyForm}>
                   <div style={styles.noteToggleRow}>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                    <label
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        cursor: 'pointer',
+                      }}
+                    >
                       <input
                         type="checkbox"
                         checked={isInternal}
                         onChange={(e) => setIsInternal(e.target.checked)}
                       />
-                      <span style={{ color: isInternal ? '#A5B4FC' : '#94A3B8', fontSize: '13px', fontWeight: 600 }}>
+                      <span
+                        style={{
+                          color: isInternal ? '#A5B4FC' : '#94A3B8',
+                          fontSize: '13px',
+                          fontWeight: 600,
+                        }}
+                      >
                         🔒 Internal Staff Note (Invisible to Customer / Partner)
                       </span>
                     </label>
@@ -371,14 +395,19 @@ export default function SupportOperationsPage() {
                       disabled={isSubmittingReply || !replyMessage.trim()}
                       style={styles.submitReplyBtn}
                     >
-                      {isSubmittingReply ? 'Recording...' : isInternal ? 'Save Internal Note' : 'Send Public Reply'}
+                      {isSubmittingReply
+                        ? 'Recording...'
+                        : isInternal
+                          ? 'Save Internal Note'
+                          : 'Send Public Reply'}
                     </button>
                   </div>
                 </form>
               </div>
             ) : (
               <div style={styles.noSelectedBox}>
-                Select a ticket from the left queue to view details, inspect context and record responses.
+                Select a ticket from the left queue to view details, inspect context and record
+                responses.
               </div>
             )}
           </div>
@@ -390,7 +419,8 @@ export default function SupportOperationsPage() {
             <div style={styles.modalBox}>
               <h3 style={{ margin: '0 0 12px 0', color: '#F8FAFC' }}>Resolve Support Ticket</h3>
               <p style={{ fontSize: '13px', color: '#94A3B8', margin: '0 0 16px 0' }}>
-                Document the final resolution reason and any action taken (e.g., refund proposed, partner contacted, order re-verified).
+                Document the final resolution reason and any action taken (e.g., refund proposed,
+                partner contacted, order re-verified).
               </p>
               <textarea
                 rows={4}

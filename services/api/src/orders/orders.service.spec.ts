@@ -1,7 +1,4 @@
-import {
-  ForbiddenException,
-  NotFoundException,
-} from '@nestjs/common';
+import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import { OrdersService } from './orders.service';
 
 describe('OrdersService', () => {
@@ -68,9 +65,9 @@ describe('OrdersService', () => {
     it('throws NotFoundException if order does not exist', async () => {
       mockPrisma.order.findUnique.mockResolvedValue(null);
 
-      await expect(
-        service.getOrderDetails('user-1', 'non-existent'),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.getOrderDetails('user-1', 'non-existent')).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('throws ForbiddenException if order belongs to a different customer', async () => {
@@ -79,9 +76,9 @@ describe('OrdersService', () => {
         customerId: 'other-user',
       });
 
-      await expect(
-        service.getOrderDetails('user-1', 'order-1'),
-      ).rejects.toThrow(ForbiddenException);
+      await expect(service.getOrderDetails('user-1', 'order-1')).rejects.toThrow(
+        ForbiddenException,
+      );
     });
 
     it('returns immutable historical order snapshot without recalculating with current menu prices', async () => {

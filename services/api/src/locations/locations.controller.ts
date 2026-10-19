@@ -7,10 +7,7 @@ export class LocationsController {
   constructor(private readonly locationsService: LocationsService) {}
 
   @Get('v1/locations/serviceability')
-  async checkServiceability(
-    @Query('lat') rawLat: string,
-    @Query('lng') rawLng: string,
-  ) {
+  async checkServiceability(@Query('lat') rawLat: string, @Query('lng') rawLng: string) {
     const parsed = ServiceabilityQuerySchema.parse({
       lat: rawLat,
       lng: rawLng,

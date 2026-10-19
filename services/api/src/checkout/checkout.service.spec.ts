@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  ConflictException,
-  NotFoundException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { CheckoutService } from './checkout.service';
 
 describe('CheckoutService', () => {
@@ -84,9 +80,9 @@ describe('CheckoutService', () => {
     it('throws NotFoundException when delivery address is not found or does not belong to user', async () => {
       mockPrisma.address.findFirst.mockResolvedValue(null);
 
-      await expect(
-        service.createQuote('user-1', { addressId: 'invalid-addr' }),
-      ).rejects.toThrow(NotFoundException);
+      await expect(service.createQuote('user-1', { addressId: 'invalid-addr' })).rejects.toThrow(
+        NotFoundException,
+      );
     });
 
     it('throws BadRequestException when cart is empty', async () => {
@@ -99,9 +95,9 @@ describe('CheckoutService', () => {
 
       mockPrisma.cart.findFirst.mockResolvedValue(null);
 
-      await expect(
-        service.createQuote('user-1', { addressId: 'addr-1' }),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.createQuote('user-1', { addressId: 'addr-1' })).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('throws ConflictException when outlet is paused or not approved', async () => {
@@ -128,9 +124,9 @@ describe('CheckoutService', () => {
         items: [{ id: 'item-1' }],
       });
 
-      await expect(
-        service.createQuote('user-1', { addressId: 'addr-1' }),
-      ).rejects.toThrow(ConflictException);
+      await expect(service.createQuote('user-1', { addressId: 'addr-1' })).rejects.toThrow(
+        ConflictException,
+      );
     });
 
     it('throws BadRequestException when delivery address is outside outlet service radius', async () => {
@@ -158,9 +154,9 @@ describe('CheckoutService', () => {
         items: [{ id: 'item-1' }],
       });
 
-      await expect(
-        service.createQuote('user-1', { addressId: 'addr-1' }),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.createQuote('user-1', { addressId: 'addr-1' })).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('generates and persists a valid CheckoutQuote with 15-minute expiration', async () => {
@@ -254,9 +250,9 @@ describe('CheckoutService', () => {
         status: 'EXPIRED',
       });
 
-      await expect(
-        service.initiateCheckout('user-1', { quoteId: 'quote-1' }),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.initiateCheckout('user-1', { quoteId: 'quote-1' })).rejects.toThrow(
+        BadRequestException,
+      );
     });
 
     it('reuses existing pending PaymentAttempt idempotently if user retries or taps Pay repeatedly', async () => {

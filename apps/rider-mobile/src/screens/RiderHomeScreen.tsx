@@ -11,7 +11,11 @@ import {
   RefreshControl,
 } from 'react-native';
 import { colors, spacing } from '@localbite/design-tokens';
-import { DeliveryOfferDto, RiderActiveTaskDto, RiderEarningsSummaryDto } from '@localbite/shared-types';
+import {
+  DeliveryOfferDto,
+  RiderActiveTaskDto,
+  RiderEarningsSummaryDto,
+} from '@localbite/shared-types';
 import { useRiderAuth } from '../auth/RiderAuthContext';
 import { RiderApiClient } from '../api/RiderApiClient';
 import { IncomingOfferModal } from './IncomingOfferModal';
@@ -174,7 +178,9 @@ export const RiderHomeScreen: React.FC<RiderHomeScreenProps> = ({
           </View>
           <Text style={styles.activeTaskOrder}>Order #{activeTask.publicOrderNo}</Text>
           <Text style={styles.activeTaskOutlet}>Pickup: {activeTask.outlet.name}</Text>
-          <Text style={styles.activeTaskStatus}>Status: {activeTask.status.replace(/_/g, ' ')}</Text>
+          <Text style={styles.activeTaskStatus}>
+            Status: {activeTask.status.replace(/_/g, ' ')}
+          </Text>
         </TouchableOpacity>
       )}
 
@@ -269,10 +275,9 @@ export const RiderHomeScreen: React.FC<RiderHomeScreenProps> = ({
       <View style={styles.noticeCard}>
         <Text style={styles.noticeTitle}>Phase 08 Dispatch & Delivery Activated</Text>
         <Text style={styles.noticeDesc}>
-          • Concurrency-safe atomic dispatch matching{'\n'}
-          • 4-digit pickup code handoff verification{'\n'}
-          • 4-digit customer Delivery OTP verification{'\n'}
-          • Server-authoritative integer paise financial accrual
+          • Concurrency-safe atomic dispatch matching{'\n'}• 4-digit pickup code handoff
+          verification{'\n'}• 4-digit customer Delivery OTP verification{'\n'}• Server-authoritative
+          integer paise financial accrual
         </Text>
       </View>
 

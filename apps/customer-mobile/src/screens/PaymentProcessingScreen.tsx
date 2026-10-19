@@ -128,7 +128,9 @@ export const PaymentProcessingScreen: React.FC<PaymentProcessingScreenProps> = (
         onPaymentSuccess({
           success: true,
           orderId: initiationData.orderId,
-          publicOrderNo: (initiationData.publicOrderNo || initiationData.paymentAttemptId.substring(0, 8)).toUpperCase(),
+          publicOrderNo: (
+            initiationData.publicOrderNo || initiationData.paymentAttemptId.substring(0, 8)
+          ).toUpperCase(),
           status: OrderStatus.PLACED,
           paymentStatus: PaymentStatus.CAPTURED,
           message: 'Payment verified successfully',
@@ -173,7 +175,8 @@ export const PaymentProcessingScreen: React.FC<PaymentProcessingScreenProps> = (
         <Text style={styles.resultTitle}>Payment Failed</Text>
         <Text style={styles.resultDesc}>{errorMessage}</Text>
         <Text style={styles.hintText}>
-          No money has been permanently deducted. If your account was charged, a refund will automatically be initiated.
+          No money has been permanently deducted. If your account was charged, a refund will
+          automatically be initiated.
         </Text>
 
         <TouchableOpacity
@@ -231,9 +234,7 @@ export const PaymentProcessingScreen: React.FC<PaymentProcessingScreenProps> = (
         <Text style={styles.errorIcon}>⏳</Text>
         <Text style={styles.resultTitle}>Payment Processing</Text>
         <Text style={styles.resultDesc}>{statusMessage}</Text>
-        <Text style={styles.hintText}>
-          Reference: {initiationData.paymentAttemptId}
-        </Text>
+        <Text style={styles.hintText}>Reference: {initiationData.paymentAttemptId}</Text>
 
         <TouchableOpacity
           style={styles.retryBtn}
@@ -276,7 +277,8 @@ export const PaymentProcessingScreen: React.FC<PaymentProcessingScreenProps> = (
         <View style={styles.testModeBanner}>
           <Text style={styles.testBadge}>TEST SANDBOX</Text>
           <Text style={styles.testModeText}>
-            Razorpay Test Mode Active. You can complete sandbox test payments safely without real money.
+            Razorpay Test Mode Active. You can complete sandbox test payments safely without real
+            money.
           </Text>
         </View>
 
@@ -296,10 +298,7 @@ export const PaymentProcessingScreen: React.FC<PaymentProcessingScreenProps> = (
               <Text style={styles.methodSub}>Google Pay, PhonePe, Paytm, CRED & UPI ID</Text>
             </View>
             <View
-              style={[
-                styles.radioCircle,
-                selectedMethod === 'UPI' && styles.radioCircleSelected,
-              ]}
+              style={[styles.radioCircle, selectedMethod === 'UPI' && styles.radioCircleSelected]}
             >
               {selectedMethod === 'UPI' && <View style={styles.radioDot} />}
             </View>
@@ -319,10 +318,7 @@ export const PaymentProcessingScreen: React.FC<PaymentProcessingScreenProps> = (
               <Text style={styles.methodSub}>Visa, MasterCard, RuPay, Maestro</Text>
             </View>
             <View
-              style={[
-                styles.radioCircle,
-                selectedMethod === 'CARD' && styles.radioCircleSelected,
-              ]}
+              style={[styles.radioCircle, selectedMethod === 'CARD' && styles.radioCircleSelected]}
             >
               {selectedMethod === 'CARD' && <View style={styles.radioDot} />}
             </View>
@@ -331,10 +327,7 @@ export const PaymentProcessingScreen: React.FC<PaymentProcessingScreenProps> = (
 
         {/* NetBanking Option */}
         <TouchableOpacity
-          style={[
-            styles.methodCard,
-            selectedMethod === 'NETBANKING' && styles.methodCardSelected,
-          ]}
+          style={[styles.methodCard, selectedMethod === 'NETBANKING' && styles.methodCardSelected]}
           onPress={() => setSelectedMethod('NETBANKING')}
           activeOpacity={0.8}
         >

@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  ForbiddenException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { AuditService } from '../auth/audit.service';
 import {
@@ -121,7 +117,9 @@ export class SettlementsService {
       return {
         orderId: order.id,
         publicOrderNo: order.publicOrderNo,
-        deliveredAt: order.deliveredAt ? order.deliveredAt.toISOString() : order.placedAt.toISOString(),
+        deliveredAt: order.deliveredAt
+          ? order.deliveredAt.toISOString()
+          : order.placedAt.toISOString(),
         foodSubtotalPaise,
         packagingPaise,
         vendorFundedDiscountPaise,

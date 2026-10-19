@@ -1,8 +1,6 @@
 name: Staging Deployment & Smoke Verification
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
     inputs:
       force_smoke_test:

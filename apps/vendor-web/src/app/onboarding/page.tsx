@@ -55,7 +55,8 @@ export default function OnboardingLandingPage() {
       <div style={styles.header}>
         <h1 style={styles.title}>Welcome to LocalBite Merchant Partner Onboarding</h1>
         <p style={styles.subtitle}>
-          Join India&apos;s hyper-local food delivery platform built for street-food stalls, food trucks, and independent kitchens.
+          Join India&apos;s hyper-local food delivery platform built for street-food stalls, food
+          trucks, and independent kitchens.
         </p>
       </div>
 
@@ -69,7 +70,8 @@ export default function OnboardingLandingPage() {
             </div>
 
             <p style={{ color: '#414844', fontSize: '15px', lineHeight: 1.6 }}>
-              You have an active vendor onboarding application in progress. You can review your details, add outlets, or check your verification status.
+              You have an active vendor onboarding application in progress. You can review your
+              details, add outlets, or check your verification status.
             </p>
 
             <div style={styles.actionRow}>
@@ -167,7 +169,8 @@ const styles: Record<string, any> = {
     gap: '12px',
     padding: '12px 16px',
     borderRadius: '8px',
-    backgroundColor: status === 'APPROVED' ? '#ECFDF3' : status === 'REJECTED' ? '#FEF3F2' : '#FFF4EE',
+    backgroundColor:
+      status === 'APPROVED' ? '#ECFDF3' : status === 'REJECTED' ? '#FEF3F2' : '#FFF4EE',
     color: status === 'APPROVED' ? '#027A48' : status === 'REJECTED' ? '#B42318' : '#B92D14',
     marginBottom: '20px',
     fontSize: '14px',

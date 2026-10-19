@@ -1,7 +1,4 @@
-import {
-  BadRequestException,
-  ConflictException,
-} from '@nestjs/common';
+import { BadRequestException, ConflictException } from '@nestjs/common';
 import { CartService } from './cart.service';
 
 describe('CartService', () => {
@@ -226,7 +223,12 @@ describe('CartService', () => {
             minSelect: 0,
             maxSelect: 2,
             options: [
-              { id: 'opt-cheese', name: 'Extra Cheese', deltaPricePaise: BigInt(3000), available: true }, // +₹30
+              {
+                id: 'opt-cheese',
+                name: 'Extra Cheese',
+                deltaPricePaise: BigInt(3000),
+                available: true,
+              }, // +₹30
             ],
           },
         ],

@@ -29,10 +29,7 @@ export class DeliveriesController {
    */
   @Post(':id/arrived-pickup')
   @HttpCode(HttpStatus.OK)
-  async arriveAtPickup(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('id') taskId: string,
-  ) {
+  async arriveAtPickup(@CurrentUser() user: AuthenticatedUser, @Param('id') taskId: string) {
     const task = await this.deliveryService.arriveAtPickup(user.id, taskId);
     return { status: 'ok', task };
   }
@@ -56,11 +53,7 @@ export class DeliveriesController {
       });
     }
 
-    const task = await this.deliveryService.verifyPickup(
-      user.id,
-      taskId,
-      parsed.data.pickupCode,
-    );
+    const task = await this.deliveryService.verifyPickup(user.id, taskId, parsed.data.pickupCode);
     return { status: 'ok', task };
   }
 
@@ -69,10 +62,7 @@ export class DeliveriesController {
    */
   @Post(':id/arrived-destination')
   @HttpCode(HttpStatus.OK)
-  async arriveAtDestination(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('id') taskId: string,
-  ) {
+  async arriveAtDestination(@CurrentUser() user: AuthenticatedUser, @Param('id') taskId: string) {
     const task = await this.deliveryService.arriveAtDestination(user.id, taskId);
     return { status: 'ok', task };
   }
@@ -96,11 +86,7 @@ export class DeliveriesController {
       });
     }
 
-    const task = await this.deliveryService.verifyDelivery(
-      user.id,
-      taskId,
-      parsed.data.dropoffOtp,
-    );
+    const task = await this.deliveryService.verifyDelivery(user.id, taskId, parsed.data.dropoffOtp);
     return { status: 'ok', task };
   }
 
@@ -123,11 +109,7 @@ export class DeliveriesController {
       });
     }
 
-    const result = await this.deliveryService.reportDeliveryIssue(
-      user.id,
-      taskId,
-      parsed.data,
-    );
+    const result = await this.deliveryService.reportDeliveryIssue(user.id, taskId, parsed.data);
     return {
       status: 'ok',
       issueId: result.issueId,

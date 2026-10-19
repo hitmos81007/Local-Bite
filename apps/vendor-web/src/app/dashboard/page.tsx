@@ -56,12 +56,9 @@ export default function DashboardOverviewPage() {
         if (v.outlets && v.outlets.length > 0) {
           const primaryOutlet = v.outlets[0];
           const [catRes, summaryData] = await Promise.all([
-            fetch(
-              `${apiBase}/v1/vendor/catalog/categories?outlet_id=${primaryOutlet.id}`,
-              {
-                headers: { Authorization: `Bearer ${token}` },
-              },
-            ),
+            fetch(`${apiBase}/v1/vendor/catalog/categories?outlet_id=${primaryOutlet.id}`, {
+              headers: { Authorization: `Bearer ${token}` },
+            }),
             fetchOutletOrderSummary(token, primaryOutlet.id).catch(() => null),
           ]);
           if (catRes.ok) {
@@ -111,7 +108,9 @@ export default function DashboardOverviewPage() {
         <div>
           <h1 style={styles.pageTitle}>{vendorData.displayName}</h1>
           <div style={styles.subtitle}>
-            {vendorData.operatingCity} • {vendorData.primaryCuisine || vendorData.entityType?.toUpperCase()} • {vendorData.legalName}
+            {vendorData.operatingCity} •{' '}
+            {vendorData.primaryCuisine || vendorData.entityType?.toUpperCase()} •{' '}
+            {vendorData.legalName}
           </div>
         </div>
 
@@ -132,13 +131,20 @@ export default function DashboardOverviewPage() {
         </h2>
         <div style={styles.statsGrid}>
           <Link href="/dashboard/orders?tab=NEW" style={{ textDecoration: 'none' }}>
-            <div style={{
-              ...styles.statCard,
-              borderColor: (orderSummary?.newOrdersCount || 0) > 0 ? '#E94B2B' : '#E2E8E5',
-              backgroundColor: (orderSummary?.newOrdersCount || 0) > 0 ? '#FEF3F2' : '#FFFFFF',
-            }}>
+            <div
+              style={{
+                ...styles.statCard,
+                borderColor: (orderSummary?.newOrdersCount || 0) > 0 ? '#E94B2B' : '#E2E8E5',
+                backgroundColor: (orderSummary?.newOrdersCount || 0) > 0 ? '#FEF3F2' : '#FFFFFF',
+              }}
+            >
               <div style={styles.statLabel}>New Orders Awaiting Decision</div>
-              <div style={{ ...styles.statValue, color: (orderSummary?.newOrdersCount || 0) > 0 ? '#E94B2B' : '#1B2420' }}>
+              <div
+                style={{
+                  ...styles.statValue,
+                  color: (orderSummary?.newOrdersCount || 0) > 0 ? '#E94B2B' : '#1B2420',
+                }}
+              >
                 {orderSummary?.newOrdersCount || 0}
               </div>
               <div style={styles.statSub}>
@@ -197,7 +203,9 @@ export default function DashboardOverviewPage() {
           <div style={styles.statLabel}>Active Menu Items</div>
           <div style={styles.statValue}>{allItems.length}</div>
           <div style={styles.statSub}>
-            <span style={{ color: '#13795B', fontWeight: 600 }}>{availableItems.length} available</span>
+            <span style={{ color: '#13795B', fontWeight: 600 }}>
+              {availableItems.length} available
+            </span>
             {soldOutItems.length > 0 && (
               <span style={{ color: '#B42318', fontWeight: 600, marginLeft: '6px' }}>
                 • {soldOutItems.length} sold-out
@@ -209,7 +217,9 @@ export default function DashboardOverviewPage() {
         <div style={styles.statCard}>
           <div style={styles.statLabel}>Commission Plan</div>
           <div style={styles.statValue}>
-            {vendorData.commissionPlan?.commissionBps ? `${vendorData.commissionPlan.commissionBps / 100}%` : '12%'}
+            {vendorData.commissionPlan?.commissionBps
+              ? `${vendorData.commissionPlan.commissionBps / 100}%`
+              : '12%'}
           </div>
           <div style={styles.statSub}>Authorized standard tier</div>
         </div>
@@ -225,7 +235,8 @@ export default function DashboardOverviewPage() {
             <div>
               <strong>Orders are currently paused for {primaryOutlet.name}</strong>
               <div style={{ fontSize: '13px', marginTop: '4px' }}>
-                Your outlet is marked as paused. Customers browsing the app will see your menu but cannot place orders until you unpause.
+                Your outlet is marked as paused. Customers browsing the app will see your menu but
+                cannot place orders until you unpause.
               </div>
               <Link href="/dashboard/availability" style={styles.inlineLink}>
                 Resume Taking Orders →
@@ -238,7 +249,8 @@ export default function DashboardOverviewPage() {
             <div>
               <strong>{primaryOutlet?.name || 'Stall'} is Live & Open</strong>
               <div style={{ fontSize: '13px', marginTop: '4px' }}>
-                Your outlet is open and discoverable to customers within {primaryOutlet?.serviceRadiusKmCap || 5} km.
+                Your outlet is open and discoverable to customers within{' '}
+                {primaryOutlet?.serviceRadiusKmCap || 5} km.
               </div>
             </div>
           </div>
@@ -262,16 +274,28 @@ export default function DashboardOverviewPage() {
 
       {/* Quick Menu Summary */}
       <div style={{ marginTop: '36px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '16px',
+          }}
+        >
           <h2 style={styles.sectionTitle}>Featured Dishes</h2>
-          <Link href="/dashboard/menu" style={{ color: '#E94B2B', fontSize: '14px', fontWeight: 600, textDecoration: 'none' }}>
+          <Link
+            href="/dashboard/menu"
+            style={{ color: '#E94B2B', fontSize: '14px', fontWeight: 600, textDecoration: 'none' }}
+          >
             View Full Menu ({allItems.length}) →
           </Link>
         </div>
 
         {allItems.length === 0 ? (
           <div style={styles.emptyCard}>
-            <p style={{ color: '#59635E', margin: '0 0 16px 0' }}>You haven&apos;t added any menu dishes yet.</p>
+            <p style={{ color: '#59635E', margin: '0 0 16px 0' }}>
+              You haven&apos;t added any menu dishes yet.
+            </p>
             <Link href="/dashboard/menu/items/new" style={styles.primaryBtn}>
               + Add Your First Dish
             </Link>
@@ -280,7 +304,13 @@ export default function DashboardOverviewPage() {
           <div style={styles.dishGrid}>
             {allItems.slice(0, 6).map((item) => (
               <div key={item.id} style={styles.dishCard}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
+                  }}
+                >
                   <div>
                     <span style={item.vegKind === 'veg' ? styles.vegBadge : styles.nonVegBadge}>
                       {item.vegKind === 'veg' ? '🟢 VEG' : '🔴 NON-VEG'}

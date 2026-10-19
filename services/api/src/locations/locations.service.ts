@@ -1,10 +1,7 @@
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { GeospatialHelper } from '../database/geospatial.helper';
-import {
-  ServiceabilityResponseDto,
-  PilotAreaDto,
-} from '@localbite/shared-types';
+import { ServiceabilityResponseDto, PilotAreaDto } from '@localbite/shared-types';
 
 export const BANGALORE_PILOT_AREAS: PilotAreaDto[] = [
   {

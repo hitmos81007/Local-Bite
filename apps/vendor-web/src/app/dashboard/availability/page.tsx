@@ -191,9 +191,7 @@ export default function VendorAvailabilityPage() {
   const filteredCategories = categories.map((cat) => ({
     ...cat,
     items: cat.items?.filter((item: any) =>
-      searchTerm.trim()
-        ? item.name.toLowerCase().includes(searchTerm.trim().toLowerCase())
-        : true,
+      searchTerm.trim() ? item.name.toLowerCase().includes(searchTerm.trim().toLowerCase()) : true,
     ),
   }));
 
@@ -211,7 +209,8 @@ export default function VendorAvailabilityPage() {
         <div>
           <h1 style={styles.title}>Live Stall & Inventory Availability</h1>
           <p style={styles.subtitle}>
-            One-touch operational controls. Pause order intake during rush hours or mark items sold out instantly.
+            One-touch operational controls. Pause order intake during rush hours or mark items sold
+            out instantly.
           </p>
         </div>
       </div>
@@ -293,7 +292,8 @@ export default function VendorAvailabilityPage() {
               <div>
                 <h2 style={styles.sectionTitle}>Dish Sold-Out Switchboard</h2>
                 <p style={styles.sectionSub}>
-                  Toggle dish availability in real-time. Changes reflect immediately on customer apps.
+                  Toggle dish availability in real-time. Changes reflect immediately on customer
+                  apps.
                 </p>
               </div>
 
@@ -308,7 +308,11 @@ export default function VendorAvailabilityPage() {
 
             {allItems.length === 0 ? (
               <div style={styles.emptyItemsBox}>
-                No menu items found. <Link href="/dashboard/menu/items/new" style={{ color: '#E94B2B' }}>Add dishes</Link> to manage live availability.
+                No menu items found.{' '}
+                <Link href="/dashboard/menu/items/new" style={{ color: '#E94B2B' }}>
+                  Add dishes
+                </Link>{' '}
+                to manage live availability.
               </div>
             ) : (
               <div style={styles.categoriesStack}>
@@ -338,8 +342,8 @@ export default function VendorAvailabilityPage() {
                                     {item.vegKind === 'VEG'
                                       ? '🟢'
                                       : item.vegKind === 'NON_VEG'
-                                      ? '🔴'
-                                      : '🌱'}
+                                        ? '🔴'
+                                        : '🌱'}
                                   </span>
                                   <strong style={styles.itemTitle}>{item.name}</strong>
                                 </div>
@@ -349,9 +353,7 @@ export default function VendorAvailabilityPage() {
                               </div>
 
                               <button
-                                onClick={() =>
-                                  handleToggleItemAvailability(item.id, isAvailable)
-                                }
+                                onClick={() => handleToggleItemAvailability(item.id, isAvailable)}
                                 style={{
                                   ...styles.toggleBtn,
                                   backgroundColor: isAvailable ? '#DCFCE7' : '#FEE2E2',
@@ -387,7 +389,8 @@ export default function VendorAvailabilityPage() {
 
             <form onSubmit={handleConfirmPause} style={styles.modalBody}>
               <p style={{ fontSize: '13px', color: '#59635E', margin: '0 0 16px' }}>
-                Temporarily hide your stall from customer checkout to manage kitchen load or take a quick break.
+                Temporarily hide your stall from customer checkout to manage kitchen load or take a
+                quick break.
               </p>
 
               <div style={styles.formGroup}>
@@ -440,11 +443,7 @@ export default function VendorAvailabilityPage() {
                 >
                   Cancel
                 </button>
-                <button
-                  type="submit"
-                  disabled={isUpdatingPause}
-                  style={styles.confirmPauseBtn}
-                >
+                <button type="submit" disabled={isUpdatingPause} style={styles.confirmPauseBtn}>
                   {isUpdatingPause ? 'Pausing...' : 'Confirm Pause'}
                 </button>
               </div>

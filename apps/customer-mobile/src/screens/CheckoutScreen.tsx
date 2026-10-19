@@ -10,11 +10,7 @@ import {
   Alert,
 } from 'react-native';
 import { colors, spacing, radii } from '@localbite/design-tokens';
-import {
-  AddressDto,
-  CheckoutQuoteDto,
-  formatPaiseToInr,
-} from '@localbite/shared-types';
+import { AddressDto, CheckoutQuoteDto, formatPaiseToInr } from '@localbite/shared-types';
 import { CustomerApiClient } from '../api/client';
 import { useAuth } from '../auth/AuthContext';
 import { useCart } from '../context/CartContext';
@@ -118,7 +114,10 @@ export const CheckoutScreen: React.FC<CheckoutScreenProps> = ({
 
       onProceedToPayment(initiationData);
     } catch (err: any) {
-      Alert.alert('Payment Initiation Failed', err.message || 'Could not start payment. Please retry.');
+      Alert.alert(
+        'Payment Initiation Failed',
+        err.message || 'Could not start payment. Please retry.',
+      );
     } finally {
       setInitiatingPayment(false);
     }

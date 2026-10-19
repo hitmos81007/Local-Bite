@@ -118,10 +118,15 @@ export const CustomerHomeScreen: React.FC<CustomerHomeScreenProps> = ({
             <View style={styles.guestBannerText}>
               <Text style={styles.guestBannerTitle}>Browsing as Guest</Text>
               <Text style={styles.guestBannerDesc}>
-                Add your favorite street foods to cart now. You can sign in smoothly during checkout!
+                Add your favorite street foods to cart now. You can sign in smoothly during
+                checkout!
               </Text>
             </View>
-            <TouchableOpacity style={styles.guestBannerBtn} onPress={onLoginPress} activeOpacity={0.8}>
+            <TouchableOpacity
+              style={styles.guestBannerBtn}
+              onPress={onLoginPress}
+              activeOpacity={0.8}
+            >
               <Text style={styles.guestBannerBtnText}>Sign In</Text>
             </TouchableOpacity>
           </View>
@@ -143,9 +148,7 @@ export const CustomerHomeScreen: React.FC<CustomerHomeScreenProps> = ({
                 activeOpacity={0.7}
               >
                 <Text style={styles.categoryEmoji}>{cat.emoji}</Text>
-                <Text
-                  style={[styles.categoryLabel, isSelected && styles.categoryLabelSelected]}
-                >
+                <Text style={[styles.categoryLabel, isSelected && styles.categoryLabelSelected]}>
                   {cat.label}
                 </Text>
               </TouchableOpacity>
@@ -231,8 +234,8 @@ export const CustomerHomeScreen: React.FC<CustomerHomeScreenProps> = ({
             <Text style={styles.emptyEmoji}>🍲</Text>
             <Text style={styles.emptyTitle}>No street food stalls found</Text>
             <Text style={styles.emptySub}>
-              No active stalls match your current filters in this delivery radius. Try clearing
-              your filters or switching localities.
+              No active stalls match your current filters in this delivery radius. Try clearing your
+              filters or switching localities.
             </Text>
             {(selectedCategory !== 'ALL' || vegOnly || openNow) && (
               <TouchableOpacity

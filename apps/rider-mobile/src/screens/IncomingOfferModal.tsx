@@ -1,12 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  Modal,
-  TouchableOpacity,
-  ActivityIndicator,
-} from 'react-native';
+import { StyleSheet, Text, View, Modal, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { colors, spacing } from '@localbite/design-tokens';
 import { DeliveryOfferDto } from '@localbite/shared-types';
 
@@ -108,9 +101,7 @@ export const IncomingOfferModal: React.FC<IncomingOfferModalProps> = ({
               <View style={styles.routeInfo}>
                 <Text style={styles.routeStepLabel}>DELIVER TO</Text>
                 <Text style={styles.customerArea}>{offer.customerArea}</Text>
-                <Text style={styles.customerSub}>
-                  Exact address & OTP revealed upon pickup
-                </Text>
+                <Text style={styles.customerSub}>Exact address & OTP revealed upon pickup</Text>
               </View>
             </View>
           </View>

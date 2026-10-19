@@ -69,7 +69,9 @@ export default function FeatureFlagsPage() {
       });
 
       if (res.ok) {
-        setActionSuccess(`Feature switch '${flag.key}' is now ${newEnabled ? 'ACTIVE / ON' : 'DISABLED / OFF'}.`);
+        setActionSuccess(
+          `Feature switch '${flag.key}' is now ${newEnabled ? 'ACTIVE / ON' : 'DISABLED / OFF'}.`,
+        );
         fetchFlags();
       } else {
         const err = await res.json();
@@ -91,7 +93,8 @@ export default function FeatureFlagsPage() {
           <div>
             <h2 style={styles.pageTitle}>Operational Feature Flags & Emergency Kill Switches</h2>
             <p style={styles.pageSub}>
-              Server-authoritative circuit breakers. Toggling safety switches immediately halts critical operations without deleting database records or disrupting active orders.
+              Server-authoritative circuit breakers. Toggling safety switches immediately halts
+              critical operations without deleting database records or disrupting active orders.
             </p>
           </div>
           <button onClick={fetchFlags} style={styles.refreshBtn}>
@@ -153,8 +156,8 @@ export default function FeatureFlagsPage() {
                       {isUpdating
                         ? 'Updating...'
                         : flag.enabled
-                        ? 'Turn Switch OFF'
-                        : 'Turn Switch ON'}
+                          ? 'Turn Switch OFF'
+                          : 'Turn Switch ON'}
                     </button>
                   </div>
                 </div>
@@ -164,7 +167,10 @@ export default function FeatureFlagsPage() {
         )}
 
         <div style={styles.policyNotice}>
-          <strong>Administrative Safety Protocol:</strong> All feature flag modifications are logged to the immutable PostgreSQL audit log with the acting administrator&apos;s ID and timestamp. Emergency switches must only be engaged during verified operational incidents or scheduled maintenance windows.
+          <strong>Administrative Safety Protocol:</strong> All feature flag modifications are logged
+          to the immutable PostgreSQL audit log with the acting administrator&apos;s ID and
+          timestamp. Emergency switches must only be engaged during verified operational incidents
+          or scheduled maintenance windows.
         </div>
       </main>
     </div>

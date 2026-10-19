@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  StyleSheet,
-  Text,
-  View,
-  ScrollView,
-  TouchableOpacity,
-} from 'react-native';
+import { StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
 import { colors, spacing } from '@localbite/design-tokens';
 import { formatPaiseToInr } from '@localbite/shared-types';
 import { useCart } from '../context/CartContext';
@@ -147,19 +141,11 @@ export const CheckoutHandoffScreen: React.FC<CheckoutHandoffScreenProps> = ({
 
         {/* Action Buttons */}
         <View style={styles.actionButtons}>
-          <TouchableOpacity
-            style={styles.modifyCartBtn}
-            onPress={onBackToCart}
-            activeOpacity={0.8}
-          >
+          <TouchableOpacity style={styles.modifyCartBtn} onPress={onBackToCart} activeOpacity={0.8}>
             <Text style={styles.modifyCartText}>Modify Cart Items</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
-            style={styles.exploreBtn}
-            onPress={onBackToHome}
-            activeOpacity={0.8}
-          >
+          <TouchableOpacity style={styles.exploreBtn} onPress={onBackToHome} activeOpacity={0.8}>
             <Text style={styles.exploreText}>Back to Discovery</Text>
           </TouchableOpacity>
         </View>

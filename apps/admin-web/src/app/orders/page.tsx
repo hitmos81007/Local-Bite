@@ -199,7 +199,8 @@ export default function AdminOrdersOperationsPage() {
           <div>
             <h2 style={styles.pageHeading}>Vendor Order Fulfilment & Operations Monitoring</h2>
             <p style={styles.pageSub}>
-              Authoritative view of active kitchen queues, SLA threshold escalations, and financial exceptions across all vendor stalls.
+              Authoritative view of active kitchen queues, SLA threshold escalations, and financial
+              exceptions across all vendor stalls.
             </p>
           </div>
           <button style={styles.refreshBtn} onClick={loadData}>
@@ -207,11 +208,7 @@ export default function AdminOrdersOperationsPage() {
           </button>
         </div>
 
-        {errorMsg && (
-          <div style={styles.errorAlert}>
-            ⚠️ {errorMsg}
-          </div>
-        )}
+        {errorMsg && <div style={styles.errorAlert}>⚠️ {errorMsg}</div>}
 
         {/* Operational Metrics Cards */}
         <div style={styles.metricsGrid}>
@@ -224,14 +221,16 @@ export default function AdminOrdersOperationsPage() {
           <div
             style={{
               ...styles.metricCard,
-              borderColor: (exceptions?.counts?.unacceptedOverdueCount || 0) > 0 ? '#EF4444' : '#334155',
+              borderColor:
+                (exceptions?.counts?.unacceptedOverdueCount || 0) > 0 ? '#EF4444' : '#334155',
             }}
           >
             <div style={styles.metricLabel}>Unaccepted Overdue (&gt;5m)</div>
             <div
               style={{
                 ...styles.metricValue,
-                color: (exceptions?.counts?.unacceptedOverdueCount || 0) > 0 ? '#EF4444' : '#F1F5F9',
+                color:
+                  (exceptions?.counts?.unacceptedOverdueCount || 0) > 0 ? '#EF4444' : '#F1F5F9',
               }}
             >
               {exceptions?.counts?.unacceptedOverdueCount || 0}
@@ -242,7 +241,8 @@ export default function AdminOrdersOperationsPage() {
           <div
             style={{
               ...styles.metricCard,
-              borderColor: (exceptions?.counts?.longPreparingCount || 0) > 0 ? '#F59E0B' : '#334155',
+              borderColor:
+                (exceptions?.counts?.longPreparingCount || 0) > 0 ? '#F59E0B' : '#334155',
             }}
           >
             <div style={styles.metricLabel}>Long Preparation (&gt;45m)</div>
@@ -260,7 +260,8 @@ export default function AdminOrdersOperationsPage() {
           <div
             style={{
               ...styles.metricCard,
-              borderColor: (exceptions?.counts?.rejectedPrepaidCount || 0) > 0 ? '#F43F5E' : '#334155',
+              borderColor:
+                (exceptions?.counts?.rejectedPrepaidCount || 0) > 0 ? '#F43F5E' : '#334155',
             }}
           >
             <div style={styles.metricLabel}>Prepaid Rejections</div>
@@ -320,7 +321,8 @@ export default function AdminOrdersOperationsPage() {
                 </span>
               </div>
               <p style={styles.sectionDesc}>
-                These orders have been paid and confirmed by the customer, but the vendor outlet has not responded within the 5-minute SLA threshold.
+                These orders have been paid and confirmed by the customer, but the vendor outlet has
+                not responded within the 5-minute SLA threshold.
               </p>
 
               {exceptions?.unacceptedOverdue && exceptions.unacceptedOverdue.length > 0 ? (
@@ -340,7 +342,9 @@ export default function AdminOrdersOperationsPage() {
                     <tbody>
                       {exceptions.unacceptedOverdue.map((ord: any) => (
                         <tr key={ord.id} style={styles.tr}>
-                          <td style={styles.tdBold}>{ord.publicOrderNo || ord.id.substring(0, 8).toUpperCase()}</td>
+                          <td style={styles.tdBold}>
+                            {ord.publicOrderNo || ord.id.substring(0, 8).toUpperCase()}
+                          </td>
                           <td style={styles.td}>{ord.outlet?.displayName || ord.outletId}</td>
                           <td style={styles.td}>{formatDate(ord.placedAt)}</td>
                           <td style={{ ...styles.td, color: '#EF4444', fontWeight: 700 }}>
@@ -358,7 +362,8 @@ export default function AdminOrdersOperationsPage() {
                 </div>
               ) : (
                 <div style={styles.emptyNotice}>
-                  ✓ No unaccepted orders exceeding SLA threshold. All vendors are responding promptly.
+                  ✓ No unaccepted orders exceeding SLA threshold. All vendors are responding
+                  promptly.
                 </div>
               )}
             </div>
@@ -366,15 +371,14 @@ export default function AdminOrdersOperationsPage() {
             {/* 2. Long Preparation Delay Orders */}
             <div style={styles.sectionCard}>
               <div style={styles.sectionHeaderRow}>
-                <h3 style={styles.sectionTitle}>
-                  ⏱️ Long Kitchen Preparation Orders (&gt;45m)
-                </h3>
+                <h3 style={styles.sectionTitle}>⏱️ Long Kitchen Preparation Orders (&gt;45m)</h3>
                 <span style={styles.countBadge}>
                   {exceptions?.longPreparing?.length || 0} orders
                 </span>
               </div>
               <p style={styles.sectionDesc}>
-                These orders have been in PREPARING status for more than 45 minutes, indicating potential kitchen backlog or failure to mark food ready.
+                These orders have been in PREPARING status for more than 45 minutes, indicating
+                potential kitchen backlog or failure to mark food ready.
               </p>
 
               {exceptions?.longPreparing && exceptions.longPreparing.length > 0 ? (
@@ -394,7 +398,9 @@ export default function AdminOrdersOperationsPage() {
                     <tbody>
                       {exceptions.longPreparing.map((ord: any) => (
                         <tr key={ord.id} style={styles.tr}>
-                          <td style={styles.tdBold}>{ord.publicOrderNo || ord.id.substring(0, 8).toUpperCase()}</td>
+                          <td style={styles.tdBold}>
+                            {ord.publicOrderNo || ord.id.substring(0, 8).toUpperCase()}
+                          </td>
                           <td style={styles.td}>{ord.outlet?.displayName || ord.outletId}</td>
                           <td style={styles.td}>{formatDate(ord.acceptedAt || ord.placedAt)}</td>
                           <td style={{ ...styles.td, color: '#F59E0B', fontWeight: 700 }}>
@@ -428,7 +434,8 @@ export default function AdminOrdersOperationsPage() {
                 </span>
               </div>
               <p style={styles.sectionDesc}>
-                These orders were paid by customers but rejected by vendors. Double-entry accounting reversals have booked a liability against platform reserves.
+                These orders were paid by customers but rejected by vendors. Double-entry accounting
+                reversals have booked a liability against platform reserves.
               </p>
 
               {exceptions?.rejectedPrepaid && exceptions.rejectedPrepaid.length > 0 ? (
@@ -447,7 +454,9 @@ export default function AdminOrdersOperationsPage() {
                     <tbody>
                       {exceptions.rejectedPrepaid.map((ord: any) => (
                         <tr key={ord.id} style={styles.tr}>
-                          <td style={styles.tdBold}>{ord.publicOrderNo || ord.id.substring(0, 8).toUpperCase()}</td>
+                          <td style={styles.tdBold}>
+                            {ord.publicOrderNo || ord.id.substring(0, 8).toUpperCase()}
+                          </td>
                           <td style={styles.td}>{ord.outlet?.displayName || ord.outletId}</td>
                           <td style={styles.td}>{formatDate(ord.cancelledAt || ord.placedAt)}</td>
                           <td style={{ ...styles.td, color: '#EF4444' }}>
@@ -469,9 +478,7 @@ export default function AdminOrdersOperationsPage() {
                   </table>
                 </div>
               ) : (
-                <div style={styles.emptyNotice}>
-                  ✓ No pending prepaid rejection liabilities.
-                </div>
+                <div style={styles.emptyNotice}>✓ No pending prepaid rejection liabilities.</div>
               )}
             </div>
           </div>
@@ -513,7 +520,10 @@ export default function AdminOrdersOperationsPage() {
                 <tbody>
                   {orders.length === 0 ? (
                     <tr>
-                      <td colSpan={8} style={{ ...styles.td, textAlign: 'center', padding: '32px' }}>
+                      <td
+                        colSpan={8}
+                        style={{ ...styles.td, textAlign: 'center', padding: '32px' }}
+                      >
                         No orders found matching criteria.
                       </td>
                     </tr>
@@ -532,12 +542,12 @@ export default function AdminOrdersOperationsPage() {
                               ...(ord.status === 'PLACED'
                                 ? styles.statusPlaced
                                 : ord.status === 'ACCEPTED'
-                                ? styles.statusAccepted
-                                : ord.status === 'PREPARING'
-                                ? styles.statusPreparing
-                                : ord.status === 'READY_FOR_PICKUP'
-                                ? styles.statusReady
-                                : styles.statusCancelled),
+                                  ? styles.statusAccepted
+                                  : ord.status === 'PREPARING'
+                                    ? styles.statusPreparing
+                                    : ord.status === 'READY_FOR_PICKUP'
+                                      ? styles.statusReady
+                                      : styles.statusCancelled),
                             }}
                           >
                             {ord.status}
@@ -547,10 +557,7 @@ export default function AdminOrdersOperationsPage() {
                           <span style={styles.paymentBadge}>{ord.paymentStatus}</span>
                         </td>
                         <td style={styles.td}>
-                          <button
-                            style={styles.viewBtn}
-                            onClick={() => setSelectedOrder(ord)}
-                          >
+                          <button style={styles.viewBtn} onClick={() => setSelectedOrder(ord)}>
                             Inspect
                           </button>
                         </td>
@@ -568,13 +575,8 @@ export default function AdminOrdersOperationsPage() {
           <div style={styles.modalOverlay}>
             <div style={styles.modalCard}>
               <div style={styles.modalHeader}>
-                <h3 style={styles.modalTitle}>
-                  Order #{selectedOrder.publicOrderNo}
-                </h3>
-                <button
-                  style={styles.closeBtn}
-                  onClick={() => setSelectedOrder(null)}
-                >
+                <h3 style={styles.modalTitle}>Order #{selectedOrder.publicOrderNo}</h3>
+                <button style={styles.closeBtn} onClick={() => setSelectedOrder(null)}>
                   ✕
                 </button>
               </div>
@@ -591,7 +593,9 @@ export default function AdminOrdersOperationsPage() {
                   </div>
                   <div>
                     <span style={styles.infoLabel}>Stall / Outlet</span>
-                    <span style={styles.infoVal}>{selectedOrder.outletName || selectedOrder.outletId}</span>
+                    <span style={styles.infoVal}>
+                      {selectedOrder.outletName || selectedOrder.outletId}
+                    </span>
                   </div>
                   <div>
                     <span style={styles.infoLabel}>Total Bill</span>
@@ -618,7 +622,9 @@ export default function AdminOrdersOperationsPage() {
                 </div>
 
                 <div style={styles.dispatchNotice}>
-                  <strong>Phase 07 Scope Note:</strong> This order is managed by the vendor up to READY_FOR_PICKUP. Rider dispatch algorithms and delivery partner tracking will activate in Phase 08.
+                  <strong>Phase 07 Scope Note:</strong> This order is managed by the vendor up to
+                  READY_FOR_PICKUP. Rider dispatch algorithms and delivery partner tracking will
+                  activate in Phase 08.
                 </div>
               </div>
             </div>

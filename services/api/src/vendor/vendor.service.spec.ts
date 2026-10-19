@@ -74,9 +74,15 @@ describe('VendorService', () => {
   beforeEach(() => {
     mockPrisma = {
       commissionPlan: {
-        findFirst: jest.fn().mockResolvedValue({ id: '66666666-6666-4666-8666-666666666666', commissionBps: 1200 }),
-        create: jest.fn().mockResolvedValue({ id: '77777777-7777-4777-8777-777777777777', commissionBps: 1000 }),
-        findUnique: jest.fn().mockResolvedValue({ id: '66666666-6666-4666-8666-666666666666', commissionBps: 1200 }),
+        findFirst: jest
+          .fn()
+          .mockResolvedValue({ id: '66666666-6666-4666-8666-666666666666', commissionBps: 1200 }),
+        create: jest
+          .fn()
+          .mockResolvedValue({ id: '77777777-7777-4777-8777-777777777777', commissionBps: 1000 }),
+        findUnique: jest
+          .fn()
+          .mockResolvedValue({ id: '66666666-6666-4666-8666-666666666666', commissionBps: 1200 }),
       },
       vendor: {
         create: jest.fn(),
@@ -298,9 +304,9 @@ describe('VendorService', () => {
         vendor: { status: 'SUSPENDED' },
       });
 
-      await expect(
-        service.toggleOutletPause(mockUser, OUTLET_ID, false),
-      ).rejects.toThrow(BadRequestException);
+      await expect(service.toggleOutletPause(mockUser, OUTLET_ID, false)).rejects.toThrow(
+        BadRequestException,
+      );
     });
   });
 });

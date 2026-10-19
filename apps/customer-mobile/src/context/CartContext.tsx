@@ -1,4 +1,11 @@
-import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  ReactNode,
+  useCallback,
+} from 'react';
 import { CartDto, DifferentOutletConflictDto } from '@localbite/shared-types';
 import { AddCartItem } from '@localbite/shared-validation';
 import { CustomerApiClient } from '../api/client';
@@ -21,7 +28,9 @@ export interface CartContextType {
   foodSubtotalPaise: number;
   formattedFoodSubtotal: string;
   refreshCart: () => Promise<void>;
-  addItem: (dto: AddCartItem) => Promise<{ success: boolean; conflict?: DifferentOutletConflictDto; error?: string }>;
+  addItem: (
+    dto: AddCartItem,
+  ) => Promise<{ success: boolean; conflict?: DifferentOutletConflictDto; error?: string }>;
   updateQty: (cartItemId: string, newQty: number) => Promise<void>;
   removeItem: (cartItemId: string) => Promise<void>;
   confirmReplaceCart: () => Promise<void>;

@@ -169,7 +169,11 @@ export default function VendorBusinessProfilePage() {
               <div style={styles.logoBox}>
                 {logoUrl ? (
                   <img
-                    src={logoUrl.startsWith('http') ? logoUrl : `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}${logoUrl}`}
+                    src={
+                      logoUrl.startsWith('http')
+                        ? logoUrl
+                        : `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}${logoUrl}`
+                    }
                     alt="Brand Logo"
                     style={styles.logoImg}
                   />
@@ -296,7 +300,9 @@ export default function VendorBusinessProfilePage() {
 
               <div style={styles.complianceItem}>
                 <span style={styles.compLabel}>GSTIN / Tax Filing</span>
-                <span style={styles.compVal}>{vendor?.gstin || 'Composite / Composition Scheme'}</span>
+                <span style={styles.compVal}>
+                  {vendor?.gstin || 'Composite / Composition Scheme'}
+                </span>
                 <span style={styles.compBadge}>✓ Active</span>
               </div>
 
@@ -309,11 +315,7 @@ export default function VendorBusinessProfilePage() {
           </div>
 
           <div style={styles.formActions}>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              style={styles.submitBtn(isSubmitting)}
-            >
+            <button type="submit" disabled={isSubmitting} style={styles.submitBtn(isSubmitting)}>
               {isSubmitting ? 'Saving Profile...' : 'Update Business Profile'}
             </button>
           </div>

@@ -30,10 +30,7 @@ export class RiderDeliveryController {
    */
   @Post('availability')
   @HttpCode(HttpStatus.OK)
-  async setAvailability(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: unknown,
-  ) {
+  async setAvailability(@CurrentUser() user: AuthenticatedUser, @Body() body: unknown) {
     const parsed = RiderAvailabilitySchema.safeParse(body);
     if (!parsed.success) {
       throw new BadRequestException({
@@ -51,10 +48,7 @@ export class RiderDeliveryController {
    */
   @Post('location')
   @HttpCode(HttpStatus.OK)
-  async updateLocation(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: unknown,
-  ) {
+  async updateLocation(@CurrentUser() user: AuthenticatedUser, @Body() body: unknown) {
     const parsed = RiderLocationUpdateSchema.safeParse(body);
     if (!parsed.success) {
       throw new BadRequestException({
@@ -81,10 +75,7 @@ export class RiderDeliveryController {
    */
   @Post('offers/:offerId/accept')
   @HttpCode(HttpStatus.OK)
-  async acceptOffer(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('offerId') offerId: string,
-  ) {
+  async acceptOffer(@CurrentUser() user: AuthenticatedUser, @Param('offerId') offerId: string) {
     const task = await this.deliveryService.acceptOffer(user.id, offerId);
     return { status: 'ok', task };
   }

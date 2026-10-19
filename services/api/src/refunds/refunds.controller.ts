@@ -64,11 +64,7 @@ export class RefundsController {
       });
     }
 
-    const result = await this.refundsService.requestCancellation(
-      orderId,
-      parsed.data.reason,
-      user,
-    );
+    const result = await this.refundsService.requestCancellation(orderId, parsed.data.reason, user);
 
     return result;
   }
@@ -152,9 +148,7 @@ export class RefundsController {
     RoleType.SUPPORT_AGENT,
     RoleType.SUPPORT_SUPERVISOR,
   )
-  async getRefund(
-    @Param('id') refundId: string,
-  ): Promise<{ status: string; refund: RefundDto }> {
+  async getRefund(@Param('id') refundId: string): Promise<{ status: string; refund: RefundDto }> {
     const refund = await this.refundsService.getRefund(refundId);
     return { status: 'ok', refund };
   }

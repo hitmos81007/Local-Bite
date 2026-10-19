@@ -274,7 +274,8 @@ export default function NewMenuItemPage() {
       <div style={styles.headerRow}>
         <h1 style={styles.title}>Add New Menu Item</h1>
         <p style={styles.subtitle}>
-          Add a fresh dish to your outlet catalog. Prices are stored and calculated in integer paise.
+          Add a fresh dish to your outlet catalog. Prices are stored and calculated in integer
+          paise.
         </p>
       </div>
 
@@ -285,11 +286,10 @@ export default function NewMenuItemPage() {
       ) : categories.length === 0 ? (
         <div style={styles.emptyCard}>
           <div style={{ fontSize: '36px', marginBottom: '12px' }}>📁</div>
-          <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#1B2420' }}>
-            No Category Found
-          </h3>
+          <h3 style={{ fontSize: '18px', fontWeight: 700, color: '#1B2420' }}>No Category Found</h3>
           <p style={{ color: '#59635E', fontSize: '14px', margin: '8px 0 20px' }}>
-            You need to create at least one category (e.g. &quot;Snacks&quot;, &quot;Rolls&quot;, &quot;Combos&quot;) before adding dishes.
+            You need to create at least one category (e.g. &quot;Snacks&quot;, &quot;Rolls&quot;,
+            &quot;Combos&quot;) before adding dishes.
           </p>
           <Link href="/dashboard/menu/categories" style={styles.primaryLink}>
             + Create First Category
@@ -361,7 +361,9 @@ export default function NewMenuItemPage() {
                     required
                     placeholder="e.g. 120"
                     value={priceRupees}
-                    onChange={(e) => setPriceRupees(e.target.value === '' ? '' : Number(e.target.value))}
+                    onChange={(e) =>
+                      setPriceRupees(e.target.value === '' ? '' : Number(e.target.value))
+                    }
                     style={styles.inputWithPrefix}
                   />
                 </div>
@@ -425,15 +427,15 @@ export default function NewMenuItemPage() {
                     style={styles.inputWithPrefix}
                   />
                 </div>
-                <span style={styles.hint}>
-                  Eco-friendly container or parcel charges
-                </span>
+                <span style={styles.hint}>Eco-friendly container or parcel charges</span>
               </div>
 
               <div style={styles.formGroup}>
                 <label style={styles.label}>Signature Highlight</label>
                 <div style={{ marginTop: '10px' }}>
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                  <label
+                    style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}
+                  >
                     <input
                       type="checkbox"
                       checked={isSignature}
@@ -460,15 +462,15 @@ export default function NewMenuItemPage() {
               {imageUrl ? (
                 <div style={styles.previewBox}>
                   <img
-                    src={imageUrl.startsWith('http') ? imageUrl : `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}${imageUrl}`}
+                    src={
+                      imageUrl.startsWith('http')
+                        ? imageUrl
+                        : `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}${imageUrl}`
+                    }
                     alt="Food Dish Preview"
                     style={styles.previewImg}
                   />
-                  <button
-                    type="button"
-                    onClick={() => setImageUrl('')}
-                    style={styles.removeImgBtn}
-                  >
+                  <button type="button" onClick={() => setImageUrl('')} style={styles.removeImgBtn}>
                     ✕ Remove Image
                   </button>
                 </div>
@@ -492,7 +494,11 @@ export default function NewMenuItemPage() {
                 <span style={styles.hint}>
                   Supported formats: JPEG, PNG, WebP. Maximum file size: 5MB.
                 </span>
-                {uploadError && <div style={{ color: '#DC2626', fontSize: '12px', marginTop: '4px' }}>{uploadError}</div>}
+                {uploadError && (
+                  <div style={{ color: '#DC2626', fontSize: '12px', marginTop: '4px' }}>
+                    {uploadError}
+                  </div>
+                )}
               </div>
             </div>
           </section>
@@ -507,11 +513,7 @@ export default function NewMenuItemPage() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={handleAddOptionGroup}
-                style={styles.secondaryBtn}
-              >
+              <button type="button" onClick={handleAddOptionGroup} style={styles.secondaryBtn}>
                 + Add Customization Group
               </button>
             </div>
@@ -554,7 +556,9 @@ export default function NewMenuItemPage() {
                           type="number"
                           min="0"
                           value={group.minSelections}
-                          onChange={(e) => handleUpdateOptionGroup(gIdx, 'minSelections', Number(e.target.value))}
+                          onChange={(e) =>
+                            handleUpdateOptionGroup(gIdx, 'minSelections', Number(e.target.value))
+                          }
                           style={styles.input}
                         />
                         <span style={styles.hint}>0 = Optional, 1 = Mandatory</span>
@@ -566,7 +570,9 @@ export default function NewMenuItemPage() {
                           type="number"
                           min="1"
                           value={group.maxSelections}
-                          onChange={(e) => handleUpdateOptionGroup(gIdx, 'maxSelections', Number(e.target.value))}
+                          onChange={(e) =>
+                            handleUpdateOptionGroup(gIdx, 'maxSelections', Number(e.target.value))
+                          }
                           style={styles.input}
                         />
                         <span style={styles.hint}>1 = Radio choice, &gt;1 = Multi-select</span>
@@ -587,7 +593,9 @@ export default function NewMenuItemPage() {
                               required
                               placeholder="Choice name (e.g. Regular, Jumbo, Mint Chutney)"
                               value={opt.name}
-                              onChange={(e) => handleUpdateOptionItem(gIdx, oIdx, 'name', e.target.value)}
+                              onChange={(e) =>
+                                handleUpdateOptionItem(gIdx, oIdx, 'name', e.target.value)
+                              }
                               style={styles.input}
                             />
                           </div>
@@ -601,18 +609,34 @@ export default function NewMenuItemPage() {
                                 min="0"
                                 placeholder="0"
                                 value={opt.priceRupees}
-                                onChange={(e) => handleUpdateOptionItem(gIdx, oIdx, 'priceRupees', Number(e.target.value))}
+                                onChange={(e) =>
+                                  handleUpdateOptionItem(
+                                    gIdx,
+                                    oIdx,
+                                    'priceRupees',
+                                    Number(e.target.value),
+                                  )
+                                }
                                 style={styles.inputWithPrefix}
                               />
                             </div>
                           </div>
 
                           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                            <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px' }}>
+                            <label
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                fontSize: '12px',
+                              }}
+                            >
                               <input
                                 type="checkbox"
                                 checked={opt.isDefault}
-                                onChange={(e) => handleUpdateOptionItem(gIdx, oIdx, 'isDefault', e.target.checked)}
+                                onChange={(e) =>
+                                  handleUpdateOptionItem(gIdx, oIdx, 'isDefault', e.target.checked)
+                                }
                               />
                               Default
                             </label>
@@ -647,11 +671,7 @@ export default function NewMenuItemPage() {
             <Link href="/dashboard/menu" style={styles.cancelLink}>
               Cancel
             </Link>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              style={styles.saveBtn(isSubmitting)}
-            >
+            <button type="submit" disabled={isSubmitting} style={styles.saveBtn(isSubmitting)}>
               {isSubmitting ? 'Saving Dish...' : 'Publish Dish to Menu'}
             </button>
           </div>

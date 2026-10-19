@@ -32,18 +32,25 @@ export default function AdminNav() {
     <header style={styles.navbar}>
       <div style={styles.topRow}>
         <div style={styles.brandGroup}>
-          <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <Link
+            href="/"
+            style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '12px' }}
+          >
             <div style={styles.logoBadge}>LB</div>
             <div>
               <h1 style={styles.brandTitle}>LocalBite Operations & Finance Console</h1>
-              <span style={styles.brandSub}>Platform Administration, Double-Entry Ledger & Support</span>
+              <span style={styles.brandSub}>
+                Platform Administration, Double-Entry Ledger & Support
+              </span>
             </div>
           </Link>
         </div>
 
         <div style={styles.userProfile}>
           <div style={styles.userText}>
-            <span style={styles.userName}>{user?.displayName || user?.email || 'Admin Operator'}</span>
+            <span style={styles.userName}>
+              {user?.displayName || user?.email || 'Admin Operator'}
+            </span>
             <span style={styles.userRole}>Grants: {roleLabels}</span>
           </div>
           <button onClick={logout} style={styles.logoutBtn}>
@@ -54,7 +61,8 @@ export default function AdminNav() {
 
       <nav style={styles.navRow}>
         {navLinks.map((item) => {
-          const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+          const isActive =
+            pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
           return (
             <Link
               key={item.href}

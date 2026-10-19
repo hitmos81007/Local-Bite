@@ -13,7 +13,9 @@ export default function VendorSettlementsPage() {
   const [statement, setStatement] = useState<VendorSettlementStatementDto | null>(null);
   const [vendors, setVendors] = useState<any[]>([]);
   const [selectedVendorId, setSelectedVendorId] = useState<string>('');
-  const [periodPreset, setPeriodPreset] = useState<'TODAY' | 'LAST_7_DAYS' | 'LAST_30_DAYS'>('LAST_7_DAYS');
+  const [periodPreset, setPeriodPreset] = useState<'TODAY' | 'LAST_7_DAYS' | 'LAST_30_DAYS'>(
+    'LAST_7_DAYS',
+  );
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -115,7 +117,9 @@ export default function VendorSettlementsPage() {
         document.body.appendChild(a);
         a.click();
         a.remove();
-        setSuccessMsg('Sanitized CSV statement downloaded successfully (Formula injection protected).');
+        setSuccessMsg(
+          'Sanitized CSV statement downloaded successfully (Formula injection protected).',
+        );
       } else {
         setErrorMsg('Failed to export statement');
       }
@@ -135,11 +139,16 @@ export default function VendorSettlementsPage() {
           <div>
             <h2 style={styles.pageTitle}>Vendor Commission & Settlement Statements</h2>
             <p style={styles.pageSub}>
-              Order-level reconciliation, introductory 10–15% commission deductions, 18% GST on platform service, 1% TCS withholding, and net merchant payable balances.
+              Order-level reconciliation, introductory 10–15% commission deductions, 18% GST on
+              platform service, 1% TCS withholding, and net merchant payable balances.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '12px' }}>
-            <button onClick={handleExportCsv} disabled={isExporting || !statement} style={styles.exportBtn}>
+            <button
+              onClick={handleExportCsv}
+              disabled={isExporting || !statement}
+              style={styles.exportBtn}
+            >
               {isExporting ? 'Exporting...' : '📥 Export Formula-Safe CSV'}
             </button>
             <button onClick={fetchStatement} style={styles.refreshBtn}>
@@ -233,7 +242,13 @@ export default function VendorSettlementsPage() {
                 </div>
                 <span style={styles.cardSub}>E-commerce tax collection</span>
               </div>
-              <div style={{ ...styles.summaryCard, borderColor: '#10B981', backgroundColor: '#064E3B' }}>
+              <div
+                style={{
+                  ...styles.summaryCard,
+                  borderColor: '#10B981',
+                  backgroundColor: '#064E3B',
+                }}
+              >
                 <span style={{ ...styles.cardLabel, color: '#A7F3D0' }}>Net Payable to Vendor</span>
                 <div style={{ ...styles.cardVal, color: '#FFFFFF', fontSize: '26px' }}>
                   {statement.formattedNetPayable}
@@ -271,9 +286,7 @@ export default function VendorSettlementsPage() {
                       <td style={styles.td}>
                         <code>{item.publicOrderNo}</code>
                       </td>
-                      <td style={styles.td}>
-                        {new Date(item.deliveredAt).toLocaleDateString()}
-                      </td>
+                      <td style={styles.td}>{new Date(item.deliveredAt).toLocaleDateString()}</td>
                       <td style={{ ...styles.td, textAlign: 'right' }}>
                         {formatPaiseToInr(item.foodSubtotalPaise)}
                       </td>
@@ -292,7 +305,14 @@ export default function VendorSettlementsPage() {
                       <td style={{ ...styles.td, textAlign: 'right', color: '#F87171' }}>
                         -{formatPaiseToInr(item.tcsPaise)}
                       </td>
-                      <td style={{ ...styles.td, textAlign: 'right', fontWeight: 700, color: '#34D399' }}>
+                      <td
+                        style={{
+                          ...styles.td,
+                          textAlign: 'right',
+                          fontWeight: 700,
+                          color: '#34D399',
+                        }}
+                      >
                         {formatPaiseToInr(item.netPayablePaise)}
                       </td>
                     </tr>

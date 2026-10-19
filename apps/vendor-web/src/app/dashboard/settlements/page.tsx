@@ -11,7 +11,9 @@ export default function VendorSettlementsPage() {
   const { authState, token, activeVendor } = useVendorAuth();
 
   const [statement, setStatement] = useState<VendorSettlementStatementDto | null>(null);
-  const [periodPreset, setPeriodPreset] = useState<'TODAY' | 'LAST_7_DAYS' | 'LAST_30_DAYS'>('LAST_7_DAYS');
+  const [periodPreset, setPeriodPreset] = useState<'TODAY' | 'LAST_7_DAYS' | 'LAST_30_DAYS'>(
+    'LAST_7_DAYS',
+  );
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -104,7 +106,8 @@ export default function VendorSettlementsPage() {
           <div>
             <h1 style={styles.pageTitle}>Settlements & Financial Statements</h1>
             <p style={styles.pageSub}>
-              Transparent order-level breakdown of sales, packaging pass-through, agreed commission deductions, GST on service, and 1% TCS withholding.
+              Transparent order-level breakdown of sales, packaging pass-through, agreed commission
+              deductions, GST on service, and 1% TCS withholding.
             </p>
           </div>
           <div style={{ display: 'flex', gap: '12px' }}>
@@ -232,9 +235,7 @@ export default function VendorSettlementsPage() {
                         <td style={styles.td}>
                           <strong>{item.publicOrderNo}</strong>
                         </td>
-                        <td style={styles.td}>
-                          {new Date(item.deliveredAt).toLocaleDateString()}
-                        </td>
+                        <td style={styles.td}>{new Date(item.deliveredAt).toLocaleDateString()}</td>
                         <td style={{ ...styles.td, textAlign: 'right' }}>
                           {formatPaiseToInr(item.foodSubtotalPaise)}
                         </td>
@@ -253,7 +254,14 @@ export default function VendorSettlementsPage() {
                         <td style={{ ...styles.td, textAlign: 'right', color: '#DC2626' }}>
                           -{formatPaiseToInr(item.tcsPaise)}
                         </td>
-                        <td style={{ ...styles.td, textAlign: 'right', fontWeight: 700, color: '#059669' }}>
+                        <td
+                          style={{
+                            ...styles.td,
+                            textAlign: 'right',
+                            fontWeight: 700,
+                            color: '#059669',
+                          }}
+                        >
                           {formatPaiseToInr(item.netPayablePaise)}
                         </td>
                       </tr>
@@ -269,8 +277,14 @@ export default function VendorSettlementsPage() {
                 💡 How Your Payout Is Calculated
               </h4>
               <p style={{ margin: 0, fontSize: '12px', color: '#64748B', lineHeight: '1.5' }}>
-                Net Payable = Food Subtotal + Packaging Charges - Commission ({((statement.totalCommissionPaise / (statement.totalGrossFoodPaise || 1)) * 100).toFixed(1)}%) - GST on Commission (18%) - TCS (1%).
-                Commission is calculated solely on eligible food revenue according to your signed introductory agreement. Packaging charges are credited to you in full without platform deductions.
+                Net Payable = Food Subtotal + Packaging Charges - Commission (
+                {(
+                  (statement.totalCommissionPaise / (statement.totalGrossFoodPaise || 1)) *
+                  100
+                ).toFixed(1)}
+                %) - GST on Commission (18%) - TCS (1%). Commission is calculated solely on eligible
+                food revenue according to your signed introductory agreement. Packaging charges are
+                credited to you in full without platform deductions.
               </p>
             </div>
           </div>

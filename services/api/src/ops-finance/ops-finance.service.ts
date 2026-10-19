@@ -1,7 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import {
   AdminDashboardMetricsDto,
@@ -156,7 +153,10 @@ export class OpsFinanceService {
   /**
    * Retrieves posted ledger journals with entries for double-entry financial inspection.
    */
-  async getLedgerJournals(limit = 50, offset = 0): Promise<{ journals: LedgerJournalDto[]; total: number }> {
+  async getLedgerJournals(
+    limit = 50,
+    offset = 0,
+  ): Promise<{ journals: LedgerJournalDto[]; total: number }> {
     const [journals, total] = await Promise.all([
       this.prisma.ledgerJournal.findMany({
         include: {
@@ -220,10 +220,7 @@ export class OpsFinanceService {
     const [orders, total] = await Promise.all([
       this.prisma.order.findMany({
         where: {
-          OR: [
-            { cancellationStatus: { not: 'none' } },
-            { status: 'CANCELLED' },
-          ],
+          OR: [{ cancellationStatus: { not: 'none' } }, { status: 'CANCELLED' }],
         },
         include: {
           customer: { select: { displayName: true, phoneE164: true } },
@@ -236,10 +233,7 @@ export class OpsFinanceService {
       }),
       this.prisma.order.count({
         where: {
-          OR: [
-            { cancellationStatus: { not: 'none' } },
-            { status: 'CANCELLED' },
-          ],
+          OR: [{ cancellationStatus: { not: 'none' } }, { status: 'CANCELLED' }],
         },
       }),
     ]);
@@ -254,7 +248,9 @@ export class OpsFinanceService {
         status: o.status.toLowerCase(),
         cancellationStatus: o.cancellationStatus || 'none',
         cancellationReason: o.cancellationReason || o.rejectionReason,
-        cancellationRequestedAt: o.cancellationRequestedAt ? o.cancellationRequestedAt.toISOString() : null,
+        cancellationRequestedAt: o.cancellationRequestedAt
+          ? o.cancellationRequestedAt.toISOString()
+          : null,
         totalPaise: Number(o.totalPaise),
         formattedTotal: formatPaiseToInr(Number(o.totalPaise)),
         refundCount: o.refunds.length,

@@ -30,10 +30,7 @@ export class CatalogController {
 
   // 1. Categories
   @Post('categories')
-  async createCategory(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: CreateMenuCategory,
-  ) {
+  async createCategory(@CurrentUser() user: AuthenticatedUser, @Body() body: CreateMenuCategory) {
     return this.catalogService.createCategory(user, body);
   }
 
@@ -64,10 +61,7 @@ export class CatalogController {
 
   // 2. Items
   @Post('items')
-  async createItem(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: CreateMenuItem,
-  ) {
+  async createItem(@CurrentUser() user: AuthenticatedUser, @Body() body: CreateMenuItem) {
     return this.catalogService.createItem(user, body);
   }
 
@@ -82,10 +76,7 @@ export class CatalogController {
   }
 
   @Get('items/:itemId')
-  async getItem(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('itemId') itemId: string,
-  ) {
+  async getItem(@CurrentUser() user: AuthenticatedUser, @Param('itemId') itemId: string) {
     return this.catalogService.getItem(user, itemId);
   }
 
@@ -108,19 +99,13 @@ export class CatalogController {
   }
 
   @Post('items/:itemId/archive')
-  async archiveItem(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('itemId') itemId: string,
-  ) {
+  async archiveItem(@CurrentUser() user: AuthenticatedUser, @Param('itemId') itemId: string) {
     return this.catalogService.archiveItem(user, itemId);
   }
 
   // 3. Option Groups & Options
   @Post('option-groups')
-  async createOptionGroup(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: CreateOptionGroup,
-  ) {
+  async createOptionGroup(@CurrentUser() user: AuthenticatedUser, @Body() body: CreateOptionGroup) {
     return this.catalogService.createOptionGroup(user, body);
   }
 
@@ -133,18 +118,12 @@ export class CatalogController {
   }
 
   @Post('options')
-  async createOption(
-    @CurrentUser() user: AuthenticatedUser,
-    @Body() body: CreateOption,
-  ) {
+  async createOption(@CurrentUser() user: AuthenticatedUser, @Body() body: CreateOption) {
     return this.catalogService.createOption(user, body);
   }
 
   @Delete('options/:optionId')
-  async deleteOption(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('optionId') optionId: string,
-  ) {
+  async deleteOption(@CurrentUser() user: AuthenticatedUser, @Param('optionId') optionId: string) {
     return this.catalogService.deleteOption(user, optionId);
   }
 }

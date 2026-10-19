@@ -103,8 +103,7 @@ function VendorOrdersContent() {
   const playChime = useCallback(() => {
     if (!audioEnabled) return;
     try {
-      const AudioContextClass =
-        window.AudioContext || (window as any).webkitAudioContext;
+      const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
       if (!AudioContextClass) return;
       const ctx = new AudioContextClass();
 
@@ -336,10 +335,7 @@ function VendorOrdersContent() {
               <span style={styles.pulseDot} />
               <strong>{newOrderAlert}</strong>
             </div>
-            <button
-              onClick={() => setNewOrderAlert(null)}
-              style={styles.dismissAlertBtn}
-            >
+            <button onClick={() => setNewOrderAlert(null)} style={styles.dismissAlertBtn}>
               ✕ Dismiss
             </button>
           </div>
@@ -384,9 +380,7 @@ function VendorOrdersContent() {
 
             {/* Capacity / Pause Toggle */}
             <button
-              style={
-                summary?.isPaused ? styles.pausedBtn : styles.openAcceptingBtn
-              }
+              style={summary?.isPaused ? styles.pausedBtn : styles.openAcceptingBtn}
               onClick={() => {
                 if (!summary?.isPaused) {
                   setPauseModalOpen(true);
@@ -481,10 +475,10 @@ function VendorOrdersContent() {
               {activeTab === 'NEW'
                 ? '☕'
                 : activeTab === 'PREPARING'
-                ? '🍳'
-                : activeTab === 'READY'
-                ? '📦'
-                : '📋'}
+                  ? '🍳'
+                  : activeTab === 'READY'
+                    ? '📦'
+                    : '📋'}
             </div>
             <h3 style={{ margin: '0 0 6px 0', color: '#1B2420' }}>
               No orders in {activeTab} queue
@@ -512,9 +506,7 @@ function VendorOrdersContent() {
                   {/* Card Header */}
                   <div style={styles.cardHeader}>
                     <div>
-                      <div style={styles.orderNumber}>
-                        #{order.publicOrderNo}
-                      </div>
+                      <div style={styles.orderNumber}>#{order.publicOrderNo}</div>
                       <div style={styles.orderTime}>
                         Placed at {formatPlacementTime(order.placedAt)} •{' '}
                         <span
@@ -537,9 +529,7 @@ function VendorOrdersContent() {
                   <div style={styles.customerMeta}>
                     <span>👤 {order.customer?.displayName || 'Customer'}</span>
                     {order.customer?.phoneMasked && (
-                      <span style={{ color: '#59635E' }}>
-                        📞 {order.customer.phoneMasked}
-                      </span>
+                      <span style={{ color: '#59635E' }}>📞 {order.customer.phoneMasked}</span>
                     )}
                   </div>
 
@@ -555,14 +545,10 @@ function VendorOrdersContent() {
                     {order.items.map((item) => (
                       <div key={item.id} style={styles.itemRow}>
                         <div style={styles.itemTitle}>
-                          <span style={styles.qtyBadge}>
-                            {item.quantity}×
-                          </span>
+                          <span style={styles.qtyBadge}>{item.quantity}×</span>
                           <span style={styles.itemNameText}>{item.name}</span>
                         </div>
-                        <div style={styles.itemPrice}>
-                          {item.formattedLineTotal}
-                        </div>
+                        <div style={styles.itemPrice}>{item.formattedLineTotal}</div>
 
                         {/* Options / Add-ons */}
                         {item.options && item.options.length > 0 && (
@@ -576,9 +562,7 @@ function VendorOrdersContent() {
                         )}
 
                         {item.note && (
-                          <div style={styles.itemCustomNote}>
-                            &ldquo;{item.note}&rdquo;
-                          </div>
+                          <div style={styles.itemCustomNote}>&ldquo;{item.note}&rdquo;</div>
                         )}
                       </div>
                     ))}
@@ -588,9 +572,7 @@ function VendorOrdersContent() {
                   <div style={styles.cardFooter}>
                     <div>
                       <div style={styles.orderTotalLabel}>Total Paid:</div>
-                      <div style={styles.orderTotalValue}>
-                        {order.formattedTotal}
-                      </div>
+                      <div style={styles.orderTotalValue}>{order.formattedTotal}</div>
                     </div>
 
                     {order.estimatedPrepMinutes && (
@@ -609,9 +591,7 @@ function VendorOrdersContent() {
                           disabled={actionLoading === order.id}
                           onClick={() => {
                             setPrepTimeChoice(
-                              order.estimatedPrepMinutes ||
-                                currentOutlet?.prepMinutes ||
-                                15,
+                              order.estimatedPrepMinutes || currentOutlet?.prepMinutes || 15,
                             );
                             setAcceptModalOrder(order);
                           }}
@@ -660,10 +640,7 @@ function VendorOrdersContent() {
                       </div>
                     )}
 
-                    <Link
-                      href={`/dashboard/orders/${order.id}`}
-                      style={styles.detailsLink}
-                    >
+                    <Link href={`/dashboard/orders/${order.id}`} style={styles.detailsLink}>
                       View Details →
                     </Link>
                   </div>
@@ -689,9 +666,7 @@ function VendorOrdersContent() {
                   <button
                     key={mins}
                     style={
-                      prepTimeChoice === mins
-                        ? styles.prepChoiceActive
-                        : styles.prepChoiceInactive
+                      prepTimeChoice === mins ? styles.prepChoiceActive : styles.prepChoiceInactive
                     }
                     onClick={() => setPrepTimeChoice(mins)}
                   >
@@ -701,10 +676,7 @@ function VendorOrdersContent() {
               </div>
 
               <div style={styles.modalActions}>
-                <button
-                  style={styles.cancelModalBtn}
-                  onClick={() => setAcceptModalOrder(null)}
-                >
+                <button style={styles.cancelModalBtn} onClick={() => setAcceptModalOrder(null)}>
                   Back
                 </button>
                 <button
@@ -729,16 +701,15 @@ function VendorOrdersContent() {
                 Reject Order #{rejectModalOrder.publicOrderNo}
               </h3>
               <p style={{ color: '#59635E', fontSize: '14px', margin: '0 0 16px 0' }}>
-                Select a valid operational rejection reason. As this order was paid, a refund liability will be created automatically.
+                Select a valid operational rejection reason. As this order was paid, a refund
+                liability will be created automatically.
               </p>
 
               <label style={styles.inputLabel}>Reason Code *</label>
               <select
                 style={styles.selectInput}
                 value={rejectReasonCode}
-                onChange={(e) =>
-                  setRejectReasonCode(e.target.value as RejectReasonCode)
-                }
+                onChange={(e) => setRejectReasonCode(e.target.value as RejectReasonCode)}
               >
                 <option value={RejectReasonCode.ITEM_UNAVAILABLE}>
                   Dish or ingredients unavailable
@@ -746,15 +717,11 @@ function VendorOrdersContent() {
                 <option value={RejectReasonCode.KITCHEN_OVERLOADED}>
                   Kitchen overloaded / heavy backlog
                 </option>
-                <option value={RejectReasonCode.OUTLET_CLOSED}>
-                  Outlet unexpectedly closed
-                </option>
+                <option value={RejectReasonCode.OUTLET_CLOSED}>Outlet unexpectedly closed</option>
                 <option value={RejectReasonCode.CANNOT_PREPARE}>
                   Unable to prepare custom instructions
                 </option>
-                <option value={RejectReasonCode.SAFETY_ISSUE}>
-                  Operational or safety issue
-                </option>
+                <option value={RejectReasonCode.SAFETY_ISSUE}>Operational or safety issue</option>
                 <option value={RejectReasonCode.OTHER}>Other reason</option>
               </select>
 
@@ -770,10 +737,7 @@ function VendorOrdersContent() {
               />
 
               <div style={styles.modalActions}>
-                <button
-                  style={styles.cancelModalBtn}
-                  onClick={() => setRejectModalOrder(null)}
-                >
+                <button style={styles.cancelModalBtn} onClick={() => setRejectModalOrder(null)}>
                   Cancel
                 </button>
                 <button
@@ -781,9 +745,7 @@ function VendorOrdersContent() {
                   disabled={actionLoading === rejectModalOrder.id}
                   onClick={handleConfirmReject}
                 >
-                  {actionLoading === rejectModalOrder.id
-                    ? 'Rejecting...'
-                    : 'Confirm Rejection'}
+                  {actionLoading === rejectModalOrder.id ? 'Rejecting...' : 'Confirm Rejection'}
                 </button>
               </div>
             </div>
@@ -794,11 +756,10 @@ function VendorOrdersContent() {
         {pauseModalOpen && (
           <div style={styles.modalOverlay}>
             <div style={styles.modalCard}>
-              <h3 style={{ margin: '0 0 8px 0', color: '#B42318' }}>
-                Pause Incoming Orders
-              </h3>
+              <h3 style={{ margin: '0 0 8px 0', color: '#B42318' }}>Pause Incoming Orders</h3>
               <p style={{ color: '#59635E', fontSize: '14px', margin: '0 0 16px 0' }}>
-                Temporarily pause receiving new customer orders while your kitchen catches up. Existing paid orders remain active.
+                Temporarily pause receiving new customer orders while your kitchen catches up.
+                Existing paid orders remain active.
               </p>
 
               <label style={styles.inputLabel}>Reason for Pause</label>
@@ -810,16 +771,10 @@ function VendorOrdersContent() {
               />
 
               <div style={styles.modalActions}>
-                <button
-                  style={styles.cancelModalBtn}
-                  onClick={() => setPauseModalOpen(false)}
-                >
+                <button style={styles.cancelModalBtn} onClick={() => setPauseModalOpen(false)}>
                   Cancel
                 </button>
-                <button
-                  style={styles.confirmRejectBtn}
-                  onClick={handleTogglePause}
-                >
+                <button style={styles.confirmRejectBtn} onClick={handleTogglePause}>
                   Pause Stall Orders
                 </button>
               </div>
@@ -1083,22 +1038,22 @@ const styles: Record<string, any> = {
       status === 'placed'
         ? '#FEF3F2'
         : status === 'accepted'
-        ? '#EFF8FF'
-        : status === 'preparing'
-        ? '#FEF0C7'
-        : status === 'ready_for_pickup'
-        ? '#ECFDF3'
-        : '#F2F4F7',
+          ? '#EFF8FF'
+          : status === 'preparing'
+            ? '#FEF0C7'
+            : status === 'ready_for_pickup'
+              ? '#ECFDF3'
+              : '#F2F4F7',
     color:
       status === 'placed'
         ? '#B42318'
         : status === 'accepted'
-        ? '#175CD3'
-        : status === 'preparing'
-        ? '#B54708'
-        : status === 'ready_for_pickup'
-        ? '#027A48'
-        : '#344054',
+          ? '#175CD3'
+          : status === 'preparing'
+            ? '#B54708'
+            : status === 'ready_for_pickup'
+              ? '#027A48'
+              : '#344054',
   }),
   customerMeta: {
     fontSize: '13px',

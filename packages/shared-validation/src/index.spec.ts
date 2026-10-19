@@ -167,7 +167,9 @@ describe('Shared Validation Schemas', () => {
       expect(CreateVendorDraftSchema.safeParse(valid).success).toBe(true);
 
       // Name too short
-      expect(CreateVendorDraftSchema.safeParse({ ...valid, display_name: 'S' }).success).toBe(false);
+      expect(CreateVendorDraftSchema.safeParse({ ...valid, display_name: 'S' }).success).toBe(
+        false,
+      );
 
       // FSSAI 14 digits validation in update draft
       expect(
@@ -250,7 +252,9 @@ describe('Shared Validation Schemas', () => {
 
   describe('Customer Discovery & Cart Schemas', () => {
     it('validates serviceability query coordinates', () => {
-      expect(ServiceabilityQuerySchema.safeParse({ lat: '12.9352', lng: '77.6245' }).success).toBe(true);
+      expect(ServiceabilityQuerySchema.safeParse({ lat: '12.9352', lng: '77.6245' }).success).toBe(
+        true,
+      );
       expect(ServiceabilityQuerySchema.safeParse({ lat: 100, lng: 77 }).success).toBe(false); // lat > 90
       expect(ServiceabilityQuerySchema.safeParse({ lat: 12, lng: 200 }).success).toBe(false); // lng > 180
     });
@@ -272,7 +276,9 @@ describe('Shared Validation Schemas', () => {
       expect(AddCartItemSchema.safeParse({ ...valid, quantity: -1 }).success).toBe(false);
 
       // Non-UUID outlet is invalid
-      expect(AddCartItemSchema.safeParse({ ...valid, outlet_id: 'not-a-uuid' }).success).toBe(false);
+      expect(AddCartItemSchema.safeParse({ ...valid, outlet_id: 'not-a-uuid' }).success).toBe(
+        false,
+      );
     });
 
     it('validates update cart item schema', () => {
@@ -320,7 +326,9 @@ describe('Shared Validation Schemas', () => {
         promo_code: 'LOCAL10',
       };
       expect(CreateCheckoutQuoteSchema.safeParse(valid).success).toBe(true);
-      expect(CreateCheckoutQuoteSchema.safeParse({ ...valid, outlet_id: 'invalid' }).success).toBe(false);
+      expect(CreateCheckoutQuoteSchema.safeParse({ ...valid, outlet_id: 'invalid' }).success).toBe(
+        false,
+      );
     });
 
     it('validates promotion validation request', () => {
@@ -345,7 +353,9 @@ describe('Shared Validation Schemas', () => {
         idempotency_key: 'idem_key_12345678',
       };
       expect(InitiateCheckoutSchema.safeParse(valid).success).toBe(true);
-      expect(InitiateCheckoutSchema.safeParse({ ...valid, idempotency_key: 'short' }).success).toBe(false);
+      expect(InitiateCheckoutSchema.safeParse({ ...valid, idempotency_key: 'short' }).success).toBe(
+        false,
+      );
     });
 
     it('validates payment verification payload', () => {
@@ -356,11 +366,16 @@ describe('Shared Validation Schemas', () => {
         razorpay_signature: '9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b',
       };
       expect(VerifyPaymentSchema.safeParse(valid).success).toBe(true);
-      expect(VerifyPaymentSchema.safeParse({ ...valid, razorpay_signature: 'short' }).success).toBe(false);
+      expect(VerifyPaymentSchema.safeParse({ ...valid, razorpay_signature: 'short' }).success).toBe(
+        false,
+      );
     });
 
     it('validates rider availability schema', () => {
-      const res = RiderAvailabilitySchema.safeParse({ is_available: true, service_zone_id: 'zone-1' });
+      const res = RiderAvailabilitySchema.safeParse({
+        is_available: true,
+        service_zone_id: 'zone-1',
+      });
       expect(res.success).toBe(true);
       if (res.success) {
         expect(res.data.isAvailable).toBe(true);
@@ -371,7 +386,9 @@ describe('Shared Validation Schemas', () => {
     it('validates rider location update schema', () => {
       const valid = { latitude: 12.9352, longitude: 77.6245, accuracy: 12.5, speed: 4.2 };
       expect(RiderLocationUpdateSchema.safeParse(valid).success).toBe(true);
-      expect(RiderLocationUpdateSchema.safeParse({ latitude: 120, longitude: 77.6245 }).success).toBe(false);
+      expect(
+        RiderLocationUpdateSchema.safeParse({ latitude: 120, longitude: 77.6245 }).success,
+      ).toBe(false);
     });
 
     it('validates pickup verification 4-digit code', () => {
@@ -389,12 +406,17 @@ describe('Shared Validation Schemas', () => {
     });
 
     it('validates delivery issue reporting schema', () => {
-      const valid = { issue_type: 'customer_unreachable', description: 'Customer phone is switched off at destination' };
+      const valid = {
+        issue_type: 'customer_unreachable',
+        description: 'Customer phone is switched off at destination',
+      };
       expect(ReportDeliveryIssueSchema.safeParse(valid).success).toBe(true);
-      expect(ReportDeliveryIssueSchema.safeParse({ issue_type: 'customer_unreachable', description: 'x' }).success).toBe(false);
+      expect(
+        ReportDeliveryIssueSchema.safeParse({
+          issue_type: 'customer_unreachable',
+          description: 'x',
+        }).success,
+      ).toBe(false);
     });
   });
 });
-
-
-

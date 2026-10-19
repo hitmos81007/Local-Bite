@@ -45,7 +45,8 @@ export default function VendorOutletsPage() {
         <div>
           <h1 style={styles.title}>Outlets & Stalls</h1>
           <p style={styles.subtitle}>
-            Manage physical food stalls, food truck locations, delivery radii, and operating permits.
+            Manage physical food stalls, food truck locations, delivery radii, and operating
+            permits.
           </p>
         </div>
 
@@ -140,16 +141,10 @@ export default function VendorOutletsPage() {
                 </div>
 
                 <div style={styles.cardActions}>
-                  <Link
-                    href={`/dashboard/outlets/${outlet.id}`}
-                    style={styles.editBtn}
-                  >
+                  <Link href={`/dashboard/outlets/${outlet.id}`} style={styles.editBtn}>
                     Edit Stall Parameters
                   </Link>
-                  <Link
-                    href="/dashboard/availability"
-                    style={styles.availabilityLink}
-                  >
+                  <Link href="/dashboard/availability" style={styles.availabilityLink}>
                     Live Controls ⚡
                   </Link>
                 </div>

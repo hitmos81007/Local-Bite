@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  ForbiddenException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import { AuditService } from '../auth/audit.service';
 import {
@@ -127,7 +123,8 @@ export class SupportService {
 
     // Role check: non-ops user can only view tickets they reported or their own vendor/rider ticket
     if (!isOps && ticket.reporterUserId !== viewer.id) {
-      const isVendorMember = ticket.vendorId && viewer.vendorMemberships?.some((m) => m.vendorId === ticket.vendorId);
+      const isVendorMember =
+        ticket.vendorId && viewer.vendorMemberships?.some((m) => m.vendorId === ticket.vendorId);
       const isRider = ticket.riderId && viewer.riderProfile?.id === ticket.riderId;
       if (!isVendorMember && !isRider) {
         throw new ForbiddenException('Access denied to this support ticket');
@@ -300,7 +297,8 @@ export class SupportService {
     }
 
     if (!isOps && ticket.reporterUserId !== actor.id) {
-      const isVendorMember = ticket.vendorId && actor.vendorMemberships?.some((m) => m.vendorId === ticket.vendorId);
+      const isVendorMember =
+        ticket.vendorId && actor.vendorMemberships?.some((m) => m.vendorId === ticket.vendorId);
       const isRider = ticket.riderId && actor.riderProfile?.id === ticket.riderId;
       if (!isVendorMember && !isRider) {
         throw new ForbiddenException('Access denied to this ticket');

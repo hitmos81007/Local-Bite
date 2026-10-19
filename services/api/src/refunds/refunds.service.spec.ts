@@ -62,7 +62,9 @@ describe('RefundsService', () => {
     prisma = {
       order: {
         findUnique: jest.fn().mockResolvedValue(mockOrder),
-        update: jest.fn().mockImplementation((args) => Promise.resolve({ ...mockOrder, ...args.data })),
+        update: jest
+          .fn()
+          .mockImplementation((args) => Promise.resolve({ ...mockOrder, ...args.data })),
       },
       orderStatusEvent: {
         create: jest.fn().mockResolvedValue({ id: 'event-1' }),
@@ -108,7 +110,9 @@ describe('RefundsService', () => {
 
     ledgerService = {
       ensureAccount: jest.fn().mockResolvedValue('acc-123'),
-      postJournalTransaction: jest.fn().mockResolvedValue({ id: 'journal-1', postingStatus: 'POSTED' }),
+      postJournalTransaction: jest
+        .fn()
+        .mockResolvedValue({ id: 'journal-1', postingStatus: 'POSTED' }),
     };
 
     audit = {
@@ -138,7 +142,10 @@ describe('RefundsService', () => {
   });
 
   it('evaluates 100% cancellation refund eligibility before vendor acceptance', async () => {
-    const assessment = await service.assessCancellationEligibility('order-101', mockCustomer as any);
+    const assessment = await service.assessCancellationEligibility(
+      'order-101',
+      mockCustomer as any,
+    );
     expect(assessment.eligibleForCancellation).toBe(true);
     expect(assessment.eligibleRefundPaise).toBe(45000);
     expect(assessment.cancellationFeePaise).toBe(0);
@@ -151,7 +158,10 @@ describe('RefundsService', () => {
       status: 'PREPARING',
     });
 
-    const assessment = await service.assessCancellationEligibility('order-101', mockCustomer as any);
+    const assessment = await service.assessCancellationEligibility(
+      'order-101',
+      mockCustomer as any,
+    );
     expect(assessment.eligibleForCancellation).toBe(true);
     // Total (450) - Food (350) = 100 INR refundable fees
     expect(assessment.eligibleRefundPaise).toBe(10000);
@@ -165,7 +175,10 @@ describe('RefundsService', () => {
       status: 'DELIVERED',
     });
 
-    const assessment = await service.assessCancellationEligibility('order-101', mockCustomer as any);
+    const assessment = await service.assessCancellationEligibility(
+      'order-101',
+      mockCustomer as any,
+    );
     expect(assessment.eligibleForCancellation).toBe(false);
     expect(assessment.reasonCode).toBe('ORDER_ALREADY_DELIVERED');
   });
@@ -199,13 +212,17 @@ describe('RefundsService', () => {
       paymentAttempt: mockOrder.paymentAttempts[0],
     });
 
-    await expect(
-      service.approveRefund('rfnd-high', mockFinanceApprover as any),
-    ).rejects.toThrow(ForbiddenException);
+    await expect(service.approveRefund('rfnd-high', mockFinanceApprover as any)).rejects.toThrow(
+      ForbiddenException,
+    );
   });
 
   it('approves refund, executes provider test refund and posts double-entry ledger journal', async () => {
-    const approved = await service.approveRefund('rfnd-001', mockFinanceApprover as any, 'Verified complaint');
+    const approved = await service.approveRefund(
+      'rfnd-001',
+      mockFinanceApprover as any,
+      'Verified complaint',
+    );
 
     expect(approved.id).toBe('rfnd-001');
     expect(razorpayAdapter.createRefund).toHaveBeenCalledWith(

@@ -70,8 +70,9 @@ function MainNavigator() {
   const [paymentInitiation, setPaymentInitiation] = useState<InitiateCheckoutResponseDto | null>(
     null,
   );
-  const [orderConfirmation, setOrderConfirmation] =
-    useState<PaymentVerificationResponseDto | null>(null);
+  const [orderConfirmation, setOrderConfirmation] = useState<PaymentVerificationResponseDto | null>(
+    null,
+  );
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
 
   if (authState === 'INITIALIZING') {
@@ -287,10 +288,7 @@ function MainNavigator() {
           );
         }
         return (
-          <OrderDetailsScreen
-            orderId={selectedOrderId}
-            onBack={() => setCurrentScreen('ORDERS')}
-          />
+          <OrderDetailsScreen orderId={selectedOrderId} onBack={() => setCurrentScreen('ORDERS')} />
         );
 
       case 'ACCOUNT':
@@ -326,9 +324,7 @@ function MainNavigator() {
       {isMainTabScreen && (
         <BottomTabBar
           activeTab={
-            currentScreen === 'SEARCH' ||
-            currentScreen === 'ORDERS' ||
-            currentScreen === 'ACCOUNT'
+            currentScreen === 'SEARCH' || currentScreen === 'ORDERS' || currentScreen === 'ACCOUNT'
               ? currentScreen
               : 'HOME'
           }

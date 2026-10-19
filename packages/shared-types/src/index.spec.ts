@@ -184,20 +184,69 @@ describe('Shared Types & Domain Logic', () => {
 
   describe('Vendor Onboarding State Transitions', () => {
     it('allows valid onboarding transitions', () => {
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.DRAFT, VendorOnboardingStatus.SUBMITTED)).toBe(true);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.SUBMITTED, VendorOnboardingStatus.UNDER_REVIEW)).toBe(true);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.UNDER_REVIEW, VendorOnboardingStatus.APPROVED)).toBe(true);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.UNDER_REVIEW, VendorOnboardingStatus.INFO_REQUIRED)).toBe(true);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.INFO_REQUIRED, VendorOnboardingStatus.SUBMITTED)).toBe(true);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.APPROVED, VendorOnboardingStatus.SUSPENDED)).toBe(true);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.SUSPENDED, VendorOnboardingStatus.APPROVED)).toBe(true);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.DRAFT,
+          VendorOnboardingStatus.SUBMITTED,
+        ),
+      ).toBe(true);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.SUBMITTED,
+          VendorOnboardingStatus.UNDER_REVIEW,
+        ),
+      ).toBe(true);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.UNDER_REVIEW,
+          VendorOnboardingStatus.APPROVED,
+        ),
+      ).toBe(true);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.UNDER_REVIEW,
+          VendorOnboardingStatus.INFO_REQUIRED,
+        ),
+      ).toBe(true);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.INFO_REQUIRED,
+          VendorOnboardingStatus.SUBMITTED,
+        ),
+      ).toBe(true);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.APPROVED,
+          VendorOnboardingStatus.SUSPENDED,
+        ),
+      ).toBe(true);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.SUSPENDED,
+          VendorOnboardingStatus.APPROVED,
+        ),
+      ).toBe(true);
     });
 
     it('rejects illegal transitions', () => {
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.DRAFT, VendorOnboardingStatus.APPROVED)).toBe(false);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.DRAFT, VendorOnboardingStatus.UNDER_REVIEW)).toBe(false);
-      expect(canTransitionVendorOnboarding(VendorOnboardingStatus.INFO_REQUIRED, VendorOnboardingStatus.APPROVED)).toBe(false);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.DRAFT,
+          VendorOnboardingStatus.APPROVED,
+        ),
+      ).toBe(false);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.DRAFT,
+          VendorOnboardingStatus.UNDER_REVIEW,
+        ),
+      ).toBe(false);
+      expect(
+        canTransitionVendorOnboarding(
+          VendorOnboardingStatus.INFO_REQUIRED,
+          VendorOnboardingStatus.APPROVED,
+        ),
+      ).toBe(false);
     });
   });
 });
-

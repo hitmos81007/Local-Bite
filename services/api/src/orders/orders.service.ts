@@ -1,8 +1,4 @@
-import {
-  Injectable,
-  NotFoundException,
-  ForbiddenException,
-} from '@nestjs/common';
+import { Injectable, NotFoundException, ForbiddenException } from '@nestjs/common';
 import { PrismaService } from '../database/prisma.service';
 import {
   AddressDto,
@@ -22,10 +18,7 @@ export class OrdersService {
    * Retrieves paginated orders for the authenticated customer.
    * Excludes incomplete checkout reservations (where paymentStatus != CAPTURED).
    */
-  async getOrders(
-    userId: string,
-    query?: { status?: string; page?: number; limit?: number },
-  ) {
+  async getOrders(userId: string, query?: { status?: string; page?: number; limit?: number }) {
     const page = Math.max(1, query?.page || 1);
     const limit = Math.min(50, Math.max(1, query?.limit || 20));
     const skip = (page - 1) * limit;
@@ -130,8 +123,8 @@ export class OrdersService {
     return {
       orderId: order.id,
       publicOrderNo: order.publicOrderNo,
-      status: (order.status.toLowerCase() as OrderStatus),
-      paymentStatus: (order.paymentStatus.toLowerCase() as PaymentStatus),
+      status: order.status.toLowerCase() as OrderStatus,
+      paymentStatus: order.paymentStatus.toLowerCase() as PaymentStatus,
       fulfillmentStatus: order.fulfillmentStatus.toLowerCase(),
       placedAt: order.placedAt.toISOString(),
       acceptedAt: order.acceptedAt?.toISOString() || null,
@@ -140,8 +133,7 @@ export class OrdersService {
   }
 
   private mapOrderToDto(order: any): OrderDto {
-    const addressSnapshot: AddressDto =
-      (order.addressSnapshot as any) || ({} as AddressDto);
+    const addressSnapshot: AddressDto = (order.addressSnapshot as any) || ({} as AddressDto);
     const vendorSnapshot = (order.vendorSnapshot as any) || {};
     const pricingSnapshot = (order.pricingSnapshot as any) || {};
 
@@ -157,13 +149,11 @@ export class OrdersService {
       note: i.note || undefined,
     }));
 
-    const timeline: OrderTimelineEventDto[] = order.statusEvents.map(
-      (ev: any) => ({
-        status: ev.toStatus.toLowerCase(),
-        occurredAt: ev.occurredAt.toISOString(),
-        reasonCode: ev.reasonCode || undefined,
-      }),
-    );
+    const timeline: OrderTimelineEventDto[] = order.statusEvents.map((ev: any) => ({
+      status: ev.toStatus.toLowerCase(),
+      occurredAt: ev.occurredAt.toISOString(),
+      reasonCode: ev.reasonCode || undefined,
+    }));
 
     return {
       id: order.id,
@@ -171,10 +161,9 @@ export class OrdersService {
       customerId: order.customerId,
       outletId: order.outletId,
       outletName: vendorSnapshot.name || order.outlet?.name || '',
-      outletPickupAddress:
-        vendorSnapshot.pickup_address || order.outlet?.pickupAddress || '',
-      status: (order.status.toLowerCase() as OrderStatus),
-      paymentStatus: (order.paymentStatus.toLowerCase() as PaymentStatus),
+      outletPickupAddress: vendorSnapshot.pickup_address || order.outlet?.pickupAddress || '',
+      status: order.status.toLowerCase() as OrderStatus,
+      paymentStatus: order.paymentStatus.toLowerCase() as PaymentStatus,
       foodSubtotalPaise: Number(order.foodSubtotalPaise),
       packagingPaise: Number(order.packagingPaise),
       deliveryFeePaise: Number(order.deliveryFeePaise),

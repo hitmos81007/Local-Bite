@@ -229,7 +229,6 @@ export function canTransitionVendorOnboarding(
   return ALLOWED_VENDOR_ONBOARDING_TRANSITIONS[from]?.includes(to) ?? false;
 }
 
-
 /**
  * Normalizes Indian mobile numbers to E.164 standard (+91XXXXXXXXXX)
  * Accepts formats: "9876543210", "09876543210", "+919876543210", "+91 98765 43210"
@@ -1193,7 +1192,8 @@ export const SupportTicketPriority = {
   HIGH: 'high',
   CRITICAL: 'critical',
 } as const;
-export type SupportTicketPriority = (typeof SupportTicketPriority)[keyof typeof SupportTicketPriority];
+export type SupportTicketPriority =
+  (typeof SupportTicketPriority)[keyof typeof SupportTicketPriority];
 
 export const SupportCategory = {
   // Customer categories
@@ -1568,7 +1568,8 @@ export interface ReconciliationRunDto {
 export interface ResolveReconciliationCaseDto {
   caseId: string;
   resolutionNotes: string;
-  actionTaken: 'ledger_adjustment' | 'refund_correction' | 'payout_retry' | 'marked_legitimate_variance';
+  actionTaken:
+    'ledger_adjustment' | 'refund_correction' | 'payout_retry' | 'marked_legitimate_variance';
 }
 
 // 9. Operations Overview & Admin Metrics
@@ -1619,5 +1620,3 @@ export interface FeatureFlagDto {
   updatedBy?: string | null;
   updatedAt: string;
 }
-
-

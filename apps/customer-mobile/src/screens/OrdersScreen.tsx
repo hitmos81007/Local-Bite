@@ -182,9 +182,7 @@ export const OrdersScreen: React.FC<OrdersScreenProps> = ({
 
                 <View style={styles.cardDetailsRow}>
                   <Text style={styles.dateText}>{formatDate(item.placedAt)}</Text>
-                  <Text style={styles.amountText}>
-                    {formatPaiseToInr(item.totalPaise)}
-                  </Text>
+                  <Text style={styles.amountText}>{formatPaiseToInr(item.totalPaise)}</Text>
                 </View>
 
                 {item.items && item.items.length > 0 && (

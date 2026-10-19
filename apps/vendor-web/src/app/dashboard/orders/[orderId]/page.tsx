@@ -5,11 +5,7 @@ import Link from 'next/link';
 import { useRouter, useParams } from 'next/navigation';
 import { useVendorAuth } from '../../../../auth/VendorAuthContext';
 import VendorNav from '../../../../components/VendorNav';
-import {
-  VendorOrderDto,
-  RejectReasonCode,
-  formatPaiseToInr,
-} from '@localbite/shared-types';
+import { VendorOrderDto, RejectReasonCode, formatPaiseToInr } from '@localbite/shared-types';
 import {
   fetchOrderDetails,
   acceptOrder,
@@ -83,12 +79,7 @@ export default function VendorOrderDetailPage() {
     if (!token || !order) return;
     setActionLoading(true);
     try {
-      await rejectOrder(
-        token,
-        order.id,
-        rejectReasonCode,
-        rejectNotes.trim() || undefined,
-      );
+      await rejectOrder(token, order.id, rejectReasonCode, rejectNotes.trim() || undefined);
       setRejectModalOpen(false);
       await loadDetails();
     } catch (err: any) {
@@ -200,19 +191,14 @@ export default function VendorOrderDetailPage() {
                           <div style={styles.optionsWrap}>
                             {item.options.map((opt, i) => (
                               <span key={i} style={styles.optionTag}>
-                                + {opt.optionName} (
-                                {formatPaiseToInr(opt.deltaPricePaise)})
+                                + {opt.optionName} ({formatPaiseToInr(opt.deltaPricePaise)})
                               </span>
                             ))}
                           </div>
                         )}
-                        {item.note && (
-                          <div style={styles.itemNote}>&ldquo;{item.note}&rdquo;</div>
-                        )}
+                        {item.note && <div style={styles.itemNote}>&ldquo;{item.note}&rdquo;</div>}
                       </div>
-                      <div style={styles.itemTotal}>
-                        {item.formattedLineTotal}
-                      </div>
+                      <div style={styles.itemTotal}>{item.formattedLineTotal}</div>
                     </div>
                   ))}
                 </div>
@@ -244,7 +230,8 @@ export default function VendorOrderDetailPage() {
                   <span>{order.formattedTotal}</span>
                 </div>
                 <div style={styles.financialNotice}>
-                  ℹ️ Payment captured via Razorpay. Payout settlements are disbursed per your agreed commercial schedule.
+                  ℹ️ Payment captured via Razorpay. Payout settlements are disbursed per your agreed
+                  commercial schedule.
                 </div>
               </div>
             </div>
@@ -266,15 +253,11 @@ export default function VendorOrderDetailPage() {
                   </div>
                   <div style={styles.opRow}>
                     <span style={styles.opLabel}>Accepted At:</span>
-                    <span style={styles.opValue}>
-                      {formatDate(order.acceptedAt)}
-                    </span>
+                    <span style={styles.opValue}>{formatDate(order.acceptedAt)}</span>
                   </div>
                   <div style={styles.opRow}>
                     <span style={styles.opLabel}>Ready for Pickup:</span>
-                    <span style={styles.opValue}>
-                      {formatDate(order.readyAt)}
-                    </span>
+                    <span style={styles.opValue}>{formatDate(order.readyAt)}</span>
                   </div>
                   {order.cancelledAt && (
                     <div style={styles.opRow}>
@@ -349,9 +332,7 @@ export default function VendorOrderDetailPage() {
               <div style={styles.card}>
                 <h2 style={styles.cardTitle}>Fulfilment & Dispatch</h2>
                 <div style={styles.dispatchBox}>
-                  <div style={{ fontWeight: 700, color: '#1B2420' }}>
-                    Delivery Partner:
-                  </div>
+                  <div style={{ fontWeight: 700, color: '#1B2420' }}>Delivery Partner:</div>
                   <div style={{ fontSize: '13px', color: '#59635E', marginTop: '4px' }}>
                     {order.status === 'ready_for_pickup'
                       ? 'Waiting for nearby delivery partner assignment (Phase 08 Dispatch).'
@@ -368,17 +349,11 @@ export default function VendorOrderDetailPage() {
                     <div key={i} style={styles.timelineItem}>
                       <div style={styles.timelineDot} />
                       <div style={{ flex: 1 }}>
-                        <div style={styles.timelineStatus}>
-                          {ev.status.toUpperCase()}
-                        </div>
+                        <div style={styles.timelineStatus}>{ev.status.toUpperCase()}</div>
                         {ev.reasonCode && (
-                          <div style={styles.timelineReason}>
-                            Reason: {ev.reasonCode}
-                          </div>
+                          <div style={styles.timelineReason}>Reason: {ev.reasonCode}</div>
                         )}
-                        <div style={styles.timelineTime}>
-                          {formatDate(ev.occurredAt)}
-                        </div>
+                        <div style={styles.timelineTime}>{formatDate(ev.occurredAt)}</div>
                       </div>
                     </div>
                   ))}
@@ -403,9 +378,7 @@ export default function VendorOrderDetailPage() {
                   <button
                     key={mins}
                     style={
-                      prepTimeChoice === mins
-                        ? styles.prepChoiceActive
-                        : styles.prepChoiceInactive
+                      prepTimeChoice === mins ? styles.prepChoiceActive : styles.prepChoiceInactive
                     }
                     onClick={() => setPrepTimeChoice(mins)}
                   >
@@ -414,10 +387,7 @@ export default function VendorOrderDetailPage() {
                 ))}
               </div>
               <div style={styles.modalActions}>
-                <button
-                  style={styles.cancelModalBtn}
-                  onClick={() => setAcceptModalOpen(false)}
-                >
+                <button style={styles.cancelModalBtn} onClick={() => setAcceptModalOpen(false)}>
                   Cancel
                 </button>
                 <button
@@ -425,9 +395,7 @@ export default function VendorOrderDetailPage() {
                   disabled={actionLoading}
                   onClick={handleAccept}
                 >
-                  {actionLoading
-                    ? 'Accepting...'
-                    : `Accept Order (${prepTimeChoice}m)`}
+                  {actionLoading ? 'Accepting...' : `Accept Order (${prepTimeChoice}m)`}
                 </button>
               </div>
             </div>
@@ -442,16 +410,15 @@ export default function VendorOrderDetailPage() {
                 Reject Order #{order?.publicOrderNo}
               </h3>
               <p style={{ color: '#59635E', fontSize: '14px', margin: '0 0 16px 0' }}>
-                Please select the reason for rejecting this order. A refund liability will be created for the customer.
+                Please select the reason for rejecting this order. A refund liability will be
+                created for the customer.
               </p>
 
               <label style={styles.inputLabel}>Reason Code *</label>
               <select
                 style={styles.selectInput}
                 value={rejectReasonCode}
-                onChange={(e) =>
-                  setRejectReasonCode(e.target.value as RejectReasonCode)
-                }
+                onChange={(e) => setRejectReasonCode(e.target.value as RejectReasonCode)}
               >
                 <option value={RejectReasonCode.ITEM_UNAVAILABLE}>
                   Dish or ingredients unavailable
@@ -459,15 +426,11 @@ export default function VendorOrderDetailPage() {
                 <option value={RejectReasonCode.KITCHEN_OVERLOADED}>
                   Kitchen overloaded / heavy backlog
                 </option>
-                <option value={RejectReasonCode.OUTLET_CLOSED}>
-                  Outlet unexpectedly closed
-                </option>
+                <option value={RejectReasonCode.OUTLET_CLOSED}>Outlet unexpectedly closed</option>
                 <option value={RejectReasonCode.CANNOT_PREPARE}>
                   Unable to prepare custom instructions
                 </option>
-                <option value={RejectReasonCode.SAFETY_ISSUE}>
-                  Operational or safety issue
-                </option>
+                <option value={RejectReasonCode.SAFETY_ISSUE}>Operational or safety issue</option>
                 <option value={RejectReasonCode.OTHER}>Other reason</option>
               </select>
 
@@ -483,10 +446,7 @@ export default function VendorOrderDetailPage() {
               />
 
               <div style={styles.modalActions}>
-                <button
-                  style={styles.cancelModalBtn}
-                  onClick={() => setRejectModalOpen(false)}
-                >
+                <button style={styles.cancelModalBtn} onClick={() => setRejectModalOpen(false)}>
                   Cancel
                 </button>
                 <button
@@ -582,22 +542,22 @@ const styles: Record<string, any> = {
       status === 'placed'
         ? '#FEF3F2'
         : status === 'accepted'
-        ? '#EFF8FF'
-        : status === 'preparing'
-        ? '#FEF0C7'
-        : status === 'ready_for_pickup'
-        ? '#ECFDF3'
-        : '#F2F4F7',
+          ? '#EFF8FF'
+          : status === 'preparing'
+            ? '#FEF0C7'
+            : status === 'ready_for_pickup'
+              ? '#ECFDF3'
+              : '#F2F4F7',
     color:
       status === 'placed'
         ? '#B42318'
         : status === 'accepted'
-        ? '#175CD3'
-        : status === 'preparing'
-        ? '#B54708'
-        : status === 'ready_for_pickup'
-        ? '#027A48'
-        : '#344054',
+          ? '#175CD3'
+          : status === 'preparing'
+            ? '#B54708'
+            : status === 'ready_for_pickup'
+              ? '#027A48'
+              : '#344054',
   }),
   instructionsAlert: {
     backgroundColor: '#FFF8E6',
