@@ -43,9 +43,10 @@ export default function RiderAndVendorPayoutsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        setBatches(data);
-        if (data.length > 0 && !selectedBatch) {
-          setSelectedBatch(data[0]);
+        const list = Array.isArray(data) ? data : (data.batches || []);
+        setBatches(list);
+        if (list.length > 0 && !selectedBatch) {
+          setSelectedBatch(list[0]);
         }
       } else {
         const err = await res.json().catch(() => ({}));

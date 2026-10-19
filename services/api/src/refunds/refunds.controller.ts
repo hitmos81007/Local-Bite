@@ -44,7 +44,12 @@ export class RefundsController {
     return { status: 'ok', assessment };
   }
 
-  @Post('v1/orders/:id/cancel-requests')
+  @Post([
+    'v1/orders/:id/cancel-requests',
+    'v1/orders/:id/cancel',
+    'v1/ops/orders/:id/cancel',
+    'v1/admin/orders/:id/cancel',
+  ])
   async requestCancellation(
     @Param('id') orderId: string,
     @Body() body: unknown,

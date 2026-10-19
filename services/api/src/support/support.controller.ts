@@ -34,7 +34,7 @@ export class SupportController {
   // OPERATIONS / ADMIN ENDPOINTS
   // =========================================================================
 
-  @Get('v1/ops/tickets')
+  @Get(['v1/ops/tickets', 'v1/ops/support/tickets'])
   @Roles(
     RoleType.ADMIN_OPS,
     RoleType.SUPER_ADMIN,
@@ -65,7 +65,7 @@ export class SupportController {
     };
   }
 
-  @Get('v1/ops/tickets/:id')
+  @Get(['v1/ops/tickets/:id', 'v1/ops/support/tickets/:id'])
   @Roles(
     RoleType.ADMIN_OPS,
     RoleType.SUPER_ADMIN,
@@ -80,7 +80,7 @@ export class SupportController {
     return { status: 'ok', ticket };
   }
 
-  @Post('v1/ops/tickets/:id/assign')
+  @Post(['v1/ops/tickets/:id/assign', 'v1/ops/support/tickets/:id/assign'])
   @Roles(
     RoleType.ADMIN_OPS,
     RoleType.SUPER_ADMIN,
@@ -98,7 +98,12 @@ export class SupportController {
     return { status: 'ok', ticket };
   }
 
-  @Post('v1/ops/tickets/:id/respond')
+  @Post([
+    'v1/ops/tickets/:id/respond',
+    'v1/ops/tickets/:id/messages',
+    'v1/ops/support/tickets/:id/respond',
+    'v1/ops/support/tickets/:id/messages',
+  ])
   @Roles(
     RoleType.ADMIN_OPS,
     RoleType.SUPER_ADMIN,
@@ -131,7 +136,7 @@ export class SupportController {
     return { status: 'ok', message };
   }
 
-  @Post('v1/ops/tickets/:id/resolve')
+  @Post(['v1/ops/tickets/:id/resolve', 'v1/ops/support/tickets/:id/resolve'])
   @Roles(
     RoleType.ADMIN_OPS,
     RoleType.SUPER_ADMIN,

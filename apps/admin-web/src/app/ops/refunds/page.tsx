@@ -39,9 +39,10 @@ export default function RefundsOperationsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        setRefunds(data);
+        const list = Array.isArray(data) ? data : (data.refunds || []);
+        setRefunds(list);
         if (selectedRefund) {
-          const updated = data.find((r: RefundDto) => r.id === selectedRefund.id);
+          const updated = list.find((r: RefundDto) => r.id === selectedRefund.id);
           if (updated) setSelectedRefund(updated);
         }
       } else {

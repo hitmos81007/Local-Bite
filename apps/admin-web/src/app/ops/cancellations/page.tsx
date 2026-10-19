@@ -42,18 +42,14 @@ export default function CancellationsOperationsPage() {
     setActionError(null);
     try {
       const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000';
-      const res = await fetch(`${apiBase}/v1/ops/orders?limit=50`, {
+      const res = await fetch(`${apiBase}/v1/ops/cancellations?limit=50`, {
         headers: { Authorization: `Bearer ${idToken}` },
       });
       if (res.ok) {
         const data = await res.json();
-        const list = (data.orders || []).filter(
-          (o: any) =>
-            o.cancellationReason ||
-            o.cancellationStatus === 'REQUESTED' ||
-            o.status === 'CANCELLED' ||
-            o.status === 'REJECTED_BY_VENDOR',
-        );
+        const list = Array.isArray(data)
+          ? data
+          : data.orders || (data.cancellations || []);
         setOrders(list);
       } else {
         const err = await res.json().catch(() => ({}));

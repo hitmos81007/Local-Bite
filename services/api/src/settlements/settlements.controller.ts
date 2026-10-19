@@ -27,10 +27,14 @@ export class SettlementsController {
 
   @Get('v1/vendor/settlement-statements')
   async getVendorSettlementStatement(
-    @Query('vendor_id') vendorIdQuery: string,
-    @Query('vendorId') vendorIdQueryAlt: string,
+    @Query('vendor_id') vendorIdQuery?: string,
+    @Query('vendorId') vendorIdQueryAlt?: string,
     @Query('start_date') startDateQuery?: string,
+    @Query('startDate') startDateQueryAlt?: string,
+    @Query('periodStart') periodStartQuery?: string,
     @Query('end_date') endDateQuery?: string,
+    @Query('endDate') endDateQueryAlt?: string,
+    @Query('periodEnd') periodEndQuery?: string,
     @CurrentUser() user?: AuthenticatedUser,
   ): Promise<{ status: string; statement: VendorSettlementStatementDto }> {
     const vendorId = vendorIdQueryAlt || vendorIdQuery || user?.vendorMemberships?.[0]?.vendorId;
@@ -38,9 +42,12 @@ export class SettlementsController {
       throw new BadRequestException('vendorId is required');
     }
 
-    const periodEnd = endDateQuery ? new Date(endDateQuery) : new Date();
-    const periodStart = startDateQuery
-      ? new Date(startDateQuery)
+    const endStr = periodEndQuery || endDateQueryAlt || endDateQuery;
+    const startStr = periodStartQuery || startDateQueryAlt || startDateQuery;
+
+    const periodEnd = endStr ? new Date(endStr) : new Date();
+    const periodStart = startStr
+      ? new Date(startStr)
       : new Date(periodEnd.getTime() - 7 * 24 * 60 * 60 * 1000); // 7 days prior by default
 
     const statement = await this.settlementsService.getVendorSettlementStatement(
@@ -53,38 +60,47 @@ export class SettlementsController {
     return { status: 'ok', statement };
   }
 
-  @Get('v1/vendor/settlement-statements/csv')
+  @Get(['v1/vendor/settlement-statements/csv', 'v1/vendor/settlement-statements/export/csv'])
   async exportSettlementCsv(
-    @Query('vendor_id') vendorIdQuery: string,
-    @Query('vendorId') vendorIdQueryAlt: string,
-    @Query('start_date') startDateQuery: string,
-    @Query('end_date') endDateQuery: string,
-    @CurrentUser() user: AuthenticatedUser,
-    @Res() res: Response,
+    @Query('vendor_id') vendorIdQuery?: string,
+    @Query('vendorId') vendorIdQueryAlt?: string,
+    @Query('start_date') startDateQuery?: string,
+    @Query('startDate') startDateQueryAlt?: string,
+    @Query('periodStart') periodStartQuery?: string,
+    @Query('end_date') endDateQuery?: string,
+    @Query('endDate') endDateQueryAlt?: string,
+    @Query('periodEnd') periodEndQuery?: string,
+    @CurrentUser() user?: AuthenticatedUser,
+    @Res() res?: Response,
   ): Promise<void> {
     const vendorId = vendorIdQueryAlt || vendorIdQuery || user?.vendorMemberships?.[0]?.vendorId;
     if (!vendorId) {
       throw new BadRequestException('vendorId is required');
     }
 
-    const periodEnd = endDateQuery ? new Date(endDateQuery) : new Date();
-    const periodStart = startDateQuery
-      ? new Date(startDateQuery)
+    const endStr = periodEndQuery || endDateQueryAlt || endDateQuery;
+    const startStr = periodStartQuery || startDateQueryAlt || startDateQuery;
+
+    const periodEnd = endStr ? new Date(endStr) : new Date();
+    const periodStart = startStr
+      ? new Date(startStr)
       : new Date(periodEnd.getTime() - 7 * 24 * 60 * 60 * 1000);
 
     const csvData = await this.settlementsService.exportStatementCsv(
       vendorId,
       periodStart,
       periodEnd,
-      user,
+      user!,
     );
 
-    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader(
-      'Content-Disposition',
-      `attachment; filename="settlement_${vendorId.substring(0, 8)}_${Date.now()}.csv"`,
-    );
-    res.send(csvData);
+    if (res) {
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader(
+        'Content-Disposition',
+        `attachment; filename="settlement_${vendorId.substring(0, 8)}_${Date.now()}.csv"`,
+      );
+      res.send(csvData);
+    }
   }
 
   @Get('v1/admin/commission-plans')

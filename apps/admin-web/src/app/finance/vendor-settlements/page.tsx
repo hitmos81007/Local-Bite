@@ -63,7 +63,7 @@ export default function VendorSettlementsPage() {
 
       if (res.ok) {
         const data = await res.json();
-        setStatement(data);
+        setStatement(data.statement || data);
       } else {
         const err = await res.json().catch(() => ({}));
         setErrorMsg(err.message || 'Failed to fetch settlement statement');

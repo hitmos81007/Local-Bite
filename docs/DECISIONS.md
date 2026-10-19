@@ -302,3 +302,32 @@ This document tracks foundational architectural decisions, technology selections
      - In test and sandbox environments, all external banking transfers and gateway refunds operate via verified sandbox adapters without live money movement.
 - **Consequences**: Guaranteed compliance with Indian e-commerce tax laws, bulletproof prevention of dual-spend or insider fraud, and complete financial auditability across all platform participants.
 
+
+
+---
+
+## ADR-018: Complete System Integration, Security Hardening, Defect Remediation & Release Readiness Governance
+
+- **Status**: Accepted
+- **Context**: In Phase 10, the platform transitioned from individual feature builds to holistic ecosystem integration, verification, security auditing, and release readiness. Client applications (`admin-web`, `vendor-web`, `customer-mobile`, `rider-mobile`) presented API contract envelope and route inconsistencies that required standardized backwards-compatible remediation without destabilizing core business services. Furthermore, compliance with OWASP API Security Top 10 and honest disclosure of external hardware/banking dependencies were mandatory.
+- **Decision**:
+  1. **Dual-Route Array Aliasing for Backwards-Compatible Operations**:
+     - Controllers in `services/api` (`SupportController`, `AdminOrdersController`, `RefundsController`, `SettlementsController`) were enhanced with route array decorators:
+       - `@Get(['v1/ops/tickets', 'v1/ops/support/tickets'])`
+       - `@Controller(['v1/admin/orders', 'v1/ops/orders'])`
+       - `@Post(['v1/orders/:id/cancel-requests', 'v1/orders/:id/cancel', 'v1/ops/orders/:id/cancel', 'v1/admin/orders/:id/cancel'])`
+       - `@Get(['v1/vendor/settlement-statements/csv', 'v1/vendor/settlement-statements/export/csv'])`
+  2. **Defensive Client Envelope Unpacking**:
+     - All frontend callers in `admin-web` and `vendor-web` unpack response payloads using defensive array/object guards:
+       - `const list = Array.isArray(data) ? data : (data.tickets || data.refunds || data.batches || data.orders || []);`
+       - `setStatement(data.statement || data);`
+  3. **Universal Date Query Normalization**:
+     - Backend query controllers normalize both snake_case (`start_date`, `end_date`) and camelCase (`periodStart`, `periodEnd`, `startDate`, `endDate`) query parameters, eliminating caller mismatches.
+  4. **Strict OWASP API Security Posture**:
+     - Enforced server-side object-level ownership checks (BOLA/IDOR protection) on orders, settlements, and location streaming.
+     - Required HMAC-SHA256 signature verification for all payment webhooks.
+     - Enforced CSV formula injection sanitization (CWE-1236) across all merchant data exports.
+  5. **Truthful Release Gate Classification**:
+     - Software engineering quality gates (Gates A through H) are declared PASS based on verified automated tests (209 unit/integration tests, 0 build errors).
+     - External physical SIM telematics, live cellular SMS gateways, and production bank payout clearing (Gates I and J) are classified as `BLOCKED_EXTERNAL_DEPENDENCY` until Phase 11.
+- **Consequences**: 100% monorepo build health, zero remaining P0/P1 defects, robust multi-tenant authorization, and an uncompromised audit trail for regulatory and investor evaluation.

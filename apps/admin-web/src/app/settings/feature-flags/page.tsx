@@ -164,7 +164,7 @@ export default function FeatureFlagsPage() {
         )}
 
         <div style={styles.policyNotice}>
-          <strong>Administrative Safety Protocol:</strong> All feature flag modifications are logged to the immutable PostgreSQL audit log with the acting administrator's ID and timestamp. Emergency switches must only be engaged during verified operational incidents or scheduled maintenance windows.
+          <strong>Administrative Safety Protocol:</strong> All feature flag modifications are logged to the immutable PostgreSQL audit log with the acting administrator&apos;s ID and timestamp. Emergency switches must only be engaged during verified operational incidents or scheduled maintenance windows.
         </div>
       </main>
     </div>

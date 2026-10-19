@@ -44,9 +44,10 @@ export default function SupportOperationsPage() {
       });
       if (res.ok) {
         const data = await res.json();
-        setTickets(data);
+        const list = Array.isArray(data) ? data : (data.tickets || []);
+        setTickets(list);
         if (selectedTicket) {
-          const updated = data.find((t: SupportTicketDto) => t.id === selectedTicket.id);
+          const updated = list.find((t: SupportTicketDto) => t.id === selectedTicket.id);
           if (updated) setSelectedTicket(updated);
         }
       } else {
