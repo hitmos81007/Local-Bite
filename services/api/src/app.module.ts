@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { HealthController } from './health/health.controller';
 import { DatabaseModule } from './database/database.module';
+import { ConfigModule } from './config/config.module';
 import { AuthModule } from './auth/auth.module';
 import { MediaModule } from './media/media.module';
 import { VendorModule } from './vendor/vendor.module';
@@ -27,6 +28,7 @@ import { OpsFinanceModule } from './ops-finance/ops-finance.module';
 
 @Module({
   imports: [
+    ConfigModule,
     DatabaseModule,
     AuthModule,
     MediaModule,

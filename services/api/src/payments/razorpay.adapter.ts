@@ -41,13 +41,20 @@ export class RazorpayAdapter {
     this.keySecret = process.env.RAZORPAY_KEY_SECRET || 'test_secret_localbite_sandbox';
     this.webhookSecret = process.env.RAZORPAY_WEBHOOK_SECRET || 'test_webhook_secret_sandbox';
 
-    if (!process.env.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID.includes('sandbox')) {
-      this.logger.warn(
-        'Razorpay running in TEST/SANDBOX ADAPTER mode (development mock credentials active)',
-      );
+    const paymentsLiveEnabled = process.env.PAYMENTS_LIVE_ENABLED === 'true';
+    if (!process.env.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID.includes('sandbox') || !paymentsLiveEnabled) {
+      if (!paymentsLiveEnabled && process.env.RAZORPAY_KEY_ID && !process.env.RAZORPAY_KEY_ID.includes('sandbox')) {
+        this.logger.warn(
+          'Live Razorpay credentials detected, but PAYMENTS_LIVE_ENABLED is false. Enforcing SAFE SANDBOX/TEST mode.',
+        );
+      } else {
+        this.logger.warn(
+          'Razorpay running in TEST/SANDBOX ADAPTER mode (development mock credentials active)',
+        );
+      }
       this.isMockMode = true;
     } else {
-      this.logger.log(`Razorpay running with keyId: ${this.keyId}`);
+      this.logger.log(`Razorpay running with keyId: ${this.keyId} (LIVE MODE ENABLED)`);
       this.isMockMode = false;
     }
   }

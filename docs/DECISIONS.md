@@ -331,3 +331,32 @@ This document tracks foundational architectural decisions, technology selections
      - Software engineering quality gates (Gates A through H) are declared PASS based on verified automated tests (209 unit/integration tests, 0 build errors).
      - External physical SIM telematics, live cellular SMS gateways, and production bank payout clearing (Gates I and J) are classified as `BLOCKED_EXTERNAL_DEPENDENCY` until Phase 11.
 - **Consequences**: 100% monorepo build health, zero remaining P0/P1 defects, robust multi-tenant authorization, and an uncompromised audit trail for regulatory and investor evaluation.
+
+---
+
+## ADR-019: Cloud Infrastructure, Staging Architecture, Multi-Stage Containerization, Financial Safety Gates & Controlled Pilot Readiness
+
+- **Status**: Accepted
+- **Context**: In Phase 11 (the final planned development phase), the LocalBite platform required complete infrastructure definitions, deployment pipelines, staging environment configurations, mobile release preparations, security hardening, monitoring integration, and controlled MVP pilot readiness. Strict isolation between LOCAL, TEST/CI, STAGING, and PRODUCTION was mandatory. Crucially, live payments, payouts, and external billable cloud provisioning had to remain strictly disabled without explicit business-owner authorization.
+- **Decision**:
+  1. **Multi-Stage Containerization with Standalone Output**:
+     - Built production Dockerfiles for `services/api` (port 4000), `services/worker`, `apps/vendor-web` (port 3000), and `apps/admin-web` (port 3001) using `node:20-alpine`, `dumb-init`, and non-root user `localbite:1001`.
+     - Enabled `output: 'standalone'` in Next.js configurations to produce compact ~120MB web images instead of 1GB+ full workspace layers.
+  2. **Independent Financial Live-Safety Gates**:
+     - Created `FinancialSafetyService` in `services/api/src/config/financial-safety.service.ts` enforcing four independent boolean switches: `PAYMENTS_LIVE_ENABLED`, `REFUNDS_LIVE_ENABLED`, `PAYOUTS_LIVE_ENABLED`, and `MARKETPLACE_TRANSFERS_ENABLED`.
+     - All four gates default strictly to `false` in production and staging templates. Activating any single flag requires independent verification and does not activate the others.
+     - Updated `RazorpayAdapter` to enforce that live credentials cannot be initialized when `PAYMENTS_LIVE_ENABLED` is false, falling back safely to test sandbox mode.
+  3. **Liveness, Deep Readiness, and Status Probes**:
+     - Enhanced `HealthController` with `GET /v1/health/live` (process running), `GET /v1/health/ready` (evaluates PostgreSQL connectivity, returns HTTP 503 if disconnected), and `GET /v1/health/version` (reports uptime, commit SHA, and financial safety gate statuses).
+  4. **Infrastructure as Code (Terraform) Separation**:
+     - Created independent OpenTofu/Terraform configurations under `infrastructure/terraform/environments/staging/` and `production/` targeting AWS Mumbai (`ap-south-1`).
+     - Staging utilizes single-AZ `db.t4g.micro` RDS and `cache.t4g.micro` ElastiCache; Production utilizes Multi-AZ `db.r6g.large` RDS with 30-day automated PITR backup retention and Multi-AZ `cache.m6g.large` Redis with in-transit and at-rest TLS.
+  5. **Mobile Release Packaging & EAS Build Profiles**:
+     - Configured `eas.json` and `app.json` for `apps/customer-mobile` and `apps/rider-mobile` defining `development`, `preview`, `staging`, and `production` profiles.
+     - Declared native permissions for rider background location tracking (`ACCESS_BACKGROUND_LOCATION`, `FOREGROUND_SERVICE_LOCATION`, `UIBackgroundModes: ["location", "fetch"]`).
+  6. **Automated Staging Smoke Test Suite**:
+     - Created `scripts/staging-smoke-test.js` validating integer paise currency invariants, financial safety gate locks, API liveness/readiness probes, and unauthenticated role security rejection.
+  7. **Release Readiness Classification**:
+     - System classified as **`READY_FOR_CONTROLLED_PILOT_REVIEW`**. Physical on-road testing, live Razorpay KYC, and external AWS resource apply are marked as requiring business-owner credentials.
+- **Consequences**: Zero risk of unintended live card charges or unauthorized bank disbursals, 100% reproducible deployment definitions, complete operational runbooks, and a clear, evidence-based roadmap for real-world launch.
+

@@ -6,19 +6,36 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "localbite-customer",
     "splash": {
       "resizeMode": "contain",
       "backgroundColor": "#FFFCF7"
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.localbite.customer"
+      "bundleIdentifier": "com.localbite.customer",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "LocalBite requires access to your location to find nearby authentic street-food vendors and deliver your orders accurately.",
+        "UIBackgroundModes": ["remote-notification"]
+      }
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#FFFCF7"
       },
-      "package": "com.localbite.customer"
+      "package": "com.localbite.customer",
+      "versionCode": 1,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "localbite-customer-mvp"
+      }
     }
   }
 }

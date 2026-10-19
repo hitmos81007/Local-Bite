@@ -1,0 +1,8 @@
+# ==============================================================================
+# LocalBite Production Infrastructure Variables Example
+# Inject values via secure CI secrets or AWS Secrets Manager
+# ==============================================================================
+
+aws_region  = "ap-south-1"
+db_username = "localbite_prod_admin"
+db_password = "inject_strong_cryptographic_password_via_secrets_manager"

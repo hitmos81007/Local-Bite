@@ -1,0 +1,147 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL with PostGIS Extension
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: localbite-postgres-staging
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: localbite_staging
+      POSTGRES_PASSWORD: staging_secure_password_123!
+      POSTGRES_DB: localbite_staging_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - staging_pgdata:/var/lib/postgresql/data
+    networks:
+      - localbite-staging-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U localbite_staging -d localbite_staging_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. Redis 7 Cache & Queue Broker
+  redis:
+    image: redis:7-alpine
+    container_name: localbite-redis-staging
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - staging_redisdata:/data
+    networks:
+      - localbite-staging-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 3. LocalBite NestJS API Gateway
+  api:
+    build:
+      context: ../..
+      dockerfile: services/api/Dockerfile
+    container_name: localbite-api-staging
+    restart: unless-stopped
+    environment:
+      NODE_ENV: staging
+      PORT: 4000
+      DATABASE_URL: postgresql://localbite_staging:staging_secure_password_123!@postgres:5432/localbite_staging_db?schema=public
+      REDIS_URL: redis://redis:6379
+      WEB_ORIGIN_ALLOWLIST: http://localhost:3000,http://localhost:3001,https://staging-vendor.localbite.in,https://staging-admin.localbite.in
+      # Strict Financial Live-Safety Gates (Disabled in Staging)
+      PAYMENTS_LIVE_ENABLED: "false"
+      REFUNDS_LIVE_ENABLED: "false"
+      PAYOUTS_LIVE_ENABLED: "false"
+      MARKETPLACE_TRANSFERS_ENABLED: "false"
+      RAZORPAY_KEY_ID: rzp_test_localbite_sandbox
+      RAZORPAY_KEY_SECRET: test_secret_localbite_sandbox
+      RAZORPAY_WEBHOOK_SECRET: test_webhook_secret_sandbox
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - localbite-staging-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4000/v1/health/live"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  # 4. BullMQ Background Worker
+  worker:
+    build:
+      context: ../..
+      dockerfile: services/worker/Dockerfile
+    container_name: localbite-worker-staging
+    restart: unless-stopped
+    environment:
+      NODE_ENV: staging
+      DATABASE_URL: postgresql://localbite_staging:staging_secure_password_123!@postgres:5432/localbite_staging_db?schema=public
+      REDIS_URL: redis://redis:6379
+      PAYMENTS_LIVE_ENABLED: "false"
+      REFUNDS_LIVE_ENABLED: "false"
+      PAYOUTS_LIVE_ENABLED: "false"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - localbite-staging-net
+
+  # 5. Vendor Web Portal
+  vendor-web:
+    build:
+      context: ../..
+      dockerfile: apps/vendor-web/Dockerfile
+    container_name: localbite-vendor-staging
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - localbite-staging-net
+
+  # 6. Admin Operations Console
+  admin-web:
+    build:
+      context: ../..
+      dockerfile: apps/admin-web/Dockerfile
+    container_name: localbite-admin-staging
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      NEXT_PUBLIC_API_URL: http://localhost:4000
+    ports:
+      - "3001:3001"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - localbite-staging-net
+
+networks:
+  localbite-staging-net:
+    driver: bridge
+
+volumes:
+  staging_pgdata:
+    driver: local
+  staging_redisdata:
+    driver: local

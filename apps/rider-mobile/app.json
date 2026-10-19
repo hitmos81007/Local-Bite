@@ -6,19 +6,45 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "localbite-rider",
     "splash": {
       "resizeMode": "contain",
       "backgroundColor": "#FFFCF7"
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.localbite.rider"
+      "bundleIdentifier": "com.localbite.rider",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "LocalBite Rider requires foreground location access to broadcast delivery offers and guide you to vendor stalls.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "LocalBite Rider requires background location to transmit live delivery coordinates to the customer while transit is in progress.",
+        "UIBackgroundModes": [
+          "location",
+          "fetch",
+          "remote-notification"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#FFFCF7"
       },
-      "package": "com.localbite.rider"
+      "package": "com.localbite.rider",
+      "versionCode": 1,
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "WAKE_LOCK",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "localbite-rider-mvp"
+      }
     }
   }
 }

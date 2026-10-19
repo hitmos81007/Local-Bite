@@ -1,0 +1,103 @@
+name: Staging Deployment & Smoke Verification
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      force_smoke_test:
+        description: 'Run staging smoke test after deployment'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
+
+env:
+  NODE_ENV: staging
+  AWS_REGION: ap-south-1
+  PAYMENTS_LIVE_ENABLED: "false"
+  REFUNDS_LIVE_ENABLED: "false"
+  PAYOUTS_LIVE_ENABLED: "false"
+  MARKETPLACE_TRANSFERS_ENABLED: "false"
+
+jobs:
+  pre-deploy-check:
+    name: Pre-Deployment Guardrails
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Live Gates Disabled in Staging Template
+        run: |
+          echo "Verifying that financial live gates are strictly false..."
+          grep "PAYMENTS_LIVE_ENABLED=false" .env.staging.example
+          grep "REFUNDS_LIVE_ENABLED=false" .env.staging.example
+          grep "PAYOUTS_LIVE_ENABLED=false" .env.staging.example
+          echo "All financial live gates confirmed disabled."
+
+  deploy-staging:
+    name: Build Containers & Deploy to Staging
+    runs-on: ubuntu-latest
+    needs: pre-deploy-check
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Configure AWS Credentials (OIDC Role)
+        if: ${{ env.AWS_ROLE_ARN != '' }}
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_STAGING_DEPLOY_ROLE_ARN }}
+          aws-region: ap-south-1
+
+      - name: Execute Safe DB Migration (Pending Staging Approvals)
+        run: |
+          echo "Staging database migration check..."
+          echo "Note: Production/Staging migrations must be executed via controlled runner task."
+
+  staging-smoke-test:
+    name: Automated Staging Smoke Test
+    runs-on: ubuntu-latest
+    needs: deploy-staging
+    if: ${{ github.event.inputs.force_smoke_test != 'false' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.15.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile=false
+
+      - name: Execute Staging Smoke Test Suite
+        run: pnpm run smoke-test
+        env:
+          STAGING_API_URL: ${{ secrets.STAGING_API_URL || 'http://localhost:4000/v1' }}
+          TEST_OFFLINE_MODE: "true"

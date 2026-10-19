@@ -6,6 +6,7 @@ const nextConfig = {
     '@localbite/shared-validation',
   ],
   reactStrictMode: true,
+  output: 'standalone',
 };
 
 module.exports = nextConfig;
